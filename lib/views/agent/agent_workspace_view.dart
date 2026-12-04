@@ -187,7 +187,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   initialValue: provider,
                   isDense: true,
                   decoration: const InputDecoration(labelText: 'Provider'),
-                  items: const [
+                  items: [
                     DropdownMenuItem(value: 'vercel', child: Text('Vercel')),
                     DropdownMenuItem(value: 'netlify', child: Text('Netlify')),
                   ],
@@ -720,7 +720,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     borderRadius: BorderRadius.circular(10)),
               ),
               items: [
-                const DropdownMenuItem<String?>(
+                DropdownMenuItem<String?>(
                     value: null, child: Text(AppTranslations.ui('No project (Q&A only)'))),
                 for (final p in projects)
                   DropdownMenuItem<String?>(

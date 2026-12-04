@@ -72,7 +72,7 @@ const summaryTypes = [
   'csv'
 ];
 
-const docTools = <DocToolSpec>[
+final docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'merge_pdf',
     title: 'Merge PDF',

@@ -480,7 +480,7 @@ class _DocEditorViewState extends State<DocEditorView> {
   }
 
   Widget _slashMenu(SmartFile f, DocumentBlock b) {
-    const templates = [
+    final templates = [
       ('paragraph', 'Text', AppTranslations.ui('Just start writing'), LucideIcons.text),
       ('heading1', 'Heading 1', 'Big section heading', LucideIcons.heading1),
       ('heading2', 'Heading 2', 'Smaller heading', LucideIcons.heading2),
