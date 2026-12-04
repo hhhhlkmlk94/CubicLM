@@ -35,6 +35,8 @@ import 'agent_ide_markdown.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// CubicWeb Builder — agentic website studio (Toolkit): prompt → project
 /// → live localhost preview → console-error auto-fix loop.
 part 'agent_ide_mentions.dart';
@@ -188,10 +190,10 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(AppTranslations.ui('CubicWeb Builder'),
+                  UiText('CubicWeb Builder',
                       style: GoogleFonts.plusJakartaSans(
                           fontWeight: FontWeight.w800)),
-                  Text(AppTranslations.ui('Agent IDE'),
+                  UiText('Agent IDE',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -247,7 +249,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                       child: Row(children: [
                         Icon(LucideIcons.wand2, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text(AppTranslations.ui('Magic Polish UI'), style: TextStyle(fontSize: 14)),
+                        UiText('Magic Polish UI', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
@@ -265,7 +267,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                       child: Row(children: [
                         Icon(LucideIcons.crosshair, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text(AppTranslations.ui('Inspect Element'), style: TextStyle(fontSize: 14)),
+                        UiText('Inspect Element', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
@@ -274,7 +276,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                       child: Row(children: [
                         Icon(LucideIcons.shieldCheck, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text(AppTranslations.ui('Run Auto-Test'), style: TextStyle(fontSize: 14)),
+                        UiText('Run Auto-Test', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                   ],
@@ -296,7 +298,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                       child: Row(children: [
                         Icon(LucideIcons.binary, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text(AppTranslations.ui('System Instructions'), style: TextStyle(fontSize: 14)),
+                        UiText('System Instructions', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
@@ -304,7 +306,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                       child: Row(children: [
                         Icon(LucideIcons.palette, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text(AppTranslations.ui('Brand Identity'), style: TextStyle(fontSize: 14)),
+                        UiText('Brand Identity', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
@@ -312,7 +314,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                       child: Row(children: [
                         Icon(LucideIcons.history, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text(AppTranslations.ui('Snapshot History'), style: TextStyle(fontSize: 14)),
+                        UiText('Snapshot History', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
@@ -320,7 +322,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                       child: Row(children: [
                         Icon(LucideIcons.sliders, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text(AppTranslations.ui('Builder Settings'), style: TextStyle(fontSize: 14)),
+                        UiText('Builder Settings', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                   ],
@@ -405,43 +407,43 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                   PopupMenuItem(
                     value: 'export',
                     enabled: hasP,
-                    child: Text(AppTranslations.ui('Export ZIP'),
+                    child: UiText('Export ZIP',
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'rename',
                     enabled: hasP,
-                    child: Text(AppTranslations.ui('Rename project'),
+                    child: UiText('Rename project',
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'fork',
                     enabled: hasP,
-                    child: Text(AppTranslations.ui('Fork project'),
+                    child: UiText('Fork project',
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'deploy',
                     enabled: hasP,
-                    child: Text(AppTranslations.ui('Deploy to web'),
+                    child: UiText('Deploy to web',
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'share',
                     enabled: hasP,
-                    child: Text(AppTranslations.ui('Share project link'),
+                    child: UiText('Share project link',
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'github',
                     enabled: hasP,
-                    child: Text(AppTranslations.ui('Export to GitHub'),
+                    child: UiText('Export to GitHub',
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'delete',
                     enabled: hasP,
-                    child: Text(AppTranslations.ui('Delete project'),
+                    child: UiText('Delete project',
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 14, color: AppColors.error)),
                   ),
@@ -607,7 +609,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                   ),
-                  child: Text(AppTranslations.ui('Apply Changes'), style: TextStyle(fontSize: 11)),
+                  child: UiText('Apply Changes', style: TextStyle(fontSize: 11)),
                 ),
               ],
             );
@@ -816,7 +818,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                             const Icon(LucideIcons.image,
                                 size: 13, color: Dt.accent),
                             const SizedBox(width: 6),
-                            Text(AppTranslations.ui('Screenshot attached'),
+                            UiText('Screenshot attached',
                                 style: GoogleFonts.plusJakartaSans(
                                     fontSize: 11, color: Dt.accent)),
                             const SizedBox(width: 6),
@@ -1138,7 +1140,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                   for (final a in decision.actions)
                     _diagnosisAction(context, a),
                   ActionChip(
-                    label: Text(AppTranslations.ui('System Logs'),
+                    label: UiText('System Logs',
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 11.5, fontWeight: FontWeight.w700)),
                     avatar: const Icon(LucideIcons.activity, size: 14),

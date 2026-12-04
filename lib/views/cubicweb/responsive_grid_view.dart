@@ -8,6 +8,8 @@ import '../../utils/preview_guard.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class ResponsiveGridView extends StatelessWidget {
   final String url;
   final bool isDark;
@@ -22,13 +24,13 @@ class ResponsiveGridView extends StatelessWidget {
           children: [
             const Icon(LucideIcons.layoutGrid, size: 48, color: Colors.grey),
             const SizedBox(height: 16),
-            Text(AppTranslations.ui('Preview not live yet'),
+            UiText('Preview not live yet',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: Colors.grey)),
             const SizedBox(height: 8),
-            Text(AppTranslations.ui('Build the project first to see responsive previews.'),
+            UiText('Build the project first to see responsive previews.',
                 style: TextStyle(fontSize: 12, color: Colors.grey)),
           ],
         ),
@@ -72,7 +74,7 @@ class ResponsiveGridView extends StatelessWidget {
         children: [
           const Icon(LucideIcons.layoutGrid, size: 18, color: Dt.accent),
           const SizedBox(width: 12),
-          Text(AppTranslations.ui('Responsive Grid'), style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w800)),
+          UiText('Responsive Grid', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w800)),
           const Spacer(),
           Text(url, style: GoogleFonts.firaCode(fontSize: 11, color: Colors.grey)),
         ],

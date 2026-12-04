@@ -9,6 +9,8 @@ import '../../utils/slide_deck.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Slide edit + AI refine dialogs.
 /// Extracted from views/slide_deck_view.dart.
 
@@ -93,21 +95,21 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                   : 'bullets',
               items: [
                 DropdownMenuItem(
-                    value: 'title', child: Text(AppTranslations.ui('Title & Subtitle'))),
+                    value: 'title', child: UiText('Title & Subtitle')),
                 DropdownMenuItem(
-                    value: 'bullets', child: Text(AppTranslations.ui('Bullet Points'))),
-                DropdownMenuItem(value: 'image', child: Text(AppTranslations.ui('Image + Text'))),
+                    value: 'bullets', child: UiText('Bullet Points')),
+                DropdownMenuItem(value: 'image', child: UiText('Image + Text')),
                 DropdownMenuItem(
-                    value: 'quote', child: Text(AppTranslations.ui('Quote / Key Insight'))),
+                    value: 'quote', child: UiText('Quote / Key Insight')),
                 DropdownMenuItem(
-                    value: 'comparison', child: Text(AppTranslations.ui('Comparison (2 Columns)'))),
-                DropdownMenuItem(value: 'stats', child: Text(AppTranslations.ui('Key Statistics'))),
+                    value: 'comparison', child: UiText('Comparison (2 Columns)')),
+                DropdownMenuItem(value: 'stats', child: UiText('Key Statistics')),
                 DropdownMenuItem(
-                    value: 'timeline', child: Text(AppTranslations.ui('Timeline / Steps'))),
+                    value: 'timeline', child: UiText('Timeline / Steps')),
                 DropdownMenuItem(
-                    value: 'summary', child: Text(AppTranslations.ui('Summary / Takeaways'))),
+                    value: 'summary', child: UiText('Summary / Takeaways')),
                 DropdownMenuItem(
-                    value: 'chart', child: Text(AppTranslations.ui('Chart (Bar / Donut / Line)'))),
+                    value: 'chart', child: UiText('Chart (Bar / Donut / Line)')),
               ],
               onChanged: (v) {
                 if (v != null) setDlg(() => layout = v);
@@ -122,9 +124,9 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                     ? chartType
                     : 'bar',
                 items: [
-                  DropdownMenuItem(value: 'bar', child: Text(AppTranslations.ui('Bar Chart'))),
-                  DropdownMenuItem(value: 'donut', child: Text(AppTranslations.ui('Donut Chart'))),
-                  DropdownMenuItem(value: 'line', child: Text(AppTranslations.ui('Line Chart'))),
+                  DropdownMenuItem(value: 'bar', child: UiText('Bar Chart')),
+                  DropdownMenuItem(value: 'donut', child: UiText('Donut Chart')),
+                  DropdownMenuItem(value: 'line', child: UiText('Line Chart')),
                 ],
                 onChanged: (v) {
                   if (v != null) setDlg(() => chartType = v);
@@ -176,7 +178,7 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dlgCtx),
-            child: Text(AppTranslations.ui('Cancel')),
+            child: UiText('Cancel'),
           ),
           FilledButton(
             onPressed: () {
@@ -207,7 +209,7 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                   chartData: cd);
               Navigator.pop(dlgCtx);
             },
-            child: Text(AppTranslations.ui('Save')),
+            child: UiText('Save'),
           ),
         ],
       ),
@@ -248,7 +250,7 @@ void showRefineDialog(BuildContext context, bool isDark, int index) {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dlgCtx),
-            child: Text(AppTranslations.ui('Cancel')),
+            child: UiText('Cancel'),
           ),
           FilledButton.icon(
             icon: loading

@@ -5,6 +5,8 @@ import '../core/colors.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class CitationChip extends StatelessWidget {
   final int index;
   final String source;
@@ -93,11 +95,11 @@ class CitationChip extends StatelessWidget {
             TextButton(
               onPressed: () => launchUrl(Uri.parse(url!),
                   mode: LaunchMode.externalApplication),
-              child: Text(AppTranslations.ui('Open Link')),
+              child: UiText('Open Link'),
             ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Close')),
+            child: UiText('Close'),
           ),
         ],
       ),

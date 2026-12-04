@@ -14,6 +14,8 @@ import 'model_switcher_cloud.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Opens the in-chat model switcher.
 ///
 /// Picking a downloaded local model swaps it in immediately — the resident model
@@ -100,7 +102,7 @@ class _ModelSwitcherSheetState extends State<ModelSwitcherSheet> {
                             .deactivateCloudProvider();
                       },
                       icon: const Icon(Icons.phone_android, size: 16),
-                      label: Text(AppTranslations.ui('Switch to Local Model'),
+                      label: UiText('Switch to Local Model',
                           style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.w700, fontSize: 13)),
                       style: OutlinedButton.styleFrom(

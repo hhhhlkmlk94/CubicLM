@@ -24,6 +24,8 @@ import 'template_sheets.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Chat composer input bar + model label.
 /// Extracted from views/chat_view.dart.
 
@@ -91,7 +93,7 @@ Widget inputBar(BuildContext context, bool isDark) {
                   children: [
                     const Icon(LucideIcons.sigma, size: 12, color: AppColors.primary),
                     const SizedBox(width: 6),
-                    Text(AppTranslations.ui('Math Preview'),
+                    UiText('Math Preview',
                       style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w800, color: AppColors.primary)),
                   ],
                 ),

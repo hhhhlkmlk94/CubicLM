@@ -14,6 +14,8 @@ import 'hub/hub_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Standalone profile page.
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -86,7 +88,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(AppTranslations.ui('Pick your avatar'),
+              UiText('Pick your avatar',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const SizedBox(height: 14),
@@ -132,7 +134,7 @@ class _ProfileBodyState extends State<_ProfileBody> {
                 },
               ),
               const SizedBox(height: 14),
-              Text(AppTranslations.ui('Ring color'),
+              UiText('Ring color',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 13, fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),

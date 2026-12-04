@@ -7,6 +7,8 @@ import 'explore/toolkit_tab.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Standalone Toolkit page (Battle Arena, Slide Maker, …).
 /// Moved out of Model Hub into its own bottom-navigation destination.
 class ToolkitView extends StatefulWidget {
@@ -142,7 +144,7 @@ class _ToolkitViewState extends State<ToolkitView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),

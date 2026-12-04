@@ -21,6 +21,8 @@ import 'app_ui.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 Color _statusColor(CliStatus s) {
   switch (s) {
     case CliStatus.ready:
@@ -89,7 +91,7 @@ void showCliManagerSheet(BuildContext context) {
             child: FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: Dt.accent),
               icon: const Icon(LucideIcons.plus, size: 18),
-              label: Text(AppTranslations.ui('Install CLI')),
+              label: UiText('Install CLI'),
               onPressed: () {
                 Navigator.pop(sheetCtx);
                 showCliCatalogSheet(context);
@@ -147,7 +149,7 @@ Widget _cliRow(BuildContext context, BuildContext sheetCtx,
             Navigator.pop(sheetCtx);
             c.openCli(m.id);
           },
-          child: Text(AppTranslations.ui('Open')),
+          child: UiText('Open'),
         ),
       // Unhealthy states get an inline Fix shortcut (§13) — full
       // actions stay in the detail sheet to keep cards clean (§5).
@@ -195,16 +197,16 @@ Widget _storageFooter(BuildContext sheetCtx, CliManagerService mgr) {
         TextButton(
           onPressed: () async {
             final ok = await Get.dialog<bool>(AlertDialog(
-              title: Text(AppTranslations.ui('Clear npm cache?')),
+              title: UiText('Clear npm cache?'),
               content: const Text(
                   'Only the download cache is removed. Installed CLIs and runtimes stay.'),
               actions: [
                 TextButton(
                     onPressed: () => Get.back(result: false),
-                    child: Text(AppTranslations.ui('Cancel'))),
+                    child: UiText('Cancel')),
                 FilledButton(
                     onPressed: () => Get.back(result: true),
-                    child: Text(AppTranslations.ui('Clear'))),
+                    child: UiText('Clear')),
               ],
             ));
             if (ok != true) return;
@@ -216,7 +218,7 @@ Widget _storageFooter(BuildContext sheetCtx, CliManagerService mgr) {
                   logHistory: false);
             }
           },
-          child: Text(AppTranslations.ui('Clear cache')),
+          child: UiText('Clear cache'),
         ),
       ]);
     },
@@ -541,7 +543,7 @@ class _CliOpSheetState extends State<_CliOpSheet> {
               width: double.infinity,
               child: OutlinedButton(
                 onPressed: () => setState(() => _cancelled = true),
-                child: Text(AppTranslations.ui('Cancel')),
+                child: UiText('Cancel'),
               ),
             )
           else if (_done)
@@ -571,7 +573,7 @@ class _CliOpSheetState extends State<_CliOpSheet> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: Text(AppTranslations.ui('Close')),
+                  child: UiText('Close'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -662,7 +664,7 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                         Navigator.pop(sheetCtx);
                         c.openCli(m.id);
                       },
-                      child: Text(AppTranslations.ui('Open')),
+                      child: UiText('Open'),
                     ),
                   ),
                 const SizedBox(height: 8),
@@ -727,7 +729,7 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                           TextButton(
                               onPressed: () =>
                                   Get.back(result: false),
-                              child: Text(AppTranslations.ui('Cancel'))),
+                              child: UiText('Cancel')),
                           FilledButton(
                             style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.error),
@@ -848,7 +850,7 @@ void showRecentCommandsSheet(
             child: Obx(() => mgr.recentCommands.isEmpty
                 ? Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Text(AppTranslations.ui('No commands yet.'),
+                    child: UiText('No commands yet.',
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             color:
@@ -893,7 +895,7 @@ void showRecentCommandsSheet(
 void showCliDetectedDialog(CliManifest m, String version) {
   final mgr = Get.find<CliManagerService>();
   Get.dialog(AlertDialog(
-    title: Text(AppTranslations.ui('New CLI detected')),
+    title: UiText('New CLI detected'),
     content: Text(
         '${m.displayName}${version.isNotEmpty ? ' $version' : ''} is now available from the terminal.\n\nAdd to Installed CLI Tools?'),
     actions: [

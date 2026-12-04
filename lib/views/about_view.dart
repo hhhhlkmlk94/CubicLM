@@ -16,6 +16,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Full about page — opens from App Settings › App Info. Surfaces the
 /// project's key facts (features, stack, links, credits) from the README.
 /// Cross-platform aware per docs/multiplatfrom.md §5.4: each platform
@@ -525,7 +527,7 @@ class AboutView extends StatelessWidget {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(AppTranslations.ui('Abir Hasan Siam'),
+                          UiText('Abir Hasan Siam',
                               style: GoogleFonts.plusJakartaSans(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,

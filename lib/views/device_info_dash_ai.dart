@@ -11,6 +11,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Card 1: AI Hardware & LLM Readiness Card for the Dashboard.
 class DashAiAdvisorCard extends StatelessWidget {
   const DashAiAdvisorCard({super.key});
@@ -86,7 +88,7 @@ class DashAiAdvisorCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(AppTranslations.ui('AI Hardware & LLM Readiness'),
+                        UiText('AI Hardware & LLM Readiness',
                             style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w800)),
@@ -124,7 +126,7 @@ class DashAiAdvisorCard extends StatelessWidget {
                 color: Theme.of(context).dividerColor.withValues(alpha: 0.5),
               ),
               const SizedBox(height: 10),
-              Text(AppTranslations.ui('On-Device Model Compatibility:'),
+              UiText('On-Device Model Compatibility:',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11.5, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),

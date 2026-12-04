@@ -26,6 +26,8 @@ import '../terminal/terminal_view.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class RuntimeSetupView extends StatefulWidget {
   const RuntimeSetupView({super.key});
 
@@ -509,7 +511,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
               else if (inFlight)
                 OutlinedButton.icon(
                   icon: const Icon(Icons.close_rounded, size: 14),
-                  label: Text(AppTranslations.ui('Cancel')),
+                  label: UiText('Cancel'),
                   onPressed: () => _installer.cancel(),
                 )
               else if (!s.available && runtimeSupported)
@@ -600,7 +602,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(AppTranslations.ui('Bundle source')),
+        title: UiText('Bundle source'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,11 +624,11 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(AppTranslations.ui('Cancel')),
+            child: UiText('Cancel'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(AppTranslations.ui('Save')),
+            child: UiText('Save'),
           ),
         ],
       ),
@@ -680,13 +682,13 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
           const SizedBox(height: 16),
           FilledButton.icon(
             icon: const Icon(LucideIcons.bot, size: 16),
-            label: Text(AppTranslations.ui('Open Agent Workspace')),
+            label: UiText('Open Agent Workspace'),
             onPressed: () => Get.to(() => const AgentWorkspaceView()),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             icon: const Icon(LucideIcons.terminal, size: 16),
-            label: Text(AppTranslations.ui('Open Terminal')),
+            label: UiText('Open Terminal'),
             onPressed: () => Get.to(() => const TerminalView()),
           ),
         ],
@@ -728,7 +730,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
             else
               FilledButton(
                 onPressed: () => Get.back(),
-                child: Text(AppTranslations.ui('Close')),
+                child: UiText('Close'),
               ),
           ],
         ),

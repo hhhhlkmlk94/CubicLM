@@ -18,6 +18,8 @@ import 'model_switcher_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class CloudModelList extends StatefulWidget {
   final ScrollController scrollController;
   final bool isDark;
@@ -422,7 +424,7 @@ class CloudModelListState extends State<CloudModelList> {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 24),
-                              child: Text(AppTranslations.ui('No matching models'),
+                              child: UiText('No matching models',
                                   style: GoogleFonts.plusJakartaSans(
                                       fontSize: 12,
                                       color:

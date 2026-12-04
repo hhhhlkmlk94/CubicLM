@@ -7,6 +7,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Memory tab: Swap/Zram card.
 /// Snapshot passed in as a plain map — fully static, never rebuilds on
 /// the sampling timer.
@@ -93,7 +95,7 @@ class SwapCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(AppTranslations.ui('Swap/ Zram'),
+                  child: UiText('Swap/ Zram',
                       style:
                           GoogleFonts.plusJakartaSans(
                               fontSize: 14,

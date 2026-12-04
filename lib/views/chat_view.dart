@@ -34,6 +34,8 @@ import '../services/tts_service.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Per-mounted-instance Scaffold key for [ChatView]. ChatView can exist
 /// twice in the tree at once (home IndexedStack + a pushed route) — a
 /// single shared GlobalKey then duplicates and corrupts the tree
@@ -409,7 +411,7 @@ class ChatView extends GetView<ChatController> {
                   Icon(LucideIcons.search,
                       size: 16, color: hasSession ? null : muted),
                   const SizedBox(width: 10),
-                  Text(AppTranslations.ui('Find in chat'),
+                  UiText('Find in chat',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 14, color: hasSession ? null : muted)),
                 ]),
@@ -421,7 +423,7 @@ class ChatView extends GetView<ChatController> {
                   Icon(LucideIcons.share2,
                       size: 16, color: hasSession ? null : muted),
                   const SizedBox(width: 10),
-                  Text(AppTranslations.ui('Export chat'),
+                  UiText('Export chat',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 14, color: hasSession ? null : muted)),
                 ]),

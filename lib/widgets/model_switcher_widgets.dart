@@ -24,6 +24,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class PinToChatRow extends StatelessWidget {
   final bool isDark;
 
@@ -141,7 +143,7 @@ class CompareRow extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dlgCtx) => AlertDialog(
-        title: Text(AppTranslations.ui('Compare with')),
+        title: UiText('Compare with'),
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
@@ -172,7 +174,7 @@ class CompareRow extends StatelessWidget {
                     if (filtered.isEmpty) {
                       return Padding(
                         padding: EdgeInsets.all(16),
-                        child: Text(AppTranslations.ui('No models found')),
+                        child: UiText('No models found'),
                       );
                     }
                     return ListView.builder(
@@ -209,7 +211,7 @@ class CompareRow extends StatelessWidget {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(dlgCtx),
-              child: Text(AppTranslations.ui('Cancel'))),
+              child: UiText('Cancel')),
         ],
       ),
     );

@@ -17,6 +17,8 @@ import 'provider_cards.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Local model card + download confirm + progress.
 /// Extracted from views/model_view.dart.
 
@@ -222,7 +224,7 @@ void _showBenchmarkInfo(BuildContext context) {
           const Icon(LucideIcons.info, size: 18, color: Dt.accent),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(AppTranslations.ui('How benchmark works'),
+            child: UiText('How benchmark works',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -247,7 +249,7 @@ void _showBenchmarkInfo(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: Text(AppTranslations.ui('Got it')),
+          child: UiText('Got it'),
         ),
       ],
     ),
@@ -799,7 +801,7 @@ Widget buildModelCard(BuildContext context, AiModel model,
                                       Dt.accent.withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
-                                child: Text(AppTranslations.ui('⚡ BEST ON DEVICE'),
+                                child: UiText('⚡ BEST ON DEVICE',
                                     style: GoogleFonts.plusJakartaSans(
                                         fontSize: 9,
                                         fontWeight: FontWeight.w800,

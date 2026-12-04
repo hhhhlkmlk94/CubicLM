@@ -27,6 +27,8 @@ import 'github_browse_sheet.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 // â”€â”€ Explore Skills Tab â”€â”€
 
 class ExploreSkillsTab extends StatelessWidget {
@@ -83,7 +85,7 @@ class ExploreSkillsTab extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () => _showImportOptions(context),
                 icon: const Icon(LucideIcons.upload, size: 16),
-                label: Text(AppTranslations.ui('Import'),
+                label: UiText('Import',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 13, fontWeight: FontWeight.w700)),
                 style: FilledButton.styleFrom(
@@ -115,11 +117,11 @@ class ExploreSkillsTab extends StatelessWidget {
               child: Column(children: [
                 Icon(LucideIcons.sparkles, size: 28, color: Theme.of(context).hintColor),
                 const SizedBox(height: 8),
-                Text(AppTranslations.ui('No skills installed'),
+                UiText('No skills installed',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                Text(AppTranslations.ui('Tap Import â†’ From file / Browse GitHub / From URL'),
+                UiText('Tap Import â†’ From file / Browse GitHub / From URL',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 12, color: Theme.of(context).hintColor)),
@@ -267,10 +269,10 @@ class ExploreSkillsTab extends StatelessWidget {
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Close'))),
+        TextButton(onPressed: () => Get.back(), child: UiText('Close')),
         FilledButton.tonal(
           onPressed: () => _shareSkill(skill),
-          child: Text(AppTranslations.ui('Share .md')),
+          child: UiText('Share .md'),
         ),
       ],
     ));
@@ -297,17 +299,17 @@ class ExploreSkillsTab extends StatelessWidget {
     Get.dialog(AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Dt.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(AppTranslations.ui('Delete skill?'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+      title: UiText('Delete skill?', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       content: Text('Delete "${skill.name}"? This cannot be undone.', style: GoogleFonts.plusJakartaSans(fontSize: 13)),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
+        TextButton(onPressed: () => Get.back(), child: UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () {
               Get.back();
               Get.find<SkillRegistryService>().delete(skill.id);
             },
-            child: Text(AppTranslations.ui('Delete'))),
+            child: UiText('Delete')),
       ],
     ));
   }
@@ -329,10 +331,10 @@ class ExploreSkillsTab extends StatelessWidget {
                       color: Theme.of(context).hintColor.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(2)))),
           const SizedBox(height: 16),
-          Text(AppTranslations.ui('Import Skill'),
+          UiText('Import Skill',
               style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
-          Text(AppTranslations.ui('All imports show a preview before saving.'),
+          UiText('All imports show a preview before saving.',
               style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Theme.of(context).hintColor)),
           const SizedBox(height: 16),
           _importOptionTile(context, isDark,
@@ -458,7 +460,7 @@ class ExploreSkillsTab extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const CircularProgressIndicator(color: Dt.accent),
                 const SizedBox(height: 12),
-                Text(AppTranslations.ui('Fetchingâ€¦'), style: GoogleFonts.plusJakartaSans(fontSize: 12)),
+                UiText('Fetchingâ€¦', style: GoogleFonts.plusJakartaSans(fontSize: 12)),
               ]))),
       barrierDismissible: false,
     );
@@ -548,12 +550,12 @@ class _UrlImportDialogState extends State<_UrlImportDialog> {
     return AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Dt.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(AppTranslations.ui('Import from URL'),
+      title: UiText('Import from URL',
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: Column(mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppTranslations.ui('Paste a direct link to a raw markdown file.'),
+            UiText('Paste a direct link to a raw markdown file.',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 12, color: Theme.of(context).hintColor)),
             const SizedBox(height: 12),
@@ -572,7 +574,7 @@ class _UrlImportDialogState extends State<_UrlImportDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Cancel'))),
+            child: UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => Navigator.pop(context, _controller.text.trim()),
@@ -620,7 +622,7 @@ class _ImportPreviewDialogState extends State<_ImportPreviewDialog> {
     return AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Dt.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(AppTranslations.ui('Import Skill'),
+      title: UiText('Import Skill',
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: SingleChildScrollView(
         child: Column(
@@ -681,7 +683,7 @@ class _ImportPreviewDialogState extends State<_ImportPreviewDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Cancel'))),
+            child: UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => Navigator.pop(
@@ -690,7 +692,7 @@ class _ImportPreviewDialogState extends State<_ImportPreviewDialog> {
                     _nameCtrl.text.trim(),
                     _descCtrl.text.trim(),
                     _authorCtrl.text.trim())),
-            child: Text(AppTranslations.ui('Import'))),
+            child: UiText('Import')),
       ],
     );
   }

@@ -26,6 +26,8 @@ import 'device_info_thermal.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// CubicDevice Info — on-device hardware dashboard (Toolkit feature).
 /// Thin shell: one tab widget per file under
 /// views/device_info_tab_*.dart.
@@ -229,7 +231,7 @@ class _DeviceInfoViewState extends State<DeviceInfoView> {
           icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Get.back(),
         ),
-        title: Text(AppTranslations.ui('CubicDevice Info'),
+        title: UiText('CubicDevice Info',
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
         actions: [

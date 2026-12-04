@@ -31,6 +31,8 @@ import '../terminal/terminal_console.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Terminal palette accents (Termux ANSI) used by the chrome.
 const _kTermBg = Color(0xFF000000);
 const _kTermChrome = Color(0xFF101014);
@@ -512,7 +514,7 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(AppTranslations.ui('Run this command?')),
+        title: UiText('Run this command?'),
         content: Text(
           '$cmd\n\nIt is classified as high risk. It will run inside '
           '${widget.cwd.isEmpty ? 'the sandbox' : widget.cwd}.',
@@ -521,10 +523,10 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
         actions: [
           TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text(AppTranslations.ui('Cancel'))),
+              child: UiText('Cancel')),
           FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: Text(AppTranslations.ui('Run'))),
+              child: UiText('Run')),
         ],
       ),
     );

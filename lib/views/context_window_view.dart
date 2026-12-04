@@ -14,6 +14,8 @@ import '../views/hub/hub_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Full Context Window page (opens from the chat context bar/ring and
 /// from the Dashboard). OpenCode-desktop style details — session,
 /// token stats, visual breakdown, raw messages — plus an Online tab
@@ -56,7 +58,7 @@ class _ContextWindowViewState extends State<ContextWindowView> {
           icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Get.back(),
         ),
-        title: Text(AppTranslations.ui('Context Window'),
+        title: UiText('Context Window',
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
       ),
@@ -182,7 +184,7 @@ class _ContextWindowViewState extends State<ContextWindowView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),
@@ -276,7 +278,7 @@ class _ContextWindowViewState extends State<ContextWindowView> {
     final msgs = cc.messages.toList();
     if (cc.currentSessionId.value.isEmpty || msgs.isEmpty) {
       return Center(
-          child: Text(AppTranslations.ui('No active session — start chatting first.'),
+          child: UiText('No active session — start chatting first.',
               style: GoogleFonts.plusJakartaSans(
                   color: Theme.of(context).hintColor)));
     }
@@ -361,7 +363,7 @@ class _ContextWindowViewState extends State<ContextWindowView> {
               crossAxisAlignment:
                   CrossAxisAlignment.start,
               children: [
-                Text(AppTranslations.ui('Context Breakdown'),
+                UiText('Context Breakdown',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         fontWeight: FontWeight.w800)),
@@ -513,7 +515,7 @@ class _ContextWindowViewState extends State<ContextWindowView> {
                 crossAxisAlignment:
                     CrossAxisAlignment.start,
                 children: [
-                  Text(AppTranslations.ui('Raw messages'),
+                  UiText('Raw messages',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
                           fontWeight: FontWeight.w800)),
@@ -785,13 +787,13 @@ class _ContextWindowViewState extends State<ContextWindowView> {
               crossAxisAlignment:
                   CrossAxisAlignment.start,
               children: [
-                Text(AppTranslations.ui('Usage by provider'),
+                UiText('Usage by provider',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
                 if (providers.isEmpty)
-                  Text(AppTranslations.ui('No cloud calls yet.'),
+                  UiText('No cloud calls yet.',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           color:

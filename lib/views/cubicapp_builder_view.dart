@@ -30,6 +30,8 @@ import 'agent/live_preview.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class CubicAppBuilderView extends StatefulWidget {
   const CubicAppBuilderView({super.key});
 
@@ -340,7 +342,7 @@ Output ONLY the JSON block. No explanation needed.''';
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(backgroundColor: Dt.accent),
                       icon: const Icon(Icons.install_mobile_rounded, size: 18),
-                      label: Text(AppTranslations.ui('Install on this device')),
+                      label: UiText('Install on this device'),
                       onPressed: _installBuiltApk,
                     ),
                   ),
@@ -354,7 +356,7 @@ Output ONLY the JSON block. No explanation needed.''';
                   Expanded(
                     child: FilledButton.icon(
                       icon: const Icon(LucideIcons.refreshCw, size: 16),
-                      label: Text(AppTranslations.ui('Retry build')),
+                      label: UiText('Retry build'),
                       onPressed: _buildOnDevice,
                     ),
                   ),
@@ -727,7 +729,7 @@ Output ONLY the JSON block. No explanation needed.''';
           if (Platform.isAndroid)
             OutlinedButton.icon(
               icon: const Icon(LucideIcons.packageOpen, size: 14),
-              label: Text(AppTranslations.ui('Install APK from device')),
+              label: UiText('Install APK from device'),
               onPressed: _installApk,
             ),
         ],
@@ -864,7 +866,7 @@ Output ONLY the JSON block. No explanation needed.''';
               TextButton.icon(
                 onPressed: _exportZip,
                 icon: const Icon(LucideIcons.download, size: 14),
-                label: Text(AppTranslations.ui('Export ZIP')),
+                label: UiText('Export ZIP'),
               ),
             ],
           ),
@@ -895,7 +897,7 @@ Output ONLY the JSON block. No explanation needed.''';
   Widget _filesPane(BuildContext context, bool isDark) {
     if (_generatedFiles.isEmpty) {
       return Center(
-        child: Text(AppTranslations.ui('Generate a project to see files here.'),
+        child: UiText('Generate a project to see files here.',
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 13, color: Theme.of(context).hintColor)),
       );

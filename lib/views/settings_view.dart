@@ -20,6 +20,8 @@ import 'settings/skills_section.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class SettingsView extends GetView<SettingsController> {
   /// When true, renders just the scrollable config sections without its
   /// own Scaffold — used inside the Nodes page's Config tab.
@@ -385,7 +387,7 @@ class _McpSectionState extends State<_McpSection> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(AppTranslations.ui('Exposed tools — model will see these'),
+                      UiText('Exposed tools — model will see these',
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -504,7 +506,7 @@ class _McpSectionState extends State<_McpSection> {
       AlertDialog(
         backgroundColor: isDark ? Dt.cardDark : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(AppTranslations.ui('Enable MCP tools?'),
+        title: UiText('Enable MCP tools?',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: SingleChildScrollView(
           child: Column(

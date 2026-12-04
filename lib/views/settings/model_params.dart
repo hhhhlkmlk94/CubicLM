@@ -16,6 +16,8 @@ import 'apple_widgets.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// LiteRT + sampling sliders + image generation cards.
 /// Extracted from views/settings_view.dart.
 
@@ -397,7 +399,7 @@ void showAutoTuneInfoDialog(BuildContext context, bool isDark) {
       actions: [
         TextButton(
           onPressed: () => Get.back(),
-          child: Text(AppTranslations.ui('Got it')),
+          child: UiText('Got it'),
         ),
       ],
     ),
@@ -621,7 +623,7 @@ Widget buildImageGenerationCard(BuildContext context, bool isDark) {
         Row(children: [
           const Icon(LucideIcons.ban, size: 16, color: Dt.accent),
           const SizedBox(width: 10),
-          Text(AppTranslations.ui('Negative prompt'),
+          UiText('Negative prompt',
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 15, fontWeight: FontWeight.w700)),
         ]),
@@ -649,7 +651,7 @@ Widget buildImageGenerationCard(BuildContext context, bool isDark) {
         Row(children: [
           const Icon(LucideIcons.gauge, size: 16, color: Dt.accent),
           const SizedBox(width: 10),
-          Text(AppTranslations.ui('Guidance (CFG)'),
+          UiText('Guidance (CFG)',
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 15, fontWeight: FontWeight.w700)),
           const Spacer(),

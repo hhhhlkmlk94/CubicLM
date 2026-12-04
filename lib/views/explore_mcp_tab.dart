@@ -21,6 +21,8 @@ import 'mcp_server_sheet.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 // â”€â”€ Explore MCP Tab â”€â”€
 
 class ExploreMcpTab extends StatefulWidget {
@@ -46,14 +48,14 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
     final ok = await Get.dialog<bool>(AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(AppTranslations.ui('Remove server?'),
+      title: UiText('Remove server?',
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       content: Text('This deletes "${cfg.name}" and its token.',
           style: GoogleFonts.plusJakartaSans(fontSize: 13)),
       actions: [
         TextButton(
             onPressed: () => Get.back(result: false),
-            child: Text(AppTranslations.ui('Cancel'))),
+            child: UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Get.back(result: true),
@@ -73,10 +75,10 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
     return Row(children: [
       Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(AppTranslations.ui('Ask before running tools'),
+        UiText('Ask before running tools',
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 13, fontWeight: FontWeight.w700)),
-        Text(AppTranslations.ui('Model shows Deny / Allow once / Always'),
+        UiText('Model shows Deny / Allow once / Always',
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 11, color: Theme.of(context).hintColor)),
       ])),
@@ -155,7 +157,7 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
           child: OutlinedButton.icon(
             onPressed: () => _openSheet(),
             icon: const Icon(LucideIcons.plus, size: 16),
-            label: Text(AppTranslations.ui('Add server'),
+            label: UiText('Add server',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 13, fontWeight: FontWeight.w700)),
             style: OutlinedButton.styleFrom(
@@ -176,7 +178,7 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
                 color: isDark ? Colors.white.withValues(alpha: 0.04) : Dt.pillMuted.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(12)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(AppTranslations.ui('Exposed tools â€” model will see these'),
+              UiText('Exposed tools â€” model will see these',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 12, fontWeight: FontWeight.w700, color: Theme.of(context).hintColor)),
               const SizedBox(height: 8),
@@ -341,10 +343,10 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
     return Get.dialog<bool>(AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(AppTranslations.ui('Enable MCP tools?'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
+      title: UiText('Enable MCP tools?', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: SingleChildScrollView(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Text(AppTranslations.ui('The model will be able to call these tools. Review them before enabling.'),
+        UiText('The model will be able to call these tools. Review them before enabling.',
             style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Theme.of(context).hintColor)),
         const SizedBox(height: 12),
         for (final t in tools)
@@ -363,7 +365,7 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
               ])),
       ])),
       actions: [
-        TextButton(onPressed: () => Get.back(result: false), child: Text(AppTranslations.ui('Cancel'))),
+        TextButton(onPressed: () => Get.back(result: false), child: UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => Get.back(result: true),

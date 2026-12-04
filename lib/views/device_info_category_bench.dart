@@ -10,6 +10,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Benchmark promo card. Fully static.
 class CategoryBenchCard extends StatelessWidget {
   const CategoryBenchCard({super.key});
@@ -38,7 +40,7 @@ class CategoryBenchCard extends StatelessWidget {
                 crossAxisAlignment:
                     CrossAxisAlignment.start,
                 children: [
-                  Text(AppTranslations.ui('Benchmark this device'),
+                  UiText('Benchmark this device',
                       style: GoogleFonts
                           .plusJakartaSans(
                               fontSize: 13.5,

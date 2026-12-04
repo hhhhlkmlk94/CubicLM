@@ -26,6 +26,8 @@ import 'apple_widgets.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 RuntimeInstaller? _installer() =>
     Get.isRegistered<RuntimeInstaller>()
         ? Get.find<RuntimeInstaller>()
@@ -73,7 +75,7 @@ Widget buildDeveloperToolsSection(BuildContext context, bool isDark) {
           if (installer == null)
             Padding(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 14),
-              child: Text(AppTranslations.ui('Runtime service starting…')),
+              child: UiText('Runtime service starting…'),
             )
           else ...[
             for (var i = 0; i < stacks.length; i++) ...[
@@ -142,7 +144,7 @@ Widget _stackRow(BuildContext context, bool isDark,
                   fontSize: 12,
                   color: Theme.of(context).hintColor))
         else if (!s.available)
-          Text(AppTranslations.ui('Coming soon'),
+          UiText('Coming soon',
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
@@ -331,7 +333,7 @@ class _LinuxRuntimeSectionState extends State<LinuxRuntimeSection> {
                           style: FilledButton.styleFrom(
                               backgroundColor: Dt.accent),
                           onPressed: _openDevOptions,
-                          child: Text(AppTranslations.ui('Open Developer options')),
+                          child: UiText('Open Developer options'),
                         ),
                       ),
                     ],

@@ -23,6 +23,8 @@ import 'chat_format.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Chat history sidebar drawer.
 /// Extracted from views/chat_view.dart.
 
@@ -432,7 +434,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                 Icon(LucideIcons.brain,
                     size: 18, color: Theme.of(context).primaryColor),
                 const SizedBox(width: 14),
-                Text(AppTranslations.ui('AI Memory'),
+                UiText('AI Memory',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -459,7 +461,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                 Icon(LucideIcons.library,
                     size: 18, color: Theme.of(context).primaryColor),
                 const SizedBox(width: 14),
-                Text(AppTranslations.ui('Prompt Library'),
+                UiText('Prompt Library',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -645,7 +647,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                     child: Row(children: [
                       const Icon(LucideIcons.share2, size: 16),
                       const SizedBox(width: 10),
-                      Text(AppTranslations.ui('Export'),
+                      UiText('Export',
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 13, fontWeight: FontWeight.w600)),
                     ]),
@@ -851,7 +853,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                   const SizedBox(height: 20),
                   Row(
                     children: [
-                      Text(AppTranslations.ui('Knowledge Base Files'),
+                      UiText('Knowledge Base Files',
                           style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.w700, fontSize: 14)),
                       const Spacer(),
@@ -878,7 +880,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                           }
                         },
                         icon: const Icon(Icons.add, size: 16),
-                        label: Text(AppTranslations.ui('Add Files')),
+                        label: UiText('Add Files'),
                       ),
                     ],
                   ),
@@ -887,7 +889,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                     Center(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
-                        child: Text(AppTranslations.ui('No files added to this project.'),
+                        child: UiText('No files added to this project.',
                             style: TextStyle(color: Theme.of(context).hintColor)),
                       ),
                     )
@@ -929,7 +931,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardColor,
-        title: Text(AppTranslations.ui('New Project')),
+        title: UiText('New Project'),
         content: TextField(
           controller: ctrl,
           autofocus: true,
@@ -944,7 +946,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: Text(AppTranslations.ui('Cancel'))),
+              child: UiText('Cancel')),
           FilledButton(
             onPressed: () {
               if (ctrl.text.trim().isNotEmpty) {

@@ -11,6 +11,8 @@ import 'translator_model_notice.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Loaded-model strip, or a compact no-model banner guiding to the Hub.
 class TranslatorModelStrip extends StatelessWidget {
   final TranslatorController c;
@@ -124,7 +126,7 @@ class TranslatorModelStrip extends StatelessWidget {
                   Row(
                     children: [
                       Flexible(
-                        child: Text(AppTranslations.ui('No local model loaded'),
+                        child: UiText('No local model loaded',
                             style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w800)),
@@ -144,7 +146,7 @@ class TranslatorModelStrip extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Text(AppTranslations.ui('Load Qwen2.5-1.5B (~1 GB) for accurate offline translation.'),
+                  UiText('Load Qwen2.5-1.5B (~1 GB) for accurate offline translation.',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           height: 1.4,
@@ -167,7 +169,7 @@ class TranslatorModelStrip extends StatelessWidget {
                 textStyle: GoogleFonts.plusJakartaSans(
                     fontSize: 12.5, fontWeight: FontWeight.w700),
               ),
-              child: Text(AppTranslations.ui('Open Hub')),
+              child: UiText('Open Hub'),
             ),
           ],
         ),

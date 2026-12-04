@@ -16,6 +16,8 @@ import 'documents_home_view.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 enum _Mode { regex, nfaToDfa, minimize, test }
 
 class AutomataSolverScreen extends StatefulWidget {
@@ -267,7 +269,7 @@ class _AutomataSolverScreenState extends State<AutomataSolverScreen> {
                         logHistory: false);
                   },
                   icon: const Icon(LucideIcons.copy, size: 13),
-                  label: Text(AppTranslations.ui('Copy table')),
+                  label: UiText('Copy table'),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),

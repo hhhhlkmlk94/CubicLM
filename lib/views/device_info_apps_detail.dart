@@ -13,6 +13,8 @@ import 'device_info_apps_row.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Storage-analysis dialog (exact copy of the original AppsTab
 /// `_showAnalyze` content). Takes the static snapshot instead of
 /// re-reading the controller so it never subscribes to ticking Rxs.
@@ -32,7 +34,7 @@ void showAppAnalyzeDialog(
     builder: (ctx) => AlertDialog(
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20)),
-      title: Text(AppTranslations.ui('Storage analyze')),
+      title: UiText('Storage analyze'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,7 +57,7 @@ void showAppAnalyzeDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: Text(AppTranslations.ui('Close')),
+          child: UiText('Close'),
         ),
       ],
     ),
@@ -304,7 +306,7 @@ void _showCompList(BuildContext context, String label,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: Text(AppTranslations.ui('Close')),
+          child: UiText('Close'),
         ),
       ],
     ),

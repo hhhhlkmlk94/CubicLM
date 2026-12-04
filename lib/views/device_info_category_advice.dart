@@ -12,6 +12,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// AI sweet-spot card: quant/size lines are static inputs; only the
 /// "Room right now" line subscribes to free RAM (tiny Obx).
 class CategoryAdviceCard extends StatelessWidget {
@@ -32,7 +34,7 @@ class CategoryAdviceCard extends StatelessWidget {
                 const Icon(LucideIcons.sparkles,
                     size: 18, color: Dt.accent),
                 const SizedBox(width: 8),
-                Text(AppTranslations.ui('AI sweet spot for this device'),
+                UiText('AI sweet spot for this device',
                     style: GoogleFonts
                         .plusJakartaSans(
                             fontSize: 13.5,

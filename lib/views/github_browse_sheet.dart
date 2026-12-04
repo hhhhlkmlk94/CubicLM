@@ -18,6 +18,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class GithubBrowseSheet extends StatefulWidget {
   final bool isDark;
   const GithubBrowseSheet({super.key, required this.isDark});
@@ -71,7 +73,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
       final ok = await Get.dialog<bool>(AlertDialog(
         backgroundColor: widget.isDark ? Dt.cardDark : Dt.card,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(AppTranslations.ui('Import Skill'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
+        title: UiText('Import Skill', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: SingleChildScrollView(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           Text(name, style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700)),
@@ -96,11 +98,11 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
                       style: GoogleFonts.plusJakartaSans(fontSize: 12, height: 1.4)))),
         ])),
         actions: [
-          TextButton(onPressed: () => Get.back(result: false), child: Text(AppTranslations.ui('Cancel'))),
+          TextButton(onPressed: () => Get.back(result: false), child: UiText('Cancel')),
           FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Dt.accent),
               onPressed: () => Get.back(result: true),
-              child: Text(AppTranslations.ui('Import'))),
+              child: UiText('Import')),
         ],
       ));
       if (ok != true) return;
@@ -134,9 +136,9 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
           child: Row(children: [
             Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(AppTranslations.ui('Browse Anthropic skills'),
+              UiText('Browse Anthropic skills',
                   style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w800)),
-              Text(AppTranslations.ui('anthropics/skills â€” flat list, no search'),
+              UiText('anthropics/skills â€” flat list, no search',
                   style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Theme.of(context).hintColor)),
             ])),
             IconButton(
@@ -172,7 +174,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
                   child: Column(mainAxisAlignment: MainAxisAlignment.center,                   children: [
                     const Icon(LucideIcons.alertTriangle, size: 32, color: AppColors.warning),
                     const SizedBox(height: 12),
-                    Text(AppTranslations.ui('Failed to load'),
+                    UiText('Failed to load',
                         style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 6),
                     Text(_error ?? snap.error.toString(),
@@ -189,7 +191,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
               final list = snap.data ?? [];
               if (list.isEmpty) {
                 return Center(
-                    child: Text(AppTranslations.ui('No skills found'),
+                    child: UiText('No skills found',
                         style: GoogleFonts.plusJakartaSans(color: Theme.of(context).hintColor)));
               }
               return ListView.separated(
@@ -229,7 +231,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                 minimumSize: const Size(0, 32),
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                            child: Text(AppTranslations.ui('Import'),
+                            child: UiText('Import',
                                 style: GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700))),
                   );
                 },

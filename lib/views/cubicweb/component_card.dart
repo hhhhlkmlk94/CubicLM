@@ -7,6 +7,8 @@ import '../../theme/design_tokens.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class ComponentPromotionCard extends StatelessWidget {
   final String name;
   final String code;
@@ -58,7 +60,7 @@ class ComponentPromotionCard extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800, fontSize: 14),
           ),
           const Spacer(),
-          Text(AppTranslations.ui('Reusable Component'), style: TextStyle(fontSize: 10, color: Colors.grey)),
+          UiText('Reusable Component', style: TextStyle(fontSize: 10, color: Colors.grey)),
         ],
       ),
     );
@@ -103,13 +105,13 @@ class ComponentPromotionCard extends StatelessWidget {
                       child: Text(code, style: GoogleFonts.firaCode(fontSize: 11)),
                     ),
                     actions: [
-                      TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Close'))),
+                      TextButton(onPressed: () => Get.back(), child: UiText('Close')),
                     ],
                   ),
                 );
               },
               icon: const Icon(LucideIcons.code, size: 14),
-              label: Text(AppTranslations.ui('View Code')),
+              label: UiText('View Code'),
             ),
           ),
           const SizedBox(width: 8),
@@ -121,7 +123,7 @@ class ComponentPromotionCard extends StatelessWidget {
                 ac.promoteComponent(name, code);
               },
               icon: const Icon(LucideIcons.plus, size: 14),
-              label: Text(AppTranslations.ui('Add to Project')),
+              label: UiText('Add to Project'),
             ),
           ),
         ],

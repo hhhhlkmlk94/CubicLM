@@ -27,6 +27,8 @@ import '../widgets/model_switcher_sheet.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Slide Maker (chat ⋮ menu): AI builds a structured deck from a topic.
 /// Text-only models reserve proper image boxes; image-capable setups can
 /// render them. Any slide can be regenerated solo or edited by hand.
@@ -81,7 +83,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppTranslations.ui('Slide Maker'),
+        title: UiText('Slide Maker',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         actions: [
           Obx(() => c.hasDeck
@@ -133,15 +135,15 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                       },
                       itemBuilder: (_) => [
                         PopupMenuItem(
-                            value: 'polish', child: Text(AppTranslations.ui('Polish Design'))),
+                            value: 'polish', child: UiText('Polish Design')),
                         PopupMenuItem(
-                            value: 'translate', child: Text(AppTranslations.ui('Translate Deck'))),
+                            value: 'translate', child: UiText('Translate Deck')),
                         PopupMenuItem(
-                            value: 'live', child: Text(AppTranslations.ui('Inject Live Data'))),
+                            value: 'live', child: UiText('Inject Live Data')),
                         PopupMenuItem(
-                            value: 'url', child: Text(AppTranslations.ui('Generate from URL'))),
+                            value: 'url', child: UiText('Generate from URL')),
                         PopupMenuItem(
-                            value: 'audit', child: Text(AppTranslations.ui('Audit Deck'))),
+                            value: 'audit', child: UiText('Audit Deck')),
                       ],
                     ),
                     const SizedBox(width: 4),
@@ -208,7 +210,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                     const Center(child: CircularProgressIndicator()),
                     const SizedBox(height: 12),
                     Center(
-                      child: Text(AppTranslations.ui('Designing your slides…'),
+                      child: UiText('Designing your slides…',
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 13,
                               color: Theme.of(context).hintColor)),

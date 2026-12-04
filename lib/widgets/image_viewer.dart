@@ -9,6 +9,8 @@ import 'package:share_plus/share_plus.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class ImageViewer extends StatefulWidget {
   final Uint8List bytes;
 
@@ -79,7 +81,7 @@ class _ImageViewerState extends State<ImageViewer> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppTranslations.ui('Image saved to gallery')),
+            content: UiText('Image saved to gallery'),
             duration: Duration(seconds: 2),
           ),
         );

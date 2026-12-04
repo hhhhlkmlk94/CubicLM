@@ -18,6 +18,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Card 3: Interactive Hardware Diagnostics & Tools Card.
 class DashToolsCard extends StatelessWidget {
   const DashToolsCard({super.key});
@@ -34,7 +36,7 @@ class DashToolsCard extends StatelessWidget {
               children: [
                 const Icon(LucideIcons.wrench, size: 20, color: Dt.accent),
                 const SizedBox(width: 8),
-                Text(AppTranslations.ui('Hardware Diagnostics & Tools'),
+                UiText('Hardware Diagnostics & Tools',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14, fontWeight: FontWeight.w800)),
               ],
@@ -337,7 +339,7 @@ class _AiBenchmarkSheetState extends State<_AiBenchmarkSheet> {
                 child: const Icon(LucideIcons.zap, size: 20, color: Dt.accent),
               ),
               const SizedBox(width: 10),
-              Text(AppTranslations.ui('AI Inference & TPS Benchmark'),
+              UiText('AI Inference & TPS Benchmark',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const Spacer(),
@@ -366,7 +368,7 @@ class _AiBenchmarkSheetState extends State<_AiBenchmarkSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(AppTranslations.ui('Est. Generation Speed'),
+                      UiText('Est. Generation Speed',
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 11, color: Theme.of(context).hintColor)),
                       const SizedBox(height: 4),
@@ -392,7 +394,7 @@ class _AiBenchmarkSheetState extends State<_AiBenchmarkSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(AppTranslations.ui('AI Hardware Tier'),
+                      UiText('AI Hardware Tier',
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 11, color: Theme.of(context).hintColor)),
                       const SizedBox(height: 4),
@@ -489,7 +491,7 @@ class _CpuStressSheetState extends State<_CpuStressSheet> {
             children: [
               const Icon(LucideIcons.flame, size: 22, color: AppColors.warning),
               const SizedBox(width: 10),
-              Text(AppTranslations.ui('CPU Stress & Throttling Test'),
+              UiText('CPU Stress & Throttling Test',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const Spacer(),
@@ -607,7 +609,7 @@ class _StorageBenchmarkSheetState extends State<_StorageBenchmarkSheet> {
             children: [
               const Icon(LucideIcons.hardDrive, size: 22, color: Dt.accent),
               const SizedBox(width: 10),
-              Text(AppTranslations.ui('Storage Speed Benchmark'),
+              UiText('Storage Speed Benchmark',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const Spacer(),
@@ -618,7 +620,7 @@ class _StorageBenchmarkSheetState extends State<_StorageBenchmarkSheet> {
             ],
           ),
           const SizedBox(height: 12),
-          Text(AppTranslations.ui('Measures internal storage Sequential Read/Write speed.'),
+          UiText('Measures internal storage Sequential Read/Write speed.',
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 12, color: Theme.of(context).hintColor)),
           const SizedBox(height: 16),

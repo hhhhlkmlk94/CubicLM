@@ -12,6 +12,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class NotificationHistoryView extends StatelessWidget {
   const NotificationHistoryView({super.key});
 
@@ -54,8 +56,8 @@ class NotificationHistoryView extends StatelessWidget {
               },
               itemBuilder: (_) => [
                 PopupMenuItem(
-                    value: 'mark_read', child: Text(AppTranslations.ui('Mark all read'))),
-                PopupMenuItem(value: 'clear', child: Text(AppTranslations.ui('Clear all'))),
+                    value: 'mark_read', child: UiText('Mark all read')),
+                PopupMenuItem(value: 'clear', child: UiText('Clear all')),
               ],
             );
           }),
@@ -231,7 +233,7 @@ class NotificationHistoryView extends StatelessWidget {
                   size: 32, color: Dt.accent),
             ),
             const SizedBox(height: 18),
-            Text(AppTranslations.ui('No notifications yet'),
+            UiText('No notifications yet',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -257,15 +259,15 @@ class NotificationHistoryView extends StatelessWidget {
       AlertDialog(
         backgroundColor: isDark ? Dt.cardDark : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(AppTranslations.ui('Clear all?'),
+        title: UiText('Clear all?',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
-        content: Text(AppTranslations.ui('This will permanently delete all notifications.'),
+        content: UiText('This will permanently delete all notifications.',
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 14, color: Theme.of(context).hintColor)),
         actions: [
           TextButton(
               onPressed: () => Get.back(),
-              child: Text(AppTranslations.ui('Cancel'),
+              child: UiText('Cancel',
                   style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.w600))),
           FilledButton(
@@ -274,7 +276,7 @@ class NotificationHistoryView extends StatelessWidget {
               Get.back();
               svc.clearAll();
             },
-            child: Text(AppTranslations.ui('Clear'),
+            child: UiText('Clear',
                 style:
                     GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
           ),

@@ -11,6 +11,8 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class BrowserFilesView extends StatefulWidget {
   const BrowserFilesView({super.key});
 
@@ -52,7 +54,7 @@ class _BrowserFilesViewState extends State<BrowserFilesView> with SingleTickerPr
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text(AppTranslations.ui('Downloads & Files'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
+        title: UiText('Downloads & Files', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
         bottom: TabBar(
           controller: _tabController,
           tabs: [

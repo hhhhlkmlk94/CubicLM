@@ -17,6 +17,8 @@ import 'setup_recommendations_view.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class OnboardingView extends StatefulWidget {
   const OnboardingView({super.key});
 
@@ -538,7 +540,7 @@ class _SetupPage extends StatelessWidget {
                 LucideIcons.listChecks, size: 30, color: Dt.accent),
           ),
           const SizedBox(height: 16),
-          Text(AppTranslations.ui('Recommended setup'),
+          UiText('Recommended setup',
               textAlign: TextAlign.center,
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 24,
@@ -546,7 +548,7 @@ class _SetupPage extends StatelessWidget {
                   letterSpacing: -0.5,
                   height: 1.1)),
           const SizedBox(height: 8),
-          Text(AppTranslations.ui('Small one-time boosts. Everything is optional — skip anytime.'),
+          UiText('Small one-time boosts. Everything is optional — skip anytime.',
               textAlign: TextAlign.center,
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 13,

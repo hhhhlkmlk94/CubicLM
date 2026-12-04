@@ -15,6 +15,8 @@ import 'chat_anims/chat_shimmer_animation.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Animation picker — wallpaper-picker style gallery.
 ///
 /// Both animations render live in phone frames and loop forever, so the
@@ -245,7 +247,7 @@ class _AnimFrame extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () => Get.toNamed(AppRoutes.cubeEditor),
                   icon: const Icon(LucideIcons.sliders, size: 13),
-                  label: Text(AppTranslations.ui('Customize 3D Cube')),
+                  label: UiText('Customize 3D Cube'),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                     minimumSize: Size.zero,

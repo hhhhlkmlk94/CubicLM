@@ -22,6 +22,8 @@ import 'sheet_view.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class DataSheetPaletteView extends StatefulWidget {
   const DataSheetPaletteView({super.key});
 
@@ -146,12 +148,12 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
     return ListView(children: [
       ListTile(
         leading: Icon(LucideIcons.search, size: 18),
-        title: Text(AppTranslations.ui('Type to search files, cells, docs'),
+        title: UiText('Type to search files, cells, docs',
             style: TextStyle(fontSize: 14)),
       ),
       ListTile(
         leading: Icon(LucideIcons.terminalSquare, size: 18),
-        title: Text(AppTranslations.ui('Type > for commands (new, backup, purge…)'),
+        title: UiText('Type > for commands (new, backup, purge…)',
             style: TextStyle(fontSize: 14)),
       ),
     ]);

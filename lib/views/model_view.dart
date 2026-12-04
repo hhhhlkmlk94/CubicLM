@@ -20,6 +20,8 @@ import '../widgets/app_ui.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class ModelView extends GetView<ModelController> {
   const ModelView({super.key});
 
@@ -491,7 +493,7 @@ class ModelView extends GetView<ModelController> {
             Icon(LucideIcons.gauge, size: 16, color: Theme.of(context).primaryColor),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(AppTranslations.ui('Usage (estimate)'),
+              child: UiText('Usage (estimate)',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 13, fontWeight: FontWeight.w800)),
             ),
@@ -692,7 +694,7 @@ class ModelView extends GetView<ModelController> {
                     : Colors.black.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Text(AppTranslations.ui('Sync now'),
+              child: UiText('Sync now',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -708,7 +710,7 @@ class ModelView extends GetView<ModelController> {
       BuildContext context, CloudModelController cloudModels) {
     const options = [6, 12, 24, 48, 168];
     Get.dialog(AlertDialog(
-      title: Text(AppTranslations.ui('Model sync interval')),
+      title: UiText('Model sync interval'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -734,7 +736,7 @@ class ModelView extends GetView<ModelController> {
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Close'))),
+        TextButton(onPressed: () => Get.back(), child: UiText('Close')),
       ],
     ));
   }

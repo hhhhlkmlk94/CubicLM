@@ -10,6 +10,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Full-screen prompt library / explorer with categories, search, and custom prompts.
 class PromptLibraryView extends StatefulWidget {
   const PromptLibraryView({super.key});
@@ -104,7 +106,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
           icon: const Icon(LucideIcons.arrowLeft, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(AppTranslations.ui('Prompt Library'),
+        title: UiText('Prompt Library',
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
       ),
@@ -203,7 +205,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
               final items = _filtered();
               if (items.isEmpty) {
                 return Center(
-                  child: Text(AppTranslations.ui('No prompts found'),
+                  child: UiText('No prompts found',
                       style: GoogleFonts.plusJakartaSans(
                           color: Dt.textSecondary, fontSize: 14)),
                 );
@@ -378,7 +380,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
       context: context,
       builder: (ctx) => StatefulBuilder(builder: (ctx, setDialogState) {
         return AlertDialog(
-          title: Text(AppTranslations.ui('Create Custom Prompt'),
+          title: UiText('Create Custom Prompt',
               style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
           content: SingleChildScrollView(
             child: Column(
@@ -443,7 +445,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text(AppTranslations.ui('Cancel'))),
+                child: UiText('Cancel')),
             FilledButton(
               onPressed: () {
                 if (nameCtrl.text.trim().isNotEmpty &&

@@ -10,6 +10,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// All mainstream mobile processors per category tier, grouped by
 /// brand. Covers 2014–2026 lineups (Snapdragon, Dimensity, Helio,
 /// Exynos, Tensor, Kirin, Unisoc + Apple A-series as reference).
@@ -617,7 +619,7 @@ class SocTableView extends StatelessWidget {
       ),
       body: entry == null
           ? Center(
-              child: Text(AppTranslations.ui('No table for this tier.'),
+              child: UiText('No table for this tier.',
                   style: GoogleFonts.plusJakartaSans(
                       color:
                           Theme.of(context).hintColor)))
@@ -739,7 +741,7 @@ class _SocAllTableViewState extends State<SocAllTableView> {
           icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Get.back(),
         ),
-        title: Text(AppTranslations.ui('All processors'),
+        title: UiText('All processors',
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 19)),
       ),

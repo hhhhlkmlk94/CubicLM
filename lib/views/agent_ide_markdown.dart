@@ -18,6 +18,8 @@ import 'cubicweb/component_card.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class ArchitectureSyntax extends md.BlockSyntax {
   @override
   RegExp get pattern => RegExp(r'^<architecture>');
@@ -63,7 +65,7 @@ class ArchitectureElementBuilder extends MarkdownElementBuilder {
             children: [
               const Icon(LucideIcons.gitBranch, size: 16, color: Colors.blueAccent),
               const SizedBox(width: 8),
-              Text(AppTranslations.ui('INTERACTIVE ARCHITECTURE'), style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: Colors.blueAccent)),
+              UiText('INTERACTIVE ARCHITECTURE', style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: Colors.blueAccent)),
             ],
           ),
           const SizedBox(height: 16),
@@ -86,7 +88,7 @@ class ArchitectureElementBuilder extends MarkdownElementBuilder {
             }).toList(),
           ),
           const SizedBox(height: 8),
-          Text(AppTranslations.ui('Tap a component to open its code'), style: TextStyle(fontSize: 9, color: Colors.grey)),
+          UiText('Tap a component to open its code', style: TextStyle(fontSize: 9, color: Colors.grey)),
         ],
       ),
     );

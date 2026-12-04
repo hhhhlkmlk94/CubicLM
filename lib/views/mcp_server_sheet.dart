@@ -17,6 +17,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Add/edit bottom sheet for one MCP server. Shared entry point for
 /// server management (Explore list; Settings links here).
 class McpServerSheet extends StatefulWidget {
@@ -209,7 +211,7 @@ class _McpServerSheetState extends State<McpServerSheet> {
                           borderRadius: BorderRadius.circular(12)),
                       isDense: true)),
               const SizedBox(height: 4),
-              Text(AppTranslations.ui('Token stored in secure storage, never in Hive.'),
+              UiText('Token stored in secure storage, never in Hive.',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       color: Theme.of(context).hintColor)),

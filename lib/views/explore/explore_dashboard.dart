@@ -34,6 +34,8 @@ import 'local_model_card.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Dashboard page content hosted inside Explore (ModelView).
 class ExploreDashboard extends StatefulWidget {
   const ExploreDashboard({super.key});
@@ -472,7 +474,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(AppTranslations.ui('Reading device memory…'),
+                child: UiText('Reading device memory…',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
@@ -564,7 +566,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(AppTranslations.ui('Active Intelligence')),
+        title: UiText('Active Intelligence'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -601,7 +603,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),
@@ -922,7 +924,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                             } catch (_) {}
                           },
                           icon: const Icon(LucideIcons.download, size: 17),
-                          label: Text(AppTranslations.ui('Download models'),
+                          label: UiText('Download models',
                               style: GoogleFonts.plusJakartaSans(
                                   fontWeight: FontWeight.w700)),
                           style: FilledButton.styleFrom(
@@ -948,7 +950,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                               icon: const Icon(
                                   Icons.file_upload_outlined,
                                   size: 16),
-                              label: Text(AppTranslations.ui('Import from storage'),
+                              label: UiText('Import from storage',
                                   style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700)),
@@ -977,7 +979,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                               },
                               icon: const Icon(LucideIcons.link,
                                   size: 16),
-                              label: Text(AppTranslations.ui('Add model URL'),
+                              label: UiText('Add model URL',
                                   style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700)),

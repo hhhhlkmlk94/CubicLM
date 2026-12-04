@@ -18,6 +18,8 @@ import 'datasheet_home_view.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class HybridEditorView extends StatefulWidget {
   final String fileId;
   const HybridEditorView({super.key, required this.fileId});
@@ -132,7 +134,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
     final confirmCtrl = TextEditingController();
     var copied = false;
     Get.dialog(AlertDialog(
-      title: Text(AppTranslations.ui('Delete block?'),
+      title: UiText('Delete block?',
           style: TextStyle(color: Colors.red)),
       content: StatefulBuilder(
         builder: (ctx, setState) => Column(
@@ -177,7 +179,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
+            onPressed: () => Get.back(), child: UiText('Cancel')),
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: confirmCtrl.text.trim() == b.title.trim()
@@ -195,7 +197,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                   snackPosition: SnackPosition.BOTTOM);
             }
           },
-          child: Text(AppTranslations.ui('Delete')),
+          child: UiText('Delete'),
         ),
       ],
     ));
@@ -221,7 +223,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Padding(
             padding: EdgeInsets.all(12),
-            child: Text(AppTranslations.ui('Append component'),
+            child: UiText('Append component',
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -258,7 +260,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: Center(child: Text(AppTranslations.ui('File not found.'))),
+          body: Center(child: UiText('File not found.')),
         );
       }
       return Scaffold(
@@ -290,12 +292,12 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                         const Icon(LucideIcons.layoutGrid,
                             size: 44, color: Colors.grey),
                         const SizedBox(height: 12),
-                        Text(AppTranslations.ui('Empty canvas.')),
+                        UiText('Empty canvas.'),
                         const SizedBox(height: 12),
                         FilledButton.icon(
                           onPressed: () => _appendMenu(f),
                           icon: const Icon(LucideIcons.plus, size: 16),
-                          label: Text(AppTranslations.ui('Append component')),
+                          label: UiText('Append component'),
                         ),
                       ],
                     ),
@@ -513,7 +515,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
           Row(children: [
             OutlinedButton.icon(
               icon: const Icon(LucideIcons.copy, size: 14),
-              label: Text(AppTranslations.ui('Copy link')),
+              label: UiText('Copy link'),
               onPressed: () {
                 if ((b.referenceUrl ?? '').isEmpty) return;
                 _copy(b.referenceUrl!, 'URL');
@@ -768,7 +770,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppTranslations.ui('Prompt Frame template'),
+        UiText('Prompt Frame template',
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 9,
                 fontWeight: FontWeight.w800,
@@ -861,18 +863,18 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       return;
     }
     Get.dialog(AlertDialog(
-      title: Text(AppTranslations.ui('Delete tab?')),
+      title: UiText('Delete tab?'),
       content: Text(
           '"${tab.title.isEmpty ? 'Tab ${active + 1}' : tab.title}" and its content will be removed.'),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
+            onPressed: () => Get.back(), child: UiText('Cancel')),
         FilledButton(
           onPressed: () {
             Get.back();
             remove();
           },
-          child: Text(AppTranslations.ui('Delete')),
+          child: UiText('Delete'),
         ),
       ],
     ));

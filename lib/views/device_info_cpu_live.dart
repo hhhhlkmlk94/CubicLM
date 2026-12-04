@@ -8,6 +8,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// CPU tab: live per-core frequency bars (Dashboard grid shows the same).
 /// The ONLY widget on this tab that rebuilds on the 2s sampling timer:
 /// it subscribes to [DeviceInfoController.paintVersion] (read first) and
@@ -35,7 +37,7 @@ class CpuLiveFreqCard extends StatelessWidget {
             crossAxisAlignment:
                 CrossAxisAlignment.start,
             children: [
-              Text(AppTranslations.ui('Live frequency'),
+              UiText('Live frequency',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 13,
                       fontWeight: FontWeight.w800)),

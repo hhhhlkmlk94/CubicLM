@@ -7,6 +7,8 @@ import 'device_info_category.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Shared bits for the Category tab sections (moved verbatim out of
 /// the tab file so each section lives in its own file).
 void showCatInfo(BuildContext context, String title, String body) {
@@ -26,7 +28,7 @@ void showCatInfo(BuildContext context, String title, String body) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: Text(AppTranslations.ui('Got it')),
+          child: UiText('Got it'),
         ),
       ],
     ),

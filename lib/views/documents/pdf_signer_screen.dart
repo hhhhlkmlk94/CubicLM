@@ -18,6 +18,8 @@ import 'documents_home_view.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 const double _signDpi = 120.0;
 
 class PdfSignerScreen extends StatefulWidget {
@@ -306,7 +308,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                 child: SegmentedButton<bool>(
                   segments: [
                     ButtonSegment(value: false, label: Text('Draw')),
-                    ButtonSegment(value: true, label: Text(AppTranslations.ui('Digital ID'))),
+                    ButtonSegment(value: true, label: UiText('Digital ID')),
                   ],
                   selected: {_digital},
                   onSelectionChanged: (s) => setState(() {
@@ -337,7 +339,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                 OutlinedButton.icon(
                   onPressed: () => _share(_result!, '${_pdf!.stem}-signed.pdf'),
                   icon: const Icon(LucideIcons.share2, size: 14),
-                  label: Text(AppTranslations.ui('Share')),
+                  label: UiText('Share'),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),
@@ -386,7 +388,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                         _result = null;
                       }),
                   icon: const Icon(LucideIcons.eraser, size: 14),
-                  label: Text(AppTranslations.ui('Clear')),
+                  label: UiText('Clear'),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),
@@ -409,7 +411,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                     }
                   },
                   icon: const Icon(LucideIcons.check, size: 14),
-                  label: Text(AppTranslations.ui('Use signature')),
+                  label: UiText('Use signature'),
                 ),
               ),
             ],

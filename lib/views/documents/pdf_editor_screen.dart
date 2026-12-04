@@ -16,6 +16,8 @@ import 'documents_home_view.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 const double _dpi = 120.0;
 
 class PdfEditorScreen extends StatefulWidget {
@@ -112,7 +114,7 @@ class _PdfEditorScreenState extends State<PdfEditorScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: DocInk.panel,
-        title: Text(AppTranslations.ui('Add text'),
+        title: UiText('Add text',
             style: GoogleFonts.firaCode(fontSize: 13, color: DocInk.text)),
         content: TextField(
           controller: controller,
@@ -124,7 +126,7 @@ class _PdfEditorScreenState extends State<PdfEditorScreen> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text(AppTranslations.ui('Cancel'))),
+              child: UiText('Cancel')),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
               child: const Text('Add')),

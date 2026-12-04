@@ -26,6 +26,8 @@ import '../widgets/thinking_orb.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Dedicated App Settings page — personalisation & about info.
 ///
 /// Split out of the main Config page: appearance (theme), typography
@@ -83,7 +85,7 @@ class AppSettingsView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(AppTranslations.ui('Code Editor Comparison')),
+        title: UiText('Code Editor Comparison'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -101,7 +103,7 @@ class AppSettingsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),
@@ -1134,7 +1136,7 @@ class AppSettingsView extends GetView<SettingsController> {
     final picked = await showDialog<int>(
       context: context,
       builder: (dlgCtx) => SimpleDialog(
-        title: Text(AppTranslations.ui('Re-lock after')),
+        title: UiText('Re-lock after'),
         children: [
           for (final m in SettingsController.lockTimeoutOptions)
             SimpleDialogOption(
@@ -1298,7 +1300,7 @@ class AppSettingsView extends GetView<SettingsController> {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            Text(AppTranslations.ui('Context window display'),
+            UiText('Context window display',
                 style: GoogleFonts.plusJakartaSans(
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),

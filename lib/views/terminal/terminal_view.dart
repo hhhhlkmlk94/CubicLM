@@ -26,6 +26,8 @@ import 'terminal_console.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class TerminalView extends StatefulWidget {
   const TerminalView({super.key});
 
@@ -706,7 +708,7 @@ class _TerminalViewState extends State<TerminalView>
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
+          TextButton(onPressed: () => Get.back(), child: UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFFCF6679)),
@@ -719,7 +721,7 @@ class _TerminalViewState extends State<TerminalView>
                 _launchLegacy(cmd);
               }
             },
-            child: Text(AppTranslations.ui('Run')),
+            child: UiText('Run'),
           ),
         ],
       ),
@@ -835,14 +837,14 @@ class _TerminalViewState extends State<TerminalView>
             },
             itemBuilder: (_) => [
               PopupMenuItem(
-                  value: 'export', child: Text(AppTranslations.ui('Export transcript'))),
-              PopupMenuItem(value: 'copy', child: Text(AppTranslations.ui('Copy screen'))),
+                  value: 'export', child: UiText('Export transcript')),
+              PopupMenuItem(value: 'copy', child: UiText('Copy screen')),
               PopupMenuItem(
-                  value: 'clear', child: Text(AppTranslations.ui('Clear terminal'))),
+                  value: 'clear', child: UiText('Clear terminal')),
               const PopupMenuDivider(),
               PopupMenuItem(
-                  value: 'restart', child: Text(AppTranslations.ui('Restart shell'))),
-              PopupMenuItem(value: 'stop', child: Text(AppTranslations.ui('Stop shell'))),
+                  value: 'restart', child: UiText('Restart shell')),
+              PopupMenuItem(value: 'stop', child: UiText('Stop shell')),
             ],
           ),
         ],
@@ -1552,7 +1554,7 @@ class _TerminalViewState extends State<TerminalView>
                 dense: true,
                 leading: const Icon(Icons.restart_alt_rounded,
                     size: 19, color: Color(0xFF9AA0A6)),
-                title: Text(AppTranslations.ui('Restart shell'),
+                title: UiText('Restart shell',
                     style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                 onTap: () {
                   Navigator.of(context).maybePop();
@@ -1563,7 +1565,7 @@ class _TerminalViewState extends State<TerminalView>
                 dense: true,
                 leading: const Icon(Icons.save_alt_rounded,
                     size: 19, color: Color(0xFF9AA0A6)),
-                title: Text(AppTranslations.ui('Export transcript'),
+                title: UiText('Export transcript',
                     style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                 onTap: () {
                   Navigator.of(context).maybePop();
@@ -1700,7 +1702,7 @@ class _TerminalViewState extends State<TerminalView>
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      Text(AppTranslations.ui('Font size'),
+                      UiText('Font size',
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -1811,7 +1813,7 @@ class _TerminalViewState extends State<TerminalView>
                       setSheet(() {});
                     },
                     icon: const Icon(Icons.restore_rounded, size: 16),
-                    label: Text(AppTranslations.ui('Reset to Termux defaults')),
+                    label: UiText('Reset to Termux defaults'),
                   ),
                 ],
               ),

@@ -9,6 +9,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Update-center preferences (Update page → ⋮ → Update Settings).
 ///
 /// DOWNLOADS controls when the auto path may fetch an APK (Android only);
@@ -39,7 +41,7 @@ class UpdateSettingsView extends StatelessWidget {
     final svc = _svc;
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppTranslations.ui('Update Settings'),
+        title: UiText('Update Settings',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       ),
       body: ListView(

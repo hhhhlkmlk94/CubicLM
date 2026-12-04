@@ -10,6 +10,8 @@ import 'file_cards.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class DiffView extends StatefulWidget {
   final bool isDark;
   final bool fullPage;
@@ -68,7 +70,7 @@ class _DiffViewState extends State<DiffView> {
                 if (_selectedPath != null)
                   Expanded(child: _diffSplitView(_selectedPath!, c.pendingChanges[_selectedPath!]!))
                 else
-                  Expanded(child: Center(child: Text(AppTranslations.ui('No changes to review')))),
+                  Expanded(child: Center(child: UiText('No changes to review'))),
               ],
             ),
           ),
@@ -127,7 +129,7 @@ class _DiffViewState extends State<DiffView> {
           const SizedBox(width: 12),
           FilledButton.icon(
             icon: const Icon(LucideIcons.check, size: 16),
-            label: Text(AppTranslations.ui('Apply All Changes')),
+            label: UiText('Apply All Changes'),
             style: FilledButton.styleFrom(
               backgroundColor: Dt.accent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -151,7 +153,7 @@ class _DiffViewState extends State<DiffView> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text(AppTranslations.ui('MODIFIED FILES'), style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.grey, letterSpacing: 0.5)),
+            child: UiText('MODIFIED FILES', style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.grey, letterSpacing: 0.5)),
           ),
           Expanded(
             child: ListView.builder(

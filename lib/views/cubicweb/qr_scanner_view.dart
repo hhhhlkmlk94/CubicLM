@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class QrScannerView extends StatelessWidget {
   const QrScannerView({super.key});
 
@@ -11,7 +13,7 @@ class QrScannerView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppTranslations.ui('Scan QR Code')),
+        title: UiText('Scan QR Code'),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),

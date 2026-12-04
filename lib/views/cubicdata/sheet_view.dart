@@ -20,6 +20,8 @@ import '../../theme/design_tokens.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class SheetEditorView extends StatefulWidget {
   final String fileId;
   const SheetEditorView({super.key, required this.fileId});
@@ -274,7 +276,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
+              onPressed: () => Get.back(), child: UiText('Cancel')),
           FilledButton(
             onPressed: () {
               if (level == LockLevel.vault && pwCtrl.text.isEmpty) {
@@ -324,7 +326,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
           actions: [
             TextButton(
                 onPressed: () => Get.back(),
-                child: Text(AppTranslations.ui('Keep locked'))),
+                child: UiText('Keep locked')),
             FilledButton(
                 onPressed: () {
                   Get.back();
@@ -348,7 +350,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
           actions: [
             TextButton(
                 onPressed: () => Get.back(),
-                child: Text(AppTranslations.ui('Cancel'))),
+                child: UiText('Cancel')),
             FilledButton(
               onPressed: () {
                 if (pwCtrl.text == cell.lockPassword) {
@@ -373,12 +375,12 @@ class _SheetEditorViewState extends State<SheetEditorView> {
           actions: [
             TextButton(
                 onPressed: () => Get.back(),
-                child: Text(AppTranslations.ui('Cancel'))),
+                child: UiText('Cancel')),
           ],
         ));
         // Phrase input lives in the same dialog via a second step.
         Get.dialog(AlertDialog(
-          title: Text(AppTranslations.ui('Type RESTORE')),
+          title: UiText('Type RESTORE'),
           content: TextField(
             controller: phraseCtrl,
             autofocus: true,
@@ -554,7 +556,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
                         fontWeight: FontWeight.w800, fontSize: 13)),
                 const SizedBox(height: 4),
                 if (cell?.history == null || cell!.history!.isEmpty)
-                  Text(AppTranslations.ui('No edits yet.'),
+                  UiText('No edits yet.',
                       style: TextStyle(fontSize: 12))
                 else
                   for (final h in cell.history!.reversed.take(20))
@@ -584,14 +586,14 @@ class _SheetEditorViewState extends State<SheetEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: Center(child: Text(AppTranslations.ui('File not found.'))),
+          body: Center(child: UiText('File not found.')),
         );
       }
       final sheet = _sheet;
       if (sheet == null) {
         return Scaffold(
           appBar: AppBar(title: Text(f.name)),
-          body: Center(child: Text(AppTranslations.ui('No sheets yet.'))),
+          body: Center(child: UiText('No sheets yet.')),
         );
       }
       final sel = _selected;
@@ -614,10 +616,10 @@ class _SheetEditorViewState extends State<SheetEditorView> {
             PopupMenuButton<String>(
               onSelected: (v) => _sheetMenu(f, v),
               itemBuilder: (_) => [
-                PopupMenuItem(value: 'add', child: Text(AppTranslations.ui('Add sheet'))),
+                PopupMenuItem(value: 'add', child: UiText('Add sheet')),
                 PopupMenuItem(
-                    value: 'duplicate', child: Text(AppTranslations.ui('Duplicate sheet'))),
-                PopupMenuItem(value: 'delete', child: Text(AppTranslations.ui('Delete sheet'))),
+                    value: 'duplicate', child: UiText('Duplicate sheet')),
+                PopupMenuItem(value: 'delete', child: UiText('Delete sheet')),
               ],
             ),
           ],
@@ -1207,10 +1209,10 @@ class _SheetEditorViewState extends State<SheetEditorView> {
       }
       Get.dialog(AlertDialog(
         title: Text('Delete ${sheet.name}?'),
-        content: Text(AppTranslations.ui('Cells in this sheet will be lost.')),
+        content: UiText('Cells in this sheet will be lost.'),
         actions: [
           TextButton(
-              onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
+              onPressed: () => Get.back(), child: UiText('Cancel')),
           FilledButton(
             onPressed: () {
               f.sheets = sheets.where((s) => s.id != sheet.id).toList();
@@ -1220,7 +1222,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
               _c.saveFile(f, detail: 'Deleted ${sheet.name}');
               Get.back();
             },
-            child: Text(AppTranslations.ui('Delete')),
+            child: UiText('Delete'),
           ),
         ],
       ));

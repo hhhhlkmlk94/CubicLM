@@ -20,6 +20,8 @@ import 'chat_widgets.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Prompt template + add-to-chat sheets.
 /// Extracted from views/chat_view.dart.
 
@@ -71,7 +73,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   if (list.isEmpty) {
                     return Padding(
                       padding: const EdgeInsets.all(20),
-                      child: Text(AppTranslations.ui('No templates found'),
+                      child: UiText('No templates found',
                           style: TextStyle(color: Theme.of(context).hintColor)),
                     );
                   }
@@ -128,7 +130,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: FilledButton.tonalIcon(
                       icon: const Icon(LucideIcons.library, size: 16),
-                      label: Text(AppTranslations.ui('Browse Library')),
+                      label: UiText('Browse Library'),
                       onPressed: () {
                         Navigator.pop(sheetCtx);
                         Get.to(() => const PromptLibraryView());
@@ -143,7 +145,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(LucideIcons.upload, size: 16),
-                      label: Text(AppTranslations.ui('Export mine')),
+                      label: UiText('Export mine'),
                       onPressed: () {
                         final bundle = _c.exportCustomTemplates();
                         Share.share(bundle,
@@ -155,7 +157,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(LucideIcons.download, size: 16),
-                      label: Text(AppTranslations.ui('Import')),
+                      label: UiText('Import'),
                       onPressed: () async {
                         final res = await FilePicker.pickFiles(
                           type: FileType.custom,
@@ -192,7 +194,7 @@ void showTemplateEditor(BuildContext context, bool isDark) {
   showDialog(
     context: context,
     builder: (dlgCtx) => AlertDialog(
-      title: Text(AppTranslations.ui('New template')),
+      title: UiText('New template'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -213,7 +215,7 @@ void showTemplateEditor(BuildContext context, bool isDark) {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(dlgCtx),
-            child: Text(AppTranslations.ui('Cancel'))),
+            child: UiText('Cancel')),
         FilledButton(
             onPressed: () {
               if (nameCtrl.text.trim().isEmpty ||
@@ -223,7 +225,7 @@ void showTemplateEditor(BuildContext context, bool isDark) {
               _c.addPromptTemplate(nameCtrl.text, bodyCtrl.text);
               Navigator.pop(dlgCtx);
             },
-            child: Text(AppTranslations.ui('Save'))),
+            child: UiText('Save')),
       ],
     ),
   );

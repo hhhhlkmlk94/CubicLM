@@ -9,6 +9,8 @@ import '../models/task_model.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class TaskView extends GetView<TaskController> {
   const TaskView({super.key});
 
@@ -25,7 +27,7 @@ class TaskView extends GetView<TaskController> {
             child: Container(color: Colors.transparent),
           ),
         ),
-        title: Text(AppTranslations.ui('Autonomous Agent'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800, fontSize: 24, letterSpacing: -0.5)),
+        title: UiText('Autonomous Agent', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800, fontSize: 24, letterSpacing: -0.5)),
       ),
       body: Obx(() {
         if (controller.currentTask.value != null) return _buildTaskDetail(context, controller.currentTask.value!, isDark);
@@ -36,7 +38,7 @@ class TaskView extends GetView<TaskController> {
         return FloatingActionButton.extended(
           onPressed: () => _showCreateDialog(context, isDark),
           icon: const Icon(Icons.add_rounded, size: 22),
-          label: Text(AppTranslations.ui('New Objective'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+          label: UiText('New Objective', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
         );
       }),
     );
@@ -53,9 +55,9 @@ class TaskView extends GetView<TaskController> {
           ),
           child: const Icon(Icons.auto_awesome_rounded, size: 36, color: AppColors.primary)),
         const SizedBox(height: 24),
-        Text(AppTranslations.ui('Agent Idle'), style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.onSurface)),
+        UiText('Agent Idle', style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.onSurface)),
         const SizedBox(height: 10),
-        Text(AppTranslations.ui('Instruct the AI to plan complex multi-step operations, then export them as an ADB script to run from your PC.'), textAlign: TextAlign.center,
+        UiText('Instruct the AI to plan complex multi-step operations, then export them as an ADB script to run from your PC.', textAlign: TextAlign.center,
           style: GoogleFonts.plusJakartaSans(fontSize: 15, color: Theme.of(context).hintColor, fontWeight: FontWeight.w500)),
       ]));
     }
@@ -117,10 +119,10 @@ class TaskView extends GetView<TaskController> {
           return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             const CircularProgressIndicator(strokeWidth: 3),
             const SizedBox(height: 20),
-            Text(AppTranslations.ui('Synthesizing operational plan…'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, color: Theme.of(context).hintColor)),
+            UiText('Synthesizing operational plan…', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, color: Theme.of(context).hintColor)),
           ]));
         }
-        if (current.steps.isEmpty) return Center(child: Text(AppTranslations.ui('No logic units generated.'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600, color: Theme.of(context).hintColor)));
+        if (current.steps.isEmpty) return Center(child: UiText('No logic units generated.', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600, color: Theme.of(context).hintColor)));
 
         return ListView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -141,7 +143,7 @@ class TaskView extends GetView<TaskController> {
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               const Icon(Icons.check_circle_rounded, color: AppColors.success, size: 20),
               const SizedBox(width: 10),
-              Text(AppTranslations.ui('Objective Reached'), style: GoogleFonts.plusJakartaSans(color: AppColors.success, fontWeight: FontWeight.w800)),
+              UiText('Objective Reached', style: GoogleFonts.plusJakartaSans(color: AppColors.success, fontWeight: FontWeight.w800)),
             ]));
         }
         if (current.status == 'exported') {
@@ -153,7 +155,7 @@ class TaskView extends GetView<TaskController> {
               const Icon(Icons.terminal_rounded, color: AppColors.primary, size: 20),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(AppTranslations.ui('Script exported — run it from a PC with adb shell'),
+                child: UiText('Script exported — run it from a PC with adb shell',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.plusJakartaSans(color: AppColors.primary, fontWeight: FontWeight.w800)),
               ),
@@ -252,7 +254,7 @@ class TaskView extends GetView<TaskController> {
     // keyboard-dismiss rebuild then touches a dead controller
     // ("TextEditingController was used after being disposed").
     showDialog(context: context, builder: (ctx) => AlertDialog(
-      title: Text(AppTranslations.ui('Initialize Objective'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
+      title: UiText('Initialize Objective', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: TextField(
         controller: textCtrl, autofocus: true, maxLines: 4,
         style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w500),

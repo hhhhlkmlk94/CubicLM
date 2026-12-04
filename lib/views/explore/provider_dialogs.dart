@@ -13,6 +13,8 @@ import 'provider_theme.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Provider key dialogs (add custom provider, save API key).
 /// Extracted from views/model_view.dart.
 void showCustomProviderDialog(
@@ -360,7 +362,7 @@ void showCustomProviderDialog(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
         ),
-        child: Text(AppTranslations.ui('Save'),
+        child: UiText('Save',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       ),
     ],
@@ -610,7 +612,7 @@ void showProviderKeyDialog(
                           children: [
                             const Icon(Icons.verified_outlined, size: 18),
                             const SizedBox(width: 8),
-                            Text(AppTranslations.ui('Verify Key'),
+                            UiText('Verify Key',
                                 style: GoogleFonts.plusJakartaSans(
                                     fontWeight: FontWeight.w800, fontSize: 14)),
                           ],
@@ -647,7 +649,7 @@ void showProviderKeyDialog(
                   children: [
                     const Icon(Icons.save_outlined, size: 18),
                     const SizedBox(width: 8),
-                    Text(AppTranslations.ui('Save Key'),
+                    UiText('Save Key',
                         style: GoogleFonts.plusJakartaSans(
                             fontWeight: FontWeight.w800, fontSize: 14)),
                   ],
@@ -675,7 +677,7 @@ void showProviderKeyDialog(
             foregroundColor: Colors.red,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           ),
-          child: Text(AppTranslations.ui('Remove Key'),
+          child: UiText('Remove Key',
               style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600)),
         ),
       TextButton(

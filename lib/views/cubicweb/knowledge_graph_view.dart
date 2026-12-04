@@ -9,6 +9,8 @@ import '../../core/colors.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class KnowledgeGraphView extends StatefulWidget {
   final bool isDark;
   final Function(String) onFileClick;
@@ -131,7 +133,7 @@ class _KnowledgeGraphViewState extends State<KnowledgeGraphView> {
                 children: [
                   const Icon(LucideIcons.gitBranch, size: 16, color: Colors.blueAccent),
                   const SizedBox(width: 8),
-                  Text(AppTranslations.ui('Project Architecture'), style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w800)),
+                  UiText('Project Architecture', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w800)),
                 ],
               ),
             ),

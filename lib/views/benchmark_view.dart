@@ -16,6 +16,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Live local-AI benchmark page (CubicDevice Info → Category →
 /// Benchmark). Warm-up (discarded) + 3 measured reps on the
 /// production inference path, with a live gauge, streaming preview,
@@ -74,7 +76,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),
@@ -328,7 +330,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
                     children: [
                       Row(
                         children: [
-                          Text(AppTranslations.ui('LIVE INFERENCE'),
+                          UiText('LIVE INFERENCE',
                               style: GoogleFonts
                                   .plusJakartaSans(
                                       fontSize: 11,
@@ -427,7 +429,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
                     ),
                     const SizedBox(height: 6),
                     if (c.history.isEmpty)
-                      Text(AppTranslations.ui('No runs yet.'),
+                      UiText('No runs yet.',
                           style: GoogleFonts
                               .plusJakartaSans(
                                   fontSize: 12,
@@ -581,7 +583,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
         actions: [
           TextButton(
             onPressed: () => Get.back(),
-            child: Text(AppTranslations.ui('Close')),
+            child: UiText('Close'),
           ),
         ],
       )),

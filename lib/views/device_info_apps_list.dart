@@ -5,6 +5,8 @@ import 'device_info_apps_row.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Memoized app list: filtering/sorting over the full snapshot runs
 /// ONLY when the source identity, search query, sort mode, or filter
 /// changes — never per tick or per unrelated rebuild.
@@ -95,7 +97,7 @@ class _MemoizedAppListState extends State<MemoizedAppList> {
     if (items.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(AppTranslations.ui('No apps in this filter.'),
+        child: UiText('No apps in this filter.',
             style: GoogleFonts.plusJakartaSans(
                 color: Theme.of(context).hintColor)),
       );

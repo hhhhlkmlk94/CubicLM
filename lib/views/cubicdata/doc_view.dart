@@ -19,6 +19,8 @@ import 'datasheet_home_view.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class DocEditorView extends StatefulWidget {
   final String fileId;
   const DocEditorView({super.key, required this.fileId});
@@ -210,7 +212,7 @@ class _DocEditorViewState extends State<DocEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: Center(child: Text(AppTranslations.ui('File not found.'))),
+          body: Center(child: UiText('File not found.')),
         );
       }
       final m = _metrics();
@@ -246,7 +248,7 @@ class _DocEditorViewState extends State<DocEditorView> {
         body: Column(children: [
           Expanded(
             child: _blocks.isEmpty
-                ? Center(child: Text(AppTranslations.ui('Empty document.')))
+                ? Center(child: UiText('Empty document.'))
                 : ListView.builder(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 90),
@@ -512,7 +514,7 @@ class _DocEditorViewState extends State<DocEditorView> {
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: Text(AppTranslations.ui('Insert block'),
+            child: UiText('Insert block',
                 style:
                     TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
           ),
@@ -605,7 +607,7 @@ class _DocEditorViewState extends State<DocEditorView> {
           if (heads.isEmpty)
             Padding(
               padding: EdgeInsets.all(16),
-              child: Text(AppTranslations.ui('No headings yet.')),
+              child: UiText('No headings yet.'),
             ),
           for (final i in heads)
             ListTile(

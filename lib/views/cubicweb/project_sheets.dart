@@ -22,6 +22,8 @@ import 'file_cards.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Project sheets, menus, deploy/share flows for the Agent IDE.
 /// Extracted from views/agent_ide_view.dart.
 
@@ -159,7 +161,7 @@ Future<void> onProjectMenu(BuildContext context, String v,
     if (p == null) return;
     final nameCtrl = TextEditingController(text: p.name);
     final next = await Get.dialog<String>(AlertDialog(
-      title: Text(AppTranslations.ui('Rename project')),
+      title: UiText('Rename project'),
       content: TextField(
         controller: nameCtrl,
         autofocus: true,
@@ -169,10 +171,10 @@ Future<void> onProjectMenu(BuildContext context, String v,
       actions: [
         TextButton(
             onPressed: () => Get.back(result: null),
-            child: Text(AppTranslations.ui('Cancel'))),
+            child: UiText('Cancel')),
         FilledButton(
           onPressed: () => Get.back(result: nameCtrl.text.trim()),
-          child: Text(AppTranslations.ui('Save')),
+          child: UiText('Save'),
         ),
       ],
     ));
@@ -185,16 +187,16 @@ Future<void> onProjectMenu(BuildContext context, String v,
     final p = _c.project.value;
     if (p == null) return;
     final ok = await Get.dialog<bool>(AlertDialog(
-      title: Text(AppTranslations.ui('Delete project?')),
+      title: UiText('Delete project?'),
       content: Text('"${p.name}" and all its files will be removed.'),
       actions: [
         TextButton(
             onPressed: () => Get.back(result: false),
-            child: Text(AppTranslations.ui('Cancel'))),
+            child: UiText('Cancel')),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppColors.error),
           onPressed: () => Get.back(result: true),
-          child: Text(AppTranslations.ui('Delete')),
+          child: UiText('Delete'),
         ),
       ],
     ));
@@ -243,7 +245,7 @@ void showProjectSwitcher(BuildContext context) {
                   },
                 ),
               if (ws.projects.isEmpty)
-                ListTile(title: Text(AppTranslations.ui('No projects yet.'))),
+                ListTile(title: UiText('No projects yet.')),
             ],
           ),
         )),
@@ -257,7 +259,7 @@ void showDeploySheet(BuildContext context) {
   if (files.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-          content: Text(AppTranslations.ui('Build the project first before deploying.'))),
+          content: UiText('Build the project first before deploying.')),
     );
     return;
   }
@@ -311,7 +313,7 @@ void showDeploySheet(BuildContext context) {
                 Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                   TextButton(
                     onPressed: () => Navigator.pop(ctx),
-                    child: Text(AppTranslations.ui('Cancel')),
+                    child: UiText('Cancel'),
                   ),
                   const SizedBox(width: 8),
                   FilledButton.icon(
@@ -408,11 +410,11 @@ void showComponentLibrary(BuildContext context, bool isDark,
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
             child: Row(children: [
-              Text(AppTranslations.ui('Component Library'),
+              UiText('Component Library',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const Spacer(),
-              Text(AppTranslations.ui('Tap to insert'),
+              UiText('Tap to insert',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 12, color: Theme.of(context).hintColor)),
             ]),
@@ -490,7 +492,7 @@ void shareProjectLink(BuildContext context) async {
   await Clipboard.setData(ClipboardData(text: shareUrl));
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppTranslations.ui('Share link copied to clipboard!'))),
+      SnackBar(content: UiText('Share link copied to clipboard!')),
     );
   }
 }
@@ -502,7 +504,7 @@ void exportToGitHub(BuildContext context) async {
   final repoCtrl = TextEditingController(
       text: p.name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '-'));
   final ok = await Get.dialog<bool>(AlertDialog(
-    title: Text(AppTranslations.ui('Export to GitHub')),
+    title: UiText('Export to GitHub'),
     content: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -528,11 +530,11 @@ void exportToGitHub(BuildContext context) async {
     actions: [
       TextButton(
         onPressed: () => Get.back(result: false),
-        child: Text(AppTranslations.ui('Cancel')),
+        child: UiText('Cancel'),
       ),
       FilledButton(
         onPressed: () => Get.back(result: true),
-        child: Text(AppTranslations.ui('Export')),
+        child: UiText('Export'),
       ),
     ],
   ));
@@ -643,11 +645,11 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
           child: Row(children: [
-            Text(AppTranslations.ui('Builder tools'),
+            UiText('Builder tools',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 16, fontWeight: FontWeight.w800)),
             const Spacer(),
-            Text(AppTranslations.ui('All options here'),
+            UiText('All options here',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 12, color: Theme.of(context).hintColor)),
           ]),
@@ -668,7 +670,7 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
             if (!hasProject)
               Obx(() => SwitchListTile(
                     secondary: const Icon(LucideIcons.map, size: 22),
-                    title: Text(AppTranslations.ui('Plan mode'),
+                    title: UiText('Plan mode',
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 15, fontWeight: FontWeight.w600)),
                     value: _c.planMode.value,
@@ -676,7 +678,7 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
                   )),
             Obx(() => SwitchListTile(
                   secondary: const Icon(LucideIcons.brain, size: 22),
-                  title: Text(AppTranslations.ui('Extended thinking'),
+                  title: UiText('Extended thinking',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 15, fontWeight: FontWeight.w600)),
                   value: _c.extendedThinking.value,
@@ -684,7 +686,7 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
                 )),
             Obx(() => SwitchListTile(
                   secondary: const Icon(LucideIcons.globe, size: 22),
-                  title: Text(AppTranslations.ui('Web search'),
+                  title: UiText('Web search',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 15, fontWeight: FontWeight.w600)),
                   value: _c.webSearch.value,
@@ -692,7 +694,7 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
                 )),
             ListTile(
               leading: const Icon(LucideIcons.puzzle, size: 22),
-              title: Text(AppTranslations.ui('Component library'),
+              title: UiText('Component library',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 15, fontWeight: FontWeight.w600)),
               onTap: () {
@@ -703,7 +705,7 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
             ),
             ListTile(
               leading: const Icon(LucideIcons.image, size: 22),
-              title: Text(AppTranslations.ui('Attach screenshot'),
+              title: UiText('Attach screenshot',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 15, fontWeight: FontWeight.w600)),
               onTap: () {
@@ -714,7 +716,7 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
             if (hasProject)
               ListTile(
                 leading: const Icon(LucideIcons.shieldCheck, size: 22),
-                title: Text(AppTranslations.ui('Auto-test project'),
+                title: UiText('Auto-test project',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 15, fontWeight: FontWeight.w600)),
                 onTap: () {
@@ -724,7 +726,7 @@ void showBuilderToolsSheet(BuildContext context, bool isDark, bool hasProject,
               ),
             ListTile(
               leading: const Icon(LucideIcons.box, size: 22),
-              title: Text(AppTranslations.ui('Switch model'),
+              title: UiText('Switch model',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 15, fontWeight: FontWeight.w600)),
               subtitle: Text(builderModelLabel(),
@@ -750,7 +752,7 @@ void showRenameDialog(BuildContext context, bool isDark, String path,
     builder: (dlgCtx) => AlertDialog(
       backgroundColor: isDark ? AppColors.surface : Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Text(AppTranslations.ui('Rename file'),
+      title: UiText('Rename file',
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: TextField(
         controller: pathCtrl,
@@ -760,7 +762,7 @@ void showRenameDialog(BuildContext context, bool isDark, String path,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dlgCtx),
-          child: Text(AppTranslations.ui('Cancel')),
+          child: UiText('Cancel'),
         ),
         FilledButton(
           onPressed: () async {
@@ -804,7 +806,7 @@ Future<void> showSearchResults(BuildContext context, bool isDark, String query,
                   fontSize: 15, fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           if (hits.isEmpty)
-            Text(AppTranslations.ui('No matches.'),
+            UiText('No matches.',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 13, color: Theme.of(context).hintColor)),
           for (final e in hits.entries)
@@ -835,7 +837,7 @@ void showAddDialog(BuildContext context, bool isDark,
     builder: (dlgCtx) => AlertDialog(
       backgroundColor: isDark ? AppColors.surface : Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Text(AppTranslations.ui('Add file'),
+      title: UiText('Add file',
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: TextField(
         controller: pathCtrl,
@@ -846,7 +848,7 @@ void showAddDialog(BuildContext context, bool isDark,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dlgCtx),
-          child: Text(AppTranslations.ui('Cancel')),
+          child: UiText('Cancel'),
         ),
         FilledButton(
           onPressed: () async {
@@ -996,13 +998,13 @@ void showBuilderSettingsSheet(BuildContext context) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppTranslations.ui('Builder Settings'),
+            UiText('Builder Settings',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 16),
             Obx(() => SwitchListTile(
-                  title: Text(AppTranslations.ui('Live Preview Update')),
-                  subtitle: Text(AppTranslations.ui('Reload preview as AI writes')),
+                  title: UiText('Live Preview Update'),
+                  subtitle: UiText('Reload preview as AI writes'),
                   value: _c.enableLivePreview.value,
                   onChanged: (v) => _c.enableLivePreview.value = v,
                 )),

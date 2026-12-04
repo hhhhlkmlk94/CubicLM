@@ -17,6 +17,8 @@ import '../utils/export_file.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Live count of saved files (consumed by the LogView tab label).
 final ValueNotifier<int> savedFilesCount = ValueNotifier<int>(0);
 
@@ -144,11 +146,11 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text(AppTranslations.ui('Cancel'))),
+              child: UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(AppTranslations.ui('Delete')),
+            child: UiText('Delete'),
           ),
         ],
       ),
@@ -318,7 +320,7 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
                 size: 40,
                 color: Theme.of(context).hintColor.withValues(alpha: 0.4)),
             const SizedBox(height: 12),
-            Text(AppTranslations.ui('No saved files yet'),
+            UiText('No saved files yet',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -393,7 +395,7 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
                         : Theme.of(context).hintColor,
                   ),
                   const SizedBox(width: 6),
-                  Text(AppTranslations.ui('Mark all'),
+                  UiText('Mark all',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12, fontWeight: FontWeight.w700)),
                 ],

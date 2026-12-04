@@ -8,6 +8,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// In-app Data Usage (Network tab → Usage). Reference layout: period
 /// pills, total card with Wi-Fi/Mobile + Download/Upload split, and a
 /// per-app list with icons. Exact system numbers via NetworkStatsManager
@@ -122,7 +124,7 @@ class _DataUsageViewState extends State<DataUsageView>
           icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Get.back(),
         ),
-        title: Text(AppTranslations.ui('Data Usage'),
+        title: UiText('Data Usage',
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
         actions: [
@@ -267,7 +269,7 @@ class _DataUsageViewState extends State<DataUsageView>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(AppTranslations.ui('Exact per-app history needs Usage Access'),
+              UiText('Exact per-app history needs Usage Access',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
                       fontWeight: FontWeight.w800)),
@@ -285,7 +287,7 @@ class _DataUsageViewState extends State<DataUsageView>
                 style: FilledButton.styleFrom(
                     backgroundColor: Dt.accent,
                     foregroundColor: Colors.white),
-                child: Text(AppTranslations.ui('Grant Permission')),
+                child: UiText('Grant Permission'),
               ),
             ],
           ),
@@ -317,14 +319,14 @@ class _DataUsageViewState extends State<DataUsageView>
       children: [
         if (s != null) _totalCard(context, _periodLabel(), s),
         const SizedBox(height: 18),
-        Text(AppTranslations.ui('App usage'),
+        UiText('App usage',
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 17, fontWeight: FontWeight.w800)),
         const SizedBox(height: 4),
         if (apps.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
-            child: Text(AppTranslations.ui('No app traffic in this period.'),
+            child: UiText('No app traffic in this period.',
                 style: GoogleFonts.plusJakartaSans(
                     color: Theme.of(context).hintColor)),
           )
@@ -371,7 +373,7 @@ class _DataUsageViewState extends State<DataUsageView>
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   color: Dt.accent)),
-          Text(AppTranslations.ui('Total data usage'),
+          UiText('Total data usage',
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 12.5,
                   color: Theme.of(context).hintColor)),

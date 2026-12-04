@@ -10,6 +10,8 @@ import 'storage_details_view.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Storage card extracted from DashboardTab._storageCard (pure move).
 class DashStorageCard extends StatelessWidget {
   const DashStorageCard({super.key});
@@ -42,7 +44,7 @@ class DashStorageCard extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(AppTranslations.ui('Internal Storage'),
+                            child: UiText('Internal Storage',
                                 style: GoogleFonts
                                     .plusJakartaSans(
                                         fontSize: 13.5,

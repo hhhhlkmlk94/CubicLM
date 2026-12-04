@@ -15,6 +15,8 @@ import '../../services/diff/lcs_diff.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// One row of a side-by-side diff: the old (left) and new (right) line.
 class PairedDiffLine {
   final DiffLine? oldLine;
@@ -386,7 +388,7 @@ Future<void> showDiffDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(),
-          child: Text(AppTranslations.ui('Close')),
+          child: UiText('Close'),
         ),
       ],
     ),

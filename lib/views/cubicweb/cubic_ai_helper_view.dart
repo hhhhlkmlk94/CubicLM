@@ -19,6 +19,8 @@ import '../../widgets/site_favicon.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Full-screen route opened from the CubicWeb menu (and AI entry points).
 class CubicAiHelperView extends StatelessWidget {
   const CubicAiHelperView({super.key});
@@ -434,7 +436,7 @@ class _CubicAiHelperPanelState extends State<CubicAiHelperPanel> {
                         strokeWidth: 2, color: Dt.accent),
                   ),
                   const SizedBox(width: 8),
-                  Text(AppTranslations.ui('Thinking…'),
+                  UiText('Thinking…',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12, color: Theme.of(context).hintColor)),
                 ],

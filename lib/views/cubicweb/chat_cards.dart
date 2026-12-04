@@ -8,6 +8,8 @@ import '../../theme/design_tokens.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Live build activity timeline card (v0-style).
 /// Extracted from views/agent_ide_view.dart.
 IconData stepIcon(String? kind) {
@@ -128,7 +130,7 @@ Widget activityCard(BuildContext context, bool isDark,
                 style: FilledButton.styleFrom(backgroundColor: Dt.accent, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
                 onPressed: () => c.reviewingChanges.value = true,
                 icon: const Icon(LucideIcons.gitCompare, size: 14),
-                label: Text(AppTranslations.ui('Review Changes'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                label: UiText('Review Changes', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
               ),
             ),
           ),
@@ -152,7 +154,7 @@ Widget planCard(BuildContext context, bool isDark) {
         const Icon(LucideIcons.map, size: 15, color: Color(0xFFF59E0B)),
         const SizedBox(width: 7),
         Expanded(
-          child: Text(AppTranslations.ui('Plan Ready'),
+          child: UiText('Plan Ready',
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,

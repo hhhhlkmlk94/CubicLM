@@ -8,6 +8,8 @@ import 'device_info_widgets.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Hero card: your tier, score, equivalent-class line, era note and
 /// the "Why this score" bars. Fully static — inputs are plain values.
 class CategoryHeroCard extends StatelessWidget {
@@ -36,7 +38,7 @@ class CategoryHeroCard extends StatelessWidget {
                     crossAxisAlignment:
                         CrossAxisAlignment.start,
                     children: [
-                      Text(AppTranslations.ui('Your device'),
+                      UiText('Your device',
                           style: GoogleFonts
                               .plusJakartaSans(
                                   fontSize: 11.5,
@@ -99,7 +101,7 @@ class CategoryHeroCard extends StatelessWidget {
             const SizedBox(height: 12),
             Row(
               children: [
-                Text(AppTranslations.ui('Why this score'),
+                UiText('Why this score',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         fontWeight: FontWeight.w800)),

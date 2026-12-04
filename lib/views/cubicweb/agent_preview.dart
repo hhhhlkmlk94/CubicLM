@@ -9,6 +9,8 @@ import '../../theme/design_tokens.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Enhanced Preview WebView with "Studio" features:
 /// 1. Browser-style header with URL bar.
 /// 2. Draggable resize handle.
@@ -214,7 +216,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                           _hideFloatingPrompt();
                         }
                       },
-                      child: Text(AppTranslations.ui('Apply Change'), style: TextStyle(fontSize: 12)),
+                      child: UiText('Apply Change', style: TextStyle(fontSize: 12)),
                     ),
                   ),
                 ],
@@ -469,7 +471,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                 children: [
                   const Icon(LucideIcons.alertCircle, size: 18, color: Colors.red),
                   const SizedBox(width: 10),
-                  Text(AppTranslations.ui('Runtime Error Detected'),
+                  UiText('Runtime Error Detected',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 13, fontWeight: FontWeight.w800, color: Colors.red)),
                   const Spacer(),
@@ -504,7 +506,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                   icon: const Icon(LucideIcons.wand2, size: 14),
-                  label: Text(AppTranslations.ui('Quick Fix with AI'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                  label: UiText('Quick Fix with AI', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                   onPressed: () {
                     Get.find<AgentController>().runtimeError.value = null;
                     Get.find<AgentController>().repairFromError();

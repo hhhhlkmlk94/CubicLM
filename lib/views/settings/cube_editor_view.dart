@@ -10,6 +10,8 @@ import '../../core/colors.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 class CubeEditorView extends GetView<SettingsController> {
   const CubeEditorView({super.key});
 
@@ -278,7 +280,7 @@ class CubeEditorView extends GetView<SettingsController> {
                 // Text Color Picker Tile (Obx: the dot must update live)
                 Obx(() => Row(
                       children: [
-                        Text(AppTranslations.ui('Text Color'),
+                        UiText('Text Color',
                             style: GoogleFonts.plusJakartaSans(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13.5)),
@@ -313,7 +315,7 @@ class CubeEditorView extends GetView<SettingsController> {
                 // Font Family Dropdown
                 Row(
                   children: [
-                    Text(AppTranslations.ui('Font Style'), style: TextStyle(fontWeight: FontWeight.w700)),
+                    UiText('Font Style', style: TextStyle(fontWeight: FontWeight.w700)),
                     const Spacer(),
                     Obx(() => DropdownButton<String>(
                           value: controller.cubeTextFont.value,
@@ -497,7 +499,7 @@ class CubeEditorView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(AppTranslations.ui('Select Color')),
+        title: UiText('Select Color'),
         content: Wrap(
           spacing: 12,
           runSpacing: 12,

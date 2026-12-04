@@ -11,6 +11,8 @@ import '../theme/design_tokens.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Full-page memory management screen — ChatGPT-style.
 /// Lists all stored user facts with search, edit, delete, and toggle.
 class MemoryView extends StatefulWidget {
@@ -48,19 +50,19 @@ class _MemoryViewState extends State<MemoryView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(AppTranslations.ui('Clear all memories?'),
+        title: UiText('Clear all memories?',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: const Text(
             'This will permanently delete all stored memories. This cannot be undone.'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
+              onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               _mem.clearMemories();
             },
-            child: Text(AppTranslations.ui('Clear All'),
+            child: UiText('Clear All',
                 style: TextStyle(color: AppColors.error)),
           ),
         ],
@@ -81,7 +83,7 @@ class _MemoryViewState extends State<MemoryView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(AppTranslations.ui('Edit Memory'),
+        title: UiText('Edit Memory',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: TextField(
           controller: ctrl,
@@ -102,7 +104,7 @@ class _MemoryViewState extends State<MemoryView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
+              onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
           FilledButton(
             onPressed: () {
               if (ctrl.text.trim().isNotEmpty) {
@@ -110,7 +112,7 @@ class _MemoryViewState extends State<MemoryView> {
               }
               Navigator.pop(ctx);
             },
-            child: Text(AppTranslations.ui('Save')),
+            child: UiText('Save'),
           ),
         ],
       ),
@@ -244,7 +246,7 @@ class _MemoryViewState extends State<MemoryView> {
               }
               return Row(
                 children: [
-                  Text(AppTranslations.ui('Recall:'),
+                  UiText('Recall:',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -352,7 +354,7 @@ class _MemoryViewState extends State<MemoryView> {
                   ? Colors.white.withValues(alpha: 0.15)
                   : Colors.black.withValues(alpha: 0.1)),
           const SizedBox(height: 16),
-          Text(AppTranslations.ui('No memories yet'),
+          UiText('No memories yet',
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 18, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),

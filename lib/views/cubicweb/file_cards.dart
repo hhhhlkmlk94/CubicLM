@@ -14,6 +14,8 @@ import '../../utils/syntax_highlight.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// File cards + template/component models for the Files pane.
 class WebComponent {
   final String name;
@@ -114,7 +116,7 @@ class StreamingFileCardState extends State<StreamingFileCard> {
                   child: CircularProgressIndicator(strokeWidth: 1.5),
                 ),
                 const SizedBox(width: 8),
-                Text(AppTranslations.ui('AI is writing… edits unlock when done'),
+                UiText('AI is writing… edits unlock when done',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -212,7 +214,7 @@ class FileEditorCardState extends State<FileEditorCard> {
           children: [
             Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
             SizedBox(width: 10),
-            Text(AppTranslations.ui('AI Inline Edit')),
+            UiText('AI Inline Edit'),
           ],
         ),
         content: Column(
@@ -242,11 +244,11 @@ class FileEditorCardState extends State<FileEditorCard> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
+          TextButton(onPressed: () => Get.back(), child: UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => _performAiEdit(selection),
-            child: Text(AppTranslations.ui('Edit with AI')),
+            child: UiText('Edit with AI'),
           ),
         ],
       ),

@@ -49,6 +49,8 @@ import 'diff_viewer.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 part 'agent_workspace_chat.dart';
 part 'agent_workspace_files.dart';
 part 'agent_workspace_preview.dart';
@@ -176,12 +178,12 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
       final res = await Get.dialog<bool>(
         StatefulBuilder(
           builder: (ctx, setDialogState) => AlertDialog(
-            title: Text(AppTranslations.ui('Deploy project')),
+            title: UiText('Deploy project'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(AppTranslations.ui('Deploy current project files to a static host.')),
+                UiText('Deploy current project files to a static host.'),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: provider,
@@ -211,7 +213,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             actions: [
               TextButton(
                   onPressed: () => Get.back(result: false),
-                  child: Text(AppTranslations.ui('Cancel'))),
+                  child: UiText('Cancel')),
               FilledButton(
                 onPressed: () => Get.back(result: true),
                 style: FilledButton.styleFrom(backgroundColor: Dt.accent),
@@ -247,7 +249,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(AppTranslations.ui('Agent Workspace'),
+              UiText('Agent Workspace',
                   style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.w800)),
               Text(name,
@@ -683,22 +685,22 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                       if (!isWide)
                         PopupMenuItem(
                           value: 'checkpoints',
-                          child: Text(AppTranslations.ui('Checkpoints & changes'),
+                          child: UiText('Checkpoints & changes',
                               style: TextStyle(fontSize: 13)),
                         ),
                       PopupMenuItem(
                         value: 'rename',
-                        child: Text(AppTranslations.ui('Rename project'),
+                        child: UiText('Rename project',
                             style: TextStyle(fontSize: 13)),
                       ),
                       PopupMenuItem(
                         value: 'fork',
-                        child: Text(AppTranslations.ui('Fork project'),
+                        child: UiText('Fork project',
                             style: TextStyle(fontSize: 13)),
                       ),
                       PopupMenuItem(
                         value: 'delete',
-                        child: Text(AppTranslations.ui('Delete project'),
+                        child: UiText('Delete project',
                             style: TextStyle(fontSize: 13, color: Colors.red)),
                       ),
                     ],
@@ -721,7 +723,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
               ),
               items: [
                 DropdownMenuItem<String?>(
-                    value: null, child: Text(AppTranslations.ui('No project (Q&A only)'))),
+                    value: null, child: UiText('No project (Q&A only)')),
                 for (final p in projects)
                   DropdownMenuItem<String?>(
                       value: p.id,
@@ -753,7 +755,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 8)),
                     icon: const Icon(Icons.folder_open_rounded, size: 15),
-                    label: Text(AppTranslations.ui('Import'), style: TextStyle(fontSize: 12)),
+                    label: UiText('Import', style: TextStyle(fontSize: 12)),
                     onPressed: controller.importing.value ||
                             controller.running.value
                         ? null
@@ -785,7 +787,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
       final ok = await Get.dialog<bool>(
         StatefulBuilder(
           builder: (ctx, setDialogState) => AlertDialog(
-            title: Text(AppTranslations.ui('New workspace project')),
+            title: UiText('New workspace project'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -805,13 +807,13 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   items: [
                     DropdownMenuItem(
                         value: 'Static HTML',
-                        child: Text(AppTranslations.ui('Static HTML / CSS / JS'))),
+                        child: UiText('Static HTML / CSS / JS')),
                     DropdownMenuItem(
                         value: 'React ESM', child: Text('React ESM + Tailwind')),
                     DropdownMenuItem(
                         value: 'Flutter Web', child: Text('Flutter starter')),
                     DropdownMenuItem(
-                        value: 'Python', child: Text(AppTranslations.ui('Python script sandbox'))),
+                        value: 'Python', child: UiText('Python script sandbox')),
                     DropdownMenuItem(
                         value: 'Node', child: Text('Node.js script sandbox')),
                   ],
@@ -824,7 +826,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             actions: [
               TextButton(
                   onPressed: () => Get.back(result: false),
-                  child: Text(AppTranslations.ui('Cancel'))),
+                  child: UiText('Cancel')),
               FilledButton(
                 onPressed: () => Get.back(result: true),
                 style: FilledButton.styleFrom(backgroundColor: Dt.accent),
@@ -854,7 +856,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
     try {
       final ok = await Get.dialog<bool>(
         AlertDialog(
-          title: Text(AppTranslations.ui('Rename project')),
+          title: UiText('Rename project'),
           content: TextField(
             controller: ctrl,
             autofocus: true,
@@ -863,7 +865,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
           actions: [
             TextButton(
                 onPressed: () => Get.back(result: false),
-                child: Text(AppTranslations.ui('Cancel'))),
+                child: UiText('Cancel')),
             FilledButton(
                 onPressed: () => Get.back(result: true),
                 child: const Text('Rename')),
@@ -881,17 +883,17 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
   Future<void> _showDeleteProjectDialog(BuildContext context) async {
     final ok = await Get.dialog<bool>(
       AlertDialog(
-        title: Text(AppTranslations.ui('Delete project?')),
+        title: UiText('Delete project?'),
         content: const Text(
             'All workspace files and checkpoints for this project will be deleted.'),
         actions: [
           TextButton(
               onPressed: () => Get.back(result: false),
-              child: Text(AppTranslations.ui('Cancel'))),
+              child: UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Get.back(result: true),
-            child: Text(AppTranslations.ui('Delete')),
+            child: UiText('Delete'),
           ),
         ],
       ),
@@ -948,7 +950,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             ),
             const SizedBox(height: 6),
             if (list.isEmpty)
-              Text(AppTranslations.ui('None yet — one is saved before every agent run.'),
+              UiText('None yet — one is saved before every agent run.',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11, color: Theme.of(context).hintColor)),
             for (final cp in list.take(8))
@@ -1012,7 +1014,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
               children: [
                 const Icon(LucideIcons.activity, size: 15, color: Dt.accent),
                 const SizedBox(width: 8),
-                Text(AppTranslations.ui('File changes'),
+                UiText('File changes',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 12, fontWeight: FontWeight.w800)),
                 const Spacer(),

@@ -30,6 +30,8 @@ import 'apple_widgets.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Data tab: backups, export/import, usage stats (moved from General)
 /// plus System logs (moved from Config).
 class DataView extends GetView<SettingsController> {
@@ -341,7 +343,7 @@ class DataView extends GetView<SettingsController> {
         AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text(AppTranslations.ui('Export backup')),
+          title: UiText('Export backup'),
           content: StatefulBuilder(
             builder: (ctx, setState) => Column(
               mainAxisSize: MainAxisSize.min,
@@ -350,7 +352,7 @@ class DataView extends GetView<SettingsController> {
                 CheckboxListTile(
                   value: includeImages,
                   onChanged: (v) => setState(() => includeImages = v ?? false),
-                  title: Text(AppTranslations.ui('Include images')),
+                  title: UiText('Include images'),
                   subtitle: const Text(
                       'Much larger file. Needed to restore pictures.'),
                   contentPadding: EdgeInsets.zero,
@@ -372,7 +374,7 @@ class DataView extends GetView<SettingsController> {
           actions: [
             TextButton(
               onPressed: () => Get.back(result: null),
-              child: Text(AppTranslations.ui('Cancel')),
+              child: UiText('Cancel'),
             ),
             FilledButton(
               onPressed: () => Get.back(
@@ -381,7 +383,7 @@ class DataView extends GetView<SettingsController> {
                   passphrase: passCtrl.text,
                 ),
               ),
-              child: Text(AppTranslations.ui('Export')),
+              child: UiText('Export'),
             ),
           ],
         ),
@@ -401,18 +403,18 @@ class DataView extends GetView<SettingsController> {
       builder: (ctx) => AlertDialog(
         backgroundColor: isDark ? AppColors.surface : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(AppTranslations.ui('Usage statistics'),
+        title: UiText('Usage statistics',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppTranslations.ui('Counted on this device only. Nothing leaves the app.'),
+            UiText('Counted on this device only. Nothing leaves the app.',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 12, color: Theme.of(ctx).hintColor)),
             const SizedBox(height: 12),
             if (entries.isEmpty)
-              Text(AppTranslations.ui('No events yet.'),
+              UiText('No events yet.',
                   style: GoogleFonts.plusJakartaSans(fontSize: 14)),
             for (final e in entries)
               Padding(
@@ -503,7 +505,7 @@ class DataView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(AppTranslations.ui('Export folder')),
+        title: UiText('Export folder'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -523,7 +525,7 @@ class DataView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),
@@ -543,7 +545,7 @@ class DataView extends GetView<SettingsController> {
       builder: (_) => AlertDialog(
         backgroundColor: isDark ? const Color(0xFF1C1C1E) : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(AppTranslations.ui('Export folder')),
+        title: UiText('Export folder'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -557,7 +559,7 @@ class DataView extends GetView<SettingsController> {
                   width: double.infinity,
                   child: OutlinedButton.icon(
                     icon: const Icon(LucideIcons.folderOpen, size: 16),
-                    label: Text(AppTranslations.ui('Choose folder…')),
+                    label: UiText('Choose folder…'),
                     onPressed: () async {
                       final picked = await ExportFile.pickExportFolder();
                       if (picked != null) {
@@ -587,7 +589,7 @@ class DataView extends GetView<SettingsController> {
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   icon: const Icon(LucideIcons.folderOpen, size: 16),
-                  label: Text(AppTranslations.ui('Pick custom folder…')),
+                  label: UiText('Pick custom folder…'),
                   onPressed: () async {
                     try {
                       final dir = await FilePicker.getDirectoryPath(
@@ -613,7 +615,7 @@ class DataView extends GetView<SettingsController> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Cancel')),
+            child: UiText('Cancel'),
           ),
           if (!isAndroid)
             FilledButton(
@@ -624,7 +626,7 @@ class DataView extends GetView<SettingsController> {
                 await s.setExportSubfolder(nameCtrl.text);
                 if (context.mounted) Navigator.pop(context);
               },
-              child: Text(AppTranslations.ui('Save')),
+              child: UiText('Save'),
             ),
         ],
       ),
@@ -718,7 +720,7 @@ class DataView extends GetView<SettingsController> {
         AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text(AppTranslations.ui('Encrypted backup')),
+          title: UiText('Encrypted backup'),
           content: TextField(
             controller: c,
             autofocus: true,
@@ -732,7 +734,7 @@ class DataView extends GetView<SettingsController> {
           actions: [
             TextButton(
               onPressed: () => Get.back(result: null),
-              child: Text(AppTranslations.ui('Cancel')),
+              child: UiText('Cancel'),
             ),
             FilledButton(
               onPressed: () => Get.back(result: c.text),
@@ -802,7 +804,7 @@ class DataView extends GetView<SettingsController> {
           trailing: TextButton(
             onPressed:
                 cleaner.cleaning.value ? null : () => cleaner.cleanNow(),
-            child: Text(AppTranslations.ui('Clear now')),
+            child: UiText('Clear now'),
           ),
         );
       }),
@@ -820,7 +822,7 @@ class DataView extends GetView<SettingsController> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-              child: Text(AppTranslations.ui('Auto-clear interval'),
+              child: UiText('Auto-clear interval',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 15, fontWeight: FontWeight.w800)),
             ),
@@ -851,7 +853,7 @@ class DataView extends GetView<SettingsController> {
     final picked = await showDialog<int>(
       context: context,
       builder: (dlgCtx) => SimpleDialog(
-        title: Text(AppTranslations.ui('Auto backup every')),
+        title: UiText('Auto backup every'),
         children: [
           for (final d in ChatController.autoBackupDayOptions)
             SimpleDialogOption(

@@ -17,6 +17,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 class HomeController extends GetxController {
   final currentTab = 0.obs;
   bool _resumeDialogShown = false;
@@ -277,7 +279,7 @@ class HomeController extends GetxController {
       builder: (_) => AlertDialog(
         backgroundColor: isDark ? const Color(0xFF1C1C1E) : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(AppTranslations.ui('Resume Session?'),
+        title: UiText('Resume Session?',
             style: TextStyle(
                 color: isDark ? Colors.white : Colors.black,
                 fontWeight: FontWeight.w600)),

@@ -12,6 +12,8 @@ import 'runtime_sections.dart';
 
 
 import '../../core/app_translations.dart';
+
+import '../../widgets/ui_text.dart';
 /// Dev Tools tab: Strict RAM guard + Developer tools + Linux runtime.
 /// Previously scattered across Config and General — now one place.
 class DevToolsView extends GetView<SettingsController> {
@@ -81,7 +83,7 @@ class DevToolsView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(AppTranslations.ui('Strict RAM guard')),
+        title: UiText('Strict RAM guard'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -102,7 +104,7 @@ class DevToolsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),
@@ -138,7 +140,7 @@ class DevToolsView extends GetView<SettingsController> {
     final accepted = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(AppTranslations.ui('Turn off Strict RAM guard?')),
+        title: UiText('Turn off Strict RAM guard?'),
         content: const Text(
           'Blocked model loads will ask to proceed anyway instead of '
           'being refused. Android may close CubicLM mid-load if memory '
@@ -148,12 +150,12 @@ class DevToolsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(AppTranslations.ui('Keep it on')),
+            child: UiText('Keep it on'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.orange),
             onPressed: () => Navigator.pop(context, true),
-            child: Text(AppTranslations.ui('I accept the risk')),
+            child: UiText('I accept the risk'),
           ),
         ],
       ),

@@ -17,6 +17,8 @@ import '../widgets/code_block.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 /// Battle Arena: race up to 4 cloud models on one prompt with a live
 /// monitor (finish order, speed, information) and an overall verdict.
 class BattleArenaView extends StatefulWidget {
@@ -52,7 +54,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppTranslations.ui('Battle Arena'),
+        title: UiText('Battle Arena',
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       ),
       body: Obx(() {
@@ -97,7 +99,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
           onPressed:
               c.running.value ? null : () => _showPicker(context, isDark),
           icon: const Icon(LucideIcons.plus, size: 16),
-          label: Text(AppTranslations.ui('Add models')),
+          label: UiText('Add models'),
         ),
       ]),
       if (c.picks.isEmpty)
@@ -161,7 +163,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Row(children: [
                 Expanded(
-                  child: Text(AppTranslations.ui('Pick fighters'),
+                  child: UiText('Pick fighters',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 17, fontWeight: FontWeight.w800)),
                 ),
@@ -322,7 +324,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
                               Padding(
                                 padding: const EdgeInsets.only(
                                     top: 12, bottom: 4),
-                                child: Text(AppTranslations.ui('ON-DEVICE (SEQUENTIAL ONLY)'),
+                                child: UiText('ON-DEVICE (SEQUENTIAL ONLY)',
                                     style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
@@ -488,7 +490,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
             ? OutlinedButton.icon(
                 onPressed: c.stop,
                 icon: const Icon(LucideIcons.square, size: 16),
-                label: Text(AppTranslations.ui('Stop battle')),
+                label: UiText('Stop battle'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.error,
                   side: BorderSide(
@@ -832,7 +834,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: shown.isEmpty
-                  ? Text(AppTranslations.ui('(no output)'),
+                  ? UiText('(no output)',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
                           color: Theme.of(context).hintColor))

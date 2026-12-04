@@ -20,6 +20,8 @@ import 'log_monitoring_tree.dart';
 
 
 import '../core/app_translations.dart';
+
+import '../widgets/ui_text.dart';
 part 'log_view_actions.dart';
 
 
@@ -82,7 +84,7 @@ class _LogViewState extends State<LogView> {
           children: [
             const Icon(LucideIcons.info, size: 20, color: AppColors.primary),
             const SizedBox(width: 8),
-            Text(AppTranslations.ui('About System Logs'),
+            UiText('About System Logs',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 17, fontWeight: FontWeight.w800)),
           ],
@@ -122,11 +124,11 @@ class _LogViewState extends State<LogView> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text(AppTranslations.ui('Features connected to System Logs'),
+                UiText('Features connected to System Logs',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 13, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
-                Text(AppTranslations.ui('Tap a feature to expand what it reports.'),
+                UiText('Tap a feature to expand what it reports.',
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 11, color: Theme.of(context).hintColor)),
                 const SizedBox(height: 8),
@@ -146,7 +148,7 @@ class _LogViewState extends State<LogView> {
         actions: [
           FilledButton(
             onPressed: () => Get.back(),
-            child: Text(AppTranslations.ui('Got it')),
+            child: UiText('Got it'),
           ),
         ],
       ),
@@ -175,7 +177,7 @@ class _LogViewState extends State<LogView> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppTranslations.ui('System Logs'),
+            UiText('System Logs',
                 style: GoogleFonts.plusJakartaSans(
                     fontWeight: FontWeight.w900,
                     fontSize: 22,
@@ -354,13 +356,13 @@ class _LogViewState extends State<LogView> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(AppTranslations.ui('System Healthy'),
+                                    UiText('System Healthy',
                                         style: GoogleFonts.plusJakartaSans(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w800,
                                             color: const Color(0xFF10B981))),
                                     const SizedBox(height: 2),
-                                    Text(AppTranslations.ui('No patterns detected in current stream.'),
+                                    UiText('No patterns detected in current stream.',
                                         style: GoogleFonts.plusJakartaSans(
                                             fontSize: 11,
                                             color: Theme.of(context).colorScheme.onSurfaceVariant)),
@@ -666,7 +668,7 @@ class _LogViewState extends State<LogView> {
                                       child: const Icon(LucideIcons.checkCircle, size: 32, color: Color(0xFF10B981)),
                                     ),
                                     const SizedBox(height: 20),
-                                    Text(AppTranslations.ui('System Nominal'),
+                                    UiText('System Nominal',
                                         style: GoogleFonts.plusJakartaSans(
                                             fontSize: 20,
                                             fontWeight: FontWeight.w800,
