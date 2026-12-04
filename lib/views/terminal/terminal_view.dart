@@ -837,14 +837,14 @@ class _TerminalViewState extends State<TerminalView>
             },
             itemBuilder: (_) => [
               const PopupMenuItem(
-                  value: 'export', child: const UiText('Export transcript')),
-              const PopupMenuItem(value: 'copy', child: const UiText('Copy screen')),
+                  value: 'export', child: UiText('Export transcript')),
+              const PopupMenuItem(value: 'copy', child: UiText('Copy screen')),
               const PopupMenuItem(
-                  value: 'clear', child: const UiText('Clear terminal')),
+                  value: 'clear', child: UiText('Clear terminal')),
               const PopupMenuDivider(),
               const PopupMenuItem(
-                  value: 'restart', child: const UiText('Restart shell')),
-              const PopupMenuItem(value: 'stop', child: const UiText('Stop shell')),
+                  value: 'restart', child: UiText('Restart shell')),
+              const PopupMenuItem(value: 'stop', child: UiText('Stop shell')),
             ],
           ),
         ],
@@ -1272,7 +1272,7 @@ class _TerminalViewState extends State<TerminalView>
               cursorColor: theme.cursor,
               decoration: InputDecoration(
                 hintText: AppTranslations.ui('command…'),
-                hintStyle: TextStyle(color: Color(0xFF5A5A5A)),
+                hintStyle: const TextStyle(color: const Color(0xFF5A5A5A)),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.symmetric(vertical: 8),
@@ -1366,7 +1366,7 @@ class _TerminalViewState extends State<TerminalView>
                   cursorColor: theme.cursor,
                   decoration: InputDecoration(
                     hintText: AppTranslations.ui('command…'),
-                    hintStyle: TextStyle(color: Color(0xFF5A5A5A)),
+                    hintStyle: const TextStyle(color: const Color(0xFF5A5A5A)),
                     border: InputBorder.none,
                     isDense: true,
                     contentPadding: EdgeInsets.symmetric(vertical: 8),

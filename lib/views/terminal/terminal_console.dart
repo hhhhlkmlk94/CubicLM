@@ -672,7 +672,7 @@ class TerminalConsoleState extends State<TerminalConsole> {
                     isDense: true,
                     border: InputBorder.none,
                     hintText: AppTranslations.ui('Find in terminal…'),
-                    hintStyle: TextStyle(color: Color(0xFF6E7681)),
+                    hintStyle: const TextStyle(color: const Color(0xFF6E7681)),
                   ),
                   onChanged: _onSearchChanged,
                   onSubmitted: (_) => _stepMatch(1),

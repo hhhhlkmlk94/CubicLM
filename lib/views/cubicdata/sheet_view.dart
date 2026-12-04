@@ -540,7 +540,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
                   maxLines: 3,
                   decoration: InputDecoration(
                     hintText: AppTranslations.ui('Add a note…'),
-                    border: OutlineInputBorder(),
+                    border: const OutlineInputBorder(),
                     isDense: true,
                   ),
                   onChanged: (v) {
@@ -586,14 +586,14 @@ class _SheetEditorViewState extends State<SheetEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: const Center(child: const UiText('File not found.')),
+          body: const Center(child: UiText('File not found.')),
         );
       }
       final sheet = _sheet;
       if (sheet == null) {
         return Scaffold(
           appBar: AppBar(title: Text(f.name)),
-          body: const Center(child: const UiText('No sheets yet.')),
+          body: const Center(child: UiText('No sheets yet.')),
         );
       }
       final sel = _selected;
@@ -616,10 +616,10 @@ class _SheetEditorViewState extends State<SheetEditorView> {
             PopupMenuButton<String>(
               onSelected: (v) => _sheetMenu(f, v),
               itemBuilder: (_) => [
-                const PopupMenuItem(value: 'add', child: const UiText('Add sheet')),
+                const PopupMenuItem(value: 'add', child: UiText('Add sheet')),
                 const PopupMenuItem(
-                    value: 'duplicate', child: const UiText('Duplicate sheet')),
-                const PopupMenuItem(value: 'delete', child: const UiText('Delete sheet')),
+                    value: 'duplicate', child: UiText('Duplicate sheet')),
+                const PopupMenuItem(value: 'delete', child: UiText('Delete sheet')),
               ],
             ),
           ],

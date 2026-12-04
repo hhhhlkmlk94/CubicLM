@@ -190,8 +190,8 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   isDense: true,
                   decoration: const InputDecoration(labelText: 'Provider'),
                   items: const [
-                    const DropdownMenuItem(value: 'vercel', child: Text('Vercel')),
-                    const DropdownMenuItem(value: 'netlify', child: Text('Netlify')),
+                    DropdownMenuItem(value: 'vercel', child: Text('Vercel')),
+                    DropdownMenuItem(value: 'netlify', child: Text('Netlify')),
                   ],
                   onChanged: (v) {
                     if (v != null) setDialogState(() => provider = v);
@@ -685,22 +685,22 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                       if (!isWide)
                         const PopupMenuItem(
                           value: 'checkpoints',
-                          child: const UiText('Checkpoints & changes',
+                          child: UiText('Checkpoints & changes',
                               style: TextStyle(fontSize: 13)),
                         ),
                       const PopupMenuItem(
                         value: 'rename',
-                        child: const UiText('Rename project',
+                        child: UiText('Rename project',
                             style: TextStyle(fontSize: 13)),
                       ),
                       const PopupMenuItem(
                         value: 'fork',
-                        child: const UiText('Fork project',
+                        child: UiText('Fork project',
                             style: TextStyle(fontSize: 13)),
                       ),
                       const PopupMenuItem(
                         value: 'delete',
-                        child: const UiText('Delete project',
+                        child: UiText('Delete project',
                             style: TextStyle(fontSize: 13, color: Colors.red)),
                       ),
                     ],
@@ -805,17 +805,17 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   isDense: true,
                   decoration: const InputDecoration(labelText: 'Template'),
                   items: const [
-                    const DropdownMenuItem(
+                    DropdownMenuItem(
                         value: 'Static HTML',
-                        child: const UiText('Static HTML / CSS / JS')),
-                    const DropdownMenuItem(
-                        value: 'React ESM', child: const Text('React ESM + Tailwind')),
-                    const DropdownMenuItem(
-                        value: 'Flutter Web', child: const Text('Flutter starter')),
-                    const DropdownMenuItem(
-                        value: 'Python', child: const UiText('Python script sandbox')),
-                    const DropdownMenuItem(
-                        value: 'Node', child: const Text('Node.js script sandbox')),
+                        child: UiText('Static HTML / CSS / JS')),
+                    DropdownMenuItem(
+                        value: 'React ESM', child: Text('React ESM + Tailwind')),
+                    DropdownMenuItem(
+                        value: 'Flutter Web', child: Text('Flutter starter')),
+                    DropdownMenuItem(
+                        value: 'Python', child: UiText('Python script sandbox')),
+                    DropdownMenuItem(
+                        value: 'Node', child: Text('Node.js script sandbox')),
                   ],
                   onChanged: (v) {
                     if (v != null) setDialogState(() => template = v);

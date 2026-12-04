@@ -365,7 +365,7 @@ class DataView extends GetView<SettingsController> {
                   decoration: InputDecoration(
                     labelText: 'Passphrase (optional)',
                     hintText: AppTranslations.ui('Encrypts the backup (AES-256)'),
-                    border: OutlineInputBorder(),
+                    border: const OutlineInputBorder(),
                   ),
                 ),
               ],

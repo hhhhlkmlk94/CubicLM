@@ -219,7 +219,7 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
                 OutlinedButton.icon(
                   icon: const Icon(LucideIcons.plug, size: 14),
                   label: Text(AppTranslations.ui('Connect localhost dev server'),
-                      style: TextStyle(fontSize: 12)),
+                      style: const TextStyle(fontSize: 12)),
                   onPressed: _promptDevServerUrl,
                 ),
               ],
@@ -323,7 +323,7 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
                       widget.onFixErrors!(joined);
                     },
                     child: Text(AppTranslations.ui('Fix with agent'),
-                        style: TextStyle(fontSize: 11)),
+                        style: const TextStyle(fontSize: 11)),
                   ),
                 IconButton(
                   tooltip: 'Dismiss',

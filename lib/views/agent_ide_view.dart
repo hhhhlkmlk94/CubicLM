@@ -246,10 +246,10 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     PopupMenuItem(
                       value: 'polish',
                       enabled: hasP,
-                      child: const Row(children: const [
-                        const Icon(LucideIcons.wand2, size: 16, color: Dt.accent),
-                        const SizedBox(width: 12),
-                        const UiText('Magic Polish UI', style: TextStyle(fontSize: 14)),
+                      child: const Row(children: [
+                        Icon(LucideIcons.wand2, size: 16, color: Dt.accent),
+                        SizedBox(width: 12),
+                        UiText('Magic Polish UI', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
@@ -264,19 +264,19 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     PopupMenuItem(
                       value: 'pick',
                       enabled: hasP,
-                      child: const Row(children: const [
-                        const Icon(LucideIcons.crosshair, size: 16, color: Dt.accent),
-                        const SizedBox(width: 12),
-                        const UiText('Inspect Element', style: TextStyle(fontSize: 14)),
+                      child: const Row(children: [
+                        Icon(LucideIcons.crosshair, size: 16, color: Dt.accent),
+                        SizedBox(width: 12),
+                        UiText('Inspect Element', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
                       value: 'test',
                       enabled: hasP,
-                      child: const Row(children: const [
-                        const Icon(LucideIcons.shieldCheck, size: 16, color: Dt.accent),
-                        const SizedBox(width: 12),
-                        const UiText('Run Auto-Test', style: TextStyle(fontSize: 14)),
+                      child: const Row(children: [
+                        Icon(LucideIcons.shieldCheck, size: 16, color: Dt.accent),
+                        SizedBox(width: 12),
+                        UiText('Run Auto-Test', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                   ],
@@ -295,34 +295,34 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                   itemBuilder: (_) => [
                     const PopupMenuItem(
                       value: 'instructions',
-                      child: const Row(children: const [
-                        const Icon(LucideIcons.binary, size: 16, color: Dt.accent),
-                        const SizedBox(width: 12),
-                        const UiText('System Instructions', style: TextStyle(fontSize: 14)),
+                      child: Row(children: [
+                        Icon(LucideIcons.binary, size: 16, color: Dt.accent),
+                        SizedBox(width: 12),
+                        UiText('System Instructions', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     const PopupMenuItem(
                       value: 'brand',
-                      child: const Row(children: const [
-                        const Icon(LucideIcons.palette, size: 16, color: Dt.accent),
-                        const SizedBox(width: 12),
-                        const UiText('Brand Identity', style: TextStyle(fontSize: 14)),
+                      child: Row(children: [
+                        Icon(LucideIcons.palette, size: 16, color: Dt.accent),
+                        SizedBox(width: 12),
+                        UiText('Brand Identity', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     const PopupMenuItem(
                       value: 'history',
-                      child: const Row(children: const [
-                        const Icon(LucideIcons.history, size: 16, color: Dt.accent),
-                        const SizedBox(width: 12),
-                        const UiText('Snapshot History', style: TextStyle(fontSize: 14)),
+                      child: Row(children: [
+                        Icon(LucideIcons.history, size: 16, color: Dt.accent),
+                        SizedBox(width: 12),
+                        UiText('Snapshot History', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     const PopupMenuItem(
                       value: 'settings',
-                      child: const Row(children: const [
-                        const Icon(LucideIcons.sliders, size: 16, color: Dt.accent),
-                        const SizedBox(width: 12),
-                        const UiText('Builder Settings', style: TextStyle(fontSize: 14)),
+                      child: Row(children: [
+                        Icon(LucideIcons.sliders, size: 16, color: Dt.accent),
+                        SizedBox(width: 12),
+                        UiText('Builder Settings', style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                   ],

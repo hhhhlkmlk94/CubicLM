@@ -501,7 +501,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Padding(
             padding: EdgeInsets.all(12),
-            child: const UiText('New file',
+            child: UiText('New file',
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -973,7 +973,7 @@ class DataSheetTrashView extends StatelessWidget {
       ),
       body: Obx(() {
         if (c.trash.isEmpty) {
-          return const Center(child: const UiText('Trash is empty.'));
+          return const Center(child: UiText('Trash is empty.'));
         }
         return ListView.builder(
           padding: const EdgeInsets.all(16),

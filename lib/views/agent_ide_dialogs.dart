@@ -21,7 +21,7 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(AppTranslations.ui('Generate a high-quality image asset directly into your project.'), style: TextStyle(fontSize: 12, color: Colors.grey)),
+            Text(AppTranslations.ui('Generate a high-quality image asset directly into your project.'), style: const TextStyle(fontSize: 12, color: Colors.grey)),
             const SizedBox(height: 16),
             TextField(
               controller: promptCtrl,
@@ -29,7 +29,7 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
               maxLines: 2,
               decoration: InputDecoration(
                 hintText: AppTranslations.ui('e.g., A minimalist tech logo, 3D abstract hero image...'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
                 labelText: 'Image Prompt',
               ),
             ),
@@ -38,7 +38,7 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
               controller: pathCtrl,
               decoration: InputDecoration(
                 hintText: AppTranslations.ui('assets/image.png'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
                 labelText: 'Save Path',
               ),
             ),
@@ -85,7 +85,7 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
                 autofocus: true,
                 decoration: InputDecoration(
                   hintText: AppTranslations.ui('Search for text in all files...'),
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
                 onSubmitted: (q) async {
                   if (q.trim().isEmpty) return;

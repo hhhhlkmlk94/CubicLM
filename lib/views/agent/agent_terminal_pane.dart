@@ -807,7 +807,7 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
                     border: InputBorder.none,
                     hintText: AppTranslations.ui('command…'),
                     hintStyle:
-                        TextStyle(fontFamily: 'monospace', color: _kTermDim),
+                        const TextStyle(fontFamily: 'monospace', color: _kTermDim),
                   ),
                 ),
               ),
@@ -854,7 +854,7 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
                 border: InputBorder.none,
                 hintText: AppTranslations.ui('command…'),
                 hintStyle:
-                    TextStyle(fontFamily: 'monospace', color: _kTermDim),
+                    const TextStyle(fontFamily: 'monospace', color: _kTermDim),
               ),
             ),
           ),

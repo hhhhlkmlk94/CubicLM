@@ -660,17 +660,17 @@ class _FileManagerViewState extends State<FileManagerView> {
       icon: const Icon(Icons.more_vert_rounded, size: 18),
       onSelected: (action) => _entryAction(action, e),
       itemBuilder: (_) => [
-        const PopupMenuItem(value: 'open', child: const UiText('Open')),
-        const PopupMenuItem(value: 'share', child: const UiText('Share')),
+        const PopupMenuItem(value: 'open', child: UiText('Open')),
+        const PopupMenuItem(value: 'share', child: UiText('Share')),
         const PopupMenuItem(value: 'rename', child: Text('Rename')),
-        const PopupMenuItem(value: 'copypath', child: const UiText('Copy path')),
+        const PopupMenuItem(value: 'copypath', child: UiText('Copy path')),
         const PopupMenuItem(value: 'properties', child: Text('Properties')),
         if (!e.isDir && e.extension == 'zip')
-          const PopupMenuItem(value: 'extract', child: const UiText('Extract here')),
-        const PopupMenuItem(value: 'bookmark', child: const UiText('Toggle bookmark')),
+          const PopupMenuItem(value: 'extract', child: UiText('Extract here')),
+        const PopupMenuItem(value: 'bookmark', child: UiText('Toggle bookmark')),
         const PopupMenuItem(
             value: 'delete',
-            child: const UiText('Delete', style: TextStyle(color: Colors.redAccent))),
+            child: UiText('Delete', style: TextStyle(color: Colors.redAccent))),
       ],
     );
   }

@@ -73,7 +73,7 @@ Widget buildDeveloperToolsSection(BuildContext context, bool isDark) {
           if (installer == null)
             const Padding(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 14),
-              child: const UiText('Runtime service starting…'),
+              child: UiText('Runtime service starting…'),
             )
           else ...[
             for (var i = 0; i < stacks.length; i++) ...[

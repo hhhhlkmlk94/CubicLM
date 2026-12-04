@@ -94,22 +94,22 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                   ? layout
                   : 'bullets',
               items: const [
-                const DropdownMenuItem(
-                    value: 'title', child: const UiText('Title & Subtitle')),
-                const DropdownMenuItem(
-                    value: 'bullets', child: const UiText('Bullet Points')),
-                const DropdownMenuItem(value: 'image', child: const UiText('Image + Text')),
-                const DropdownMenuItem(
-                    value: 'quote', child: const UiText('Quote / Key Insight')),
-                const DropdownMenuItem(
-                    value: 'comparison', child: const UiText('Comparison (2 Columns)')),
-                const DropdownMenuItem(value: 'stats', child: const UiText('Key Statistics')),
-                const DropdownMenuItem(
-                    value: 'timeline', child: const UiText('Timeline / Steps')),
-                const DropdownMenuItem(
-                    value: 'summary', child: const UiText('Summary / Takeaways')),
-                const DropdownMenuItem(
-                    value: 'chart', child: const UiText('Chart (Bar / Donut / Line)')),
+                DropdownMenuItem(
+                    value: 'title', child: UiText('Title & Subtitle')),
+                DropdownMenuItem(
+                    value: 'bullets', child: UiText('Bullet Points')),
+                DropdownMenuItem(value: 'image', child: UiText('Image + Text')),
+                DropdownMenuItem(
+                    value: 'quote', child: UiText('Quote / Key Insight')),
+                DropdownMenuItem(
+                    value: 'comparison', child: UiText('Comparison (2 Columns)')),
+                DropdownMenuItem(value: 'stats', child: UiText('Key Statistics')),
+                DropdownMenuItem(
+                    value: 'timeline', child: UiText('Timeline / Steps')),
+                DropdownMenuItem(
+                    value: 'summary', child: UiText('Summary / Takeaways')),
+                DropdownMenuItem(
+                    value: 'chart', child: UiText('Chart (Bar / Donut / Line)')),
               ],
               onChanged: (v) {
                 if (v != null) setDlg(() => layout = v);
@@ -124,9 +124,9 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                     ? chartType
                     : 'bar',
                 items: const [
-                  const DropdownMenuItem(value: 'bar', child: const UiText('Bar Chart')),
-                  const DropdownMenuItem(value: 'donut', child: const UiText('Donut Chart')),
-                  const DropdownMenuItem(value: 'line', child: const UiText('Line Chart')),
+                  DropdownMenuItem(value: 'bar', child: UiText('Bar Chart')),
+                  DropdownMenuItem(value: 'donut', child: UiText('Donut Chart')),
+                  DropdownMenuItem(value: 'line', child: UiText('Line Chart')),
                 ],
                 onChanged: (v) {
                   if (v != null) setDlg(() => chartType = v);

@@ -133,7 +133,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             icon: const Icon(LucideIcons.filePlus, size: 13),
-            label: Text(AppTranslations.ui('New file'), style: TextStyle(fontSize: 11)),
+            label: Text(AppTranslations.ui('New file'), style: const TextStyle(fontSize: 11)),
             onPressed: controller.projectId.value == null
                 ? null
                 : () => _newFileDialog(context),
@@ -296,15 +296,15 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                     PopupMenuItem(
                         value: 'mention',
                         child: Text(AppTranslations.ui('Mention in prompt'),
-                            style: TextStyle(fontSize: 13))),
+                            style: const TextStyle(fontSize: 13))),
                     const PopupMenuItem(
                         value: 'rename',
-                        child: const Text('Rename',
+                        child: Text('Rename',
                             style: TextStyle(fontSize: 13))),
                     PopupMenuItem(
                         value: 'delete',
                         child: Text(AppTranslations.ui('Delete'),
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 13, color: Colors.red))),
                   ],
                 ),
@@ -468,7 +468,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                       ),
                       onPressed: () => _cancelEdit(),
                       child: Text(AppTranslations.ui('Cancel'),
-                          style: TextStyle(fontSize: 11)),
+                          style: const TextStyle(fontSize: 11)),
                     ),
                     FilledButton(
                       style: FilledButton.styleFrom(
@@ -479,7 +479,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                       ),
                       onPressed: () => _saveEdit(pid, path),
                       child: Text(AppTranslations.ui('Save'),
-                          style: TextStyle(fontSize: 11)),
+                          style: const TextStyle(fontSize: 11)),
                     ),
                   ] else ...[
                     TextButton.icon(
@@ -490,7 +490,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                       ),
                       icon: const Icon(LucideIcons.pencil, size: 12),
                       label:
-                          Text(AppTranslations.ui('Edit'), style: TextStyle(fontSize: 11)),
+                          Text(AppTranslations.ui('Edit'), style: const TextStyle(fontSize: 11)),
                       onPressed: rec.truncated
                           ? null
                           : () => _beginEdit(path, rec.text),
@@ -762,7 +762,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                             ? null
                             : () => controller.undoAll(),
                         child: Text(AppTranslations.ui('Undo all'),
-                            style: TextStyle(fontSize: 11.5)),
+                            style: const TextStyle(fontSize: 11.5)),
                       ),
                     if (files.isNotEmpty)
                       FilledButton(
@@ -774,7 +774,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                             ? null
                             : () => controller.acceptAll(),
                         child: Text(AppTranslations.ui('Accept all'),
-                            style: TextStyle(fontSize: 11.5)),
+                            style: const TextStyle(fontSize: 11.5)),
                       ),
                     if (cpId != null)
                       OutlinedButton(
@@ -853,7 +853,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
             children: [
               TextButton.icon(
                 icon: const Icon(LucideIcons.maximize2, size: 13),
-                label: Text(AppTranslations.ui('Full diff'), style: TextStyle(fontSize: 12)),
+                label: Text(AppTranslations.ui('Full diff'), style: const TextStyle(fontSize: 12)),
                 onPressed: () async {
                   final lines = await _computeDiff(controller, filePath);
                   if (!context.mounted) return;

@@ -146,14 +146,14 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
 
   Widget _hints() {
     return ListView(children: const [
-      const ListTile(
-        leading: const Icon(LucideIcons.search, size: 18),
-        title: const UiText('Type to search files, cells, docs',
+      ListTile(
+        leading: Icon(LucideIcons.search, size: 18),
+        title: UiText('Type to search files, cells, docs',
             style: TextStyle(fontSize: 14)),
       ),
-      const ListTile(
-        leading: const Icon(LucideIcons.terminalSquare, size: 18),
-        title: const UiText('Type > for commands (new, backup, purge…)',
+      ListTile(
+        leading: Icon(LucideIcons.terminalSquare, size: 18),
+        title: UiText('Type > for commands (new, backup, purge…)',
             style: TextStyle(fontSize: 14)),
       ),
     ]);

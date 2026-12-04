@@ -211,10 +211,10 @@ class FileEditorCardState extends State<FileEditorCard> {
     Get.dialog(
       AlertDialog(
         title: const Row(
-          children: const [
-            const Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
-            const SizedBox(width: 10),
-            const UiText('AI Inline Edit'),
+          children: [
+            Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
+            SizedBox(width: 10),
+            UiText('AI Inline Edit'),
           ],
         ),
         content: Column(
@@ -237,7 +237,7 @@ class FileEditorCardState extends State<FileEditorCard> {
               autofocus: true,
               decoration: InputDecoration(
                 hintText: AppTranslations.ui('e.g., refactor to arrow function, add comments...'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
               onSubmitted: (_) => _performAiEdit(selection),
             ),

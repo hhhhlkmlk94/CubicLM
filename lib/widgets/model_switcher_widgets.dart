@@ -174,7 +174,7 @@ class CompareRow extends StatelessWidget {
                     if (filtered.isEmpty) {
                       return const Padding(
                         padding: EdgeInsets.all(16),
-                        child: const UiText('No models found'),
+                        child: UiText('No models found'),
                       );
                     }
                     return ListView.builder(

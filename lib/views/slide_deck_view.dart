@@ -135,15 +135,15 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                       },
                       itemBuilder: (_) => [
                         const PopupMenuItem(
-                            value: 'polish', child: const UiText('Polish Design')),
+                            value: 'polish', child: UiText('Polish Design')),
                         const PopupMenuItem(
-                            value: 'translate', child: const UiText('Translate Deck')),
+                            value: 'translate', child: UiText('Translate Deck')),
                         const PopupMenuItem(
-                            value: 'live', child: const UiText('Inject Live Data')),
+                            value: 'live', child: UiText('Inject Live Data')),
                         const PopupMenuItem(
-                            value: 'url', child: const UiText('Generate from URL')),
+                            value: 'url', child: UiText('Generate from URL')),
                         const PopupMenuItem(
-                            value: 'audit', child: const UiText('Audit Deck')),
+                            value: 'audit', child: UiText('Audit Deck')),
                       ],
                     ),
                     const SizedBox(width: 4),

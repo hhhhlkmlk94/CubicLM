@@ -51,11 +51,11 @@ class MemoryManagementView extends StatelessWidget {
           ),
           const Padding(
             padding: EdgeInsets.fromLTRB(20, 16, 16, 8),
-            child: const Row(
-              children: const [
-                const Icon(LucideIcons.list, size: 14, color: AppColors.textMuted),
-                const SizedBox(width: 8),
-                const UiText('STORED FACTS',
+            child: Row(
+              children: [
+                Icon(LucideIcons.list, size: 14, color: AppColors.textMuted),
+                SizedBox(width: 8),
+                UiText('STORED FACTS',
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.textMuted, letterSpacing: 0.8)),
               ],
             ),

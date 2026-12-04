@@ -295,7 +295,7 @@ extension _AgentIdeFiles on _AgentIdeViewState {
                         PopupMenuItem(
                             value: 'delete',
                             child: Text(AppTranslations.ui('Delete'),
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontSize: 14, color: AppColors.error))),
                       ],
                     ),

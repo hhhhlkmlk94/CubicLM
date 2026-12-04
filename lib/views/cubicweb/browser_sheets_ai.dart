@@ -32,7 +32,7 @@ extension _BrowserSheetsAi on _BrowserViewState {
               controller: ctrl,
               decoration: InputDecoration(
                 hintText: AppTranslations.ui('Describe a theme (e.g. Neon Cyberpunk)...'),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
@@ -49,7 +49,7 @@ extension _BrowserSheetsAi on _BrowserViewState {
                   Get.back();
                   _settings.applyAiTheme({});
                 },
-                child: Text(AppTranslations.ui('Reset Theme'), style: TextStyle(color: Colors.red)),
+                child: Text(AppTranslations.ui('Reset Theme'), style: const TextStyle(color: Colors.red)),
               ),
           ],
         ),

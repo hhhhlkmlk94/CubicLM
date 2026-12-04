@@ -814,7 +814,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
               }).toList(),
             ),
             const SizedBox(height: 16),
-            Text(AppTranslations.ui('Max 5 tools recommended'), style: TextStyle(fontSize: 10, color: Colors.grey)),
+            Text(AppTranslations.ui('Max 5 tools recommended'), style: const TextStyle(fontSize: 10, color: Colors.grey)),
           ],
         ),
       ),

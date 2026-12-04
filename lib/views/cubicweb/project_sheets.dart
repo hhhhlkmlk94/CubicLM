@@ -245,7 +245,7 @@ void showProjectSwitcher(BuildContext context) {
                   },
                 ),
               if (ws.projects.isEmpty)
-                const ListTile(title: const UiText('No projects yet.')),
+                const ListTile(title: UiText('No projects yet.')),
             ],
           ),
         )),
@@ -259,7 +259,7 @@ void showDeploySheet(BuildContext context) {
   if (files.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-          content: const UiText('Build the project first before deploying.')),
+          content: UiText('Build the project first before deploying.')),
     );
     return;
   }
@@ -492,7 +492,7 @@ void shareProjectLink(BuildContext context) async {
   await Clipboard.setData(ClipboardData(text: shareUrl));
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: const UiText('Share link copied to clipboard!')),
+      const SnackBar(content: UiText('Share link copied to clipboard!')),
     );
   }
 }

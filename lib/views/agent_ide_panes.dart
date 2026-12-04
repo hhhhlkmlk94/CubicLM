@@ -166,7 +166,7 @@ extension _AgentIdePanes on _AgentIdeViewState {
                   style: GoogleFonts.firaCode(fontSize: 12, color: Colors.white70),
                   decoration: InputDecoration(
                     hintText: AppTranslations.ui('Type command or response...'),
-                    hintStyle: TextStyle(color: Colors.white24, fontSize: 11),
+                    hintStyle: const TextStyle(color: Colors.white24, fontSize: 11),
                     border: InputBorder.none,
                     isDense: true,
                   ),

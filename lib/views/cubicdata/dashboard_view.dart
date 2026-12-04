@@ -101,7 +101,7 @@ class DataSheetDashboardView extends StatelessWidget {
                 if (lockedTotal == 0)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 6),
-                    child: const UiText('No locked cells yet.',
+                    child: UiText('No locked cells yet.',
                         style: TextStyle(fontSize: 12)),
                   ),
               ]),

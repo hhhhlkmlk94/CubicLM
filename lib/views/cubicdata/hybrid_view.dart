@@ -223,7 +223,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Padding(
             padding: EdgeInsets.all(12),
-            child: const UiText('Append component',
+            child: UiText('Append component',
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -260,7 +260,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: const Center(child: const UiText('File not found.')),
+          body: const Center(child: UiText('File not found.')),
         );
       }
       return Scaffold(
