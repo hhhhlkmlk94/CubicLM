@@ -256,7 +256,7 @@ final docTools = <DocToolSpec>[
   ),
 ];
 
-const categoryNames = <DocCategory, ({String label, String sub, Color color})>{
+final categoryNames = <DocCategory, ({String label, String sub, Color color})>{
   DocCategory.organize: (
     label: 'Organize',
     sub: 'rearrange documents',
