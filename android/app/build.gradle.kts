@@ -93,6 +93,9 @@ android {
             // files on disk.
             useLegacyPackaging = true
             excludes += "**/libVkLayer_*.so"
+            excludes += "**/armeabi-v7a/**"
+            excludes += "**/x86/**"
+            excludes += "**/x86_64/**"
         }
     }
 
