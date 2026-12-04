@@ -55,9 +55,9 @@ class NotificationHistoryView extends StatelessWidget {
                 if (v == 'clear') _confirmClear(context, isDark, svc);
               },
               itemBuilder: (_) => [
-                PopupMenuItem(
+                const PopupMenuItem(
                     value: 'mark_read', child: const UiText('Mark all read')),
-                PopupMenuItem(value: 'clear', child: const UiText('Clear all')),
+                const PopupMenuItem(value: 'clear', child: const UiText('Clear all')),
               ],
             );
           }),

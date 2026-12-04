@@ -70,7 +70,7 @@ class _DiffViewState extends State<DiffView> {
                 if (_selectedPath != null)
                   Expanded(child: _diffSplitView(_selectedPath!, c.pendingChanges[_selectedPath!]!))
                 else
-                  Expanded(child: Center(child: const UiText('No changes to review'))),
+                  Expanded(child: const Center(child: const UiText('No changes to review'))),
               ],
             ),
           ),

@@ -289,7 +289,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
             border: Border(right: BorderSide(color: isDark ? Colors.white.withValues(alpha: 0.1) : Colors.black.withValues(alpha: 0.1))),
           ),
           child: project == null || project.filePaths.isEmpty
-              ? Center(child: UiText('No files', style: TextStyle(fontSize: 10)))
+              ? const Center(child: UiText('No files', style: TextStyle(fontSize: 10)))
               : ListView(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   children: project.filePaths.map((path) {
@@ -323,7 +323,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
           child: Column(
             children: [
               if (ctrl.activeProjectFile.value == null)
-                Expanded(child: Center(child: const UiText('Select a file to edit')))
+                Expanded(child: const Center(child: const UiText('Select a file to edit')))
               else ...[
                 _tabBar(isDark, ctrl.activeProjectFile.value?.split('.').last),
                 Expanded(
@@ -794,7 +794,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
 
   Widget _diffView(bool isDark) {
     if (_currentIndex == 0) {
-      return Center(child: const UiText('No previous version to compare.'));
+      return const Center(child: const UiText('No previous version to compare.'));
     }
     final oldText = widget.versions[_currentIndex - 1]['content'] ?? '';
     final newText = widget.versions[_currentIndex]['content'] ?? '';
@@ -930,7 +930,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
 
   Widget _tablePreview(String content, bool isDark) {
     final lines = content.trim().split('\n');
-    if (lines.isEmpty) return Center(child: const UiText('Empty Table'));
+    if (lines.isEmpty) return const Center(child: const UiText('Empty Table'));
 
     final rows = lines
         .map((l) => l.split(RegExp(r',|\|')).map((e) => e.trim()).toList())

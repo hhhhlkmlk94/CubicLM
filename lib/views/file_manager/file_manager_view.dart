@@ -220,7 +220,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                             decoration: InputDecoration(
                               isDense: true,
                               hintText: AppTranslations.ui('Search by name…'),
-                              prefixIcon: Icon(LucideIcons.search, size: 16),
+                              prefixIcon: const Icon(LucideIcons.search, size: 16),
                             ),
                             onChanged: (v) {
                               if (c.recursiveSearch.value) {
@@ -660,17 +660,17 @@ class _FileManagerViewState extends State<FileManagerView> {
       icon: const Icon(Icons.more_vert_rounded, size: 18),
       onSelected: (action) => _entryAction(action, e),
       itemBuilder: (_) => [
-        PopupMenuItem(value: 'open', child: const UiText('Open')),
-        PopupMenuItem(value: 'share', child: const UiText('Share')),
+        const PopupMenuItem(value: 'open', child: const UiText('Open')),
+        const PopupMenuItem(value: 'share', child: const UiText('Share')),
         const PopupMenuItem(value: 'rename', child: Text('Rename')),
-        PopupMenuItem(value: 'copypath', child: const UiText('Copy path')),
+        const PopupMenuItem(value: 'copypath', child: const UiText('Copy path')),
         const PopupMenuItem(value: 'properties', child: Text('Properties')),
         if (!e.isDir && e.extension == 'zip')
-          PopupMenuItem(value: 'extract', child: const UiText('Extract here')),
-        PopupMenuItem(value: 'bookmark', child: const UiText('Toggle bookmark')),
-        PopupMenuItem(
+          const PopupMenuItem(value: 'extract', child: const UiText('Extract here')),
+        const PopupMenuItem(value: 'bookmark', child: const UiText('Toggle bookmark')),
+        const PopupMenuItem(
             value: 'delete',
-            child: UiText('Delete', style: TextStyle(color: Colors.redAccent))),
+            child: const UiText('Delete', style: TextStyle(color: Colors.redAccent))),
       ],
     );
   }

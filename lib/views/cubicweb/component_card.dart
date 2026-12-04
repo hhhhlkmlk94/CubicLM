@@ -60,7 +60,7 @@ class ComponentPromotionCard extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800, fontSize: 14),
           ),
           const Spacer(),
-          UiText('Reusable Component', style: TextStyle(fontSize: 10, color: Colors.grey)),
+          const UiText('Reusable Component', style: TextStyle(fontSize: 10, color: Colors.grey)),
         ],
       ),
     );

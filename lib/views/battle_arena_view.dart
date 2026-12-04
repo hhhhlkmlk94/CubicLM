@@ -179,7 +179,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
                 decoration: InputDecoration(
                   hintText: AppTranslations.ui('Search models…'),
                   isDense: true,
-                  prefixIcon: Icon(LucideIcons.search, size: 18),
+                  prefixIcon: const Icon(LucideIcons.search, size: 18),
                 ),
                 onChanged: (v) => query.value = v.trim().toLowerCase(),
               ),

@@ -189,9 +189,9 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   initialValue: provider,
                   isDense: true,
                   decoration: const InputDecoration(labelText: 'Provider'),
-                  items: [
-                    DropdownMenuItem(value: 'vercel', child: Text('Vercel')),
-                    DropdownMenuItem(value: 'netlify', child: Text('Netlify')),
+                  items: const [
+                    const DropdownMenuItem(value: 'vercel', child: Text('Vercel')),
+                    const DropdownMenuItem(value: 'netlify', child: Text('Netlify')),
                   ],
                   onChanged: (v) {
                     if (v != null) setDialogState(() => provider = v);
@@ -683,24 +683,24 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     },
                     itemBuilder: (_) => [
                       if (!isWide)
-                        PopupMenuItem(
+                        const PopupMenuItem(
                           value: 'checkpoints',
-                          child: UiText('Checkpoints & changes',
+                          child: const UiText('Checkpoints & changes',
                               style: TextStyle(fontSize: 13)),
                         ),
-                      PopupMenuItem(
+                      const PopupMenuItem(
                         value: 'rename',
-                        child: UiText('Rename project',
+                        child: const UiText('Rename project',
                             style: TextStyle(fontSize: 13)),
                       ),
-                      PopupMenuItem(
+                      const PopupMenuItem(
                         value: 'fork',
-                        child: UiText('Fork project',
+                        child: const UiText('Fork project',
                             style: TextStyle(fontSize: 13)),
                       ),
-                      PopupMenuItem(
+                      const PopupMenuItem(
                         value: 'delete',
-                        child: UiText('Delete project',
+                        child: const UiText('Delete project',
                             style: TextStyle(fontSize: 13, color: Colors.red)),
                       ),
                     ],
@@ -755,7 +755,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 8)),
                     icon: const Icon(Icons.folder_open_rounded, size: 15),
-                    label: UiText('Import', style: TextStyle(fontSize: 12)),
+                    label: const UiText('Import', style: TextStyle(fontSize: 12)),
                     onPressed: controller.importing.value ||
                             controller.running.value
                         ? null
@@ -804,18 +804,18 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   initialValue: template,
                   isDense: true,
                   decoration: const InputDecoration(labelText: 'Template'),
-                  items: [
-                    DropdownMenuItem(
+                  items: const [
+                    const DropdownMenuItem(
                         value: 'Static HTML',
                         child: const UiText('Static HTML / CSS / JS')),
-                    DropdownMenuItem(
-                        value: 'React ESM', child: Text('React ESM + Tailwind')),
-                    DropdownMenuItem(
-                        value: 'Flutter Web', child: Text('Flutter starter')),
-                    DropdownMenuItem(
+                    const DropdownMenuItem(
+                        value: 'React ESM', child: const Text('React ESM + Tailwind')),
+                    const DropdownMenuItem(
+                        value: 'Flutter Web', child: const Text('Flutter starter')),
+                    const DropdownMenuItem(
                         value: 'Python', child: const UiText('Python script sandbox')),
-                    DropdownMenuItem(
-                        value: 'Node', child: Text('Node.js script sandbox')),
+                    const DropdownMenuItem(
+                        value: 'Node', child: const Text('Node.js script sandbox')),
                   ],
                   onChanged: (v) {
                     if (v != null) setDialogState(() => template = v);

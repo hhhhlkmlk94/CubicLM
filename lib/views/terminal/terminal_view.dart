@@ -836,15 +836,15 @@ class _TerminalViewState extends State<TerminalView>
               }
             },
             itemBuilder: (_) => [
-              PopupMenuItem(
+              const PopupMenuItem(
                   value: 'export', child: const UiText('Export transcript')),
-              PopupMenuItem(value: 'copy', child: const UiText('Copy screen')),
-              PopupMenuItem(
+              const PopupMenuItem(value: 'copy', child: const UiText('Copy screen')),
+              const PopupMenuItem(
                   value: 'clear', child: const UiText('Clear terminal')),
               const PopupMenuDivider(),
-              PopupMenuItem(
+              const PopupMenuItem(
                   value: 'restart', child: const UiText('Restart shell')),
-              PopupMenuItem(value: 'stop', child: const UiText('Stop shell')),
+              const PopupMenuItem(value: 'stop', child: const UiText('Stop shell')),
             ],
           ),
         ],

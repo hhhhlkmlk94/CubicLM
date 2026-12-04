@@ -70,7 +70,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
     } catch (_) {
       return Scaffold(
         appBar: AppBar(title: const UiText('CubicWeb System Logs')),
-        body: Center(child: const UiText('Logger unavailable.')),
+        body: const Center(child: const UiText('Logger unavailable.')),
       );
     }
     return Scaffold(

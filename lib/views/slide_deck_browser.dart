@@ -371,14 +371,14 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
               const SizedBox(width: 6),
               Tooltip(
                 message: AppTranslations.ui('Has speaker notes'),
-                child: Icon(LucideIcons.mic, size: 12, color: Dt.accent),
+                child: const Icon(LucideIcons.mic, size: 12, color: Dt.accent),
               ),
             ],
             if (s.citations.isNotEmpty) ...[
               const SizedBox(width: 6),
               Tooltip(
                 message: AppTranslations.ui('Has citations'),
-                child: Icon(LucideIcons.scroll, size: 12, color: Dt.accent),
+                child: const Icon(LucideIcons.scroll, size: 12, color: Dt.accent),
               ),
             ],
             const Spacer(),

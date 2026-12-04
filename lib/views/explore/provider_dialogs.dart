@@ -79,7 +79,7 @@ void showCustomProviderDialog(
               decoration: InputDecoration(
                 labelText: 'Profile name (optional)',
                 hintText: AppTranslations.ui('e.g. My Local Server'),
-                prefixIcon: Icon(LucideIcons.tag, size: 22),
+                prefixIcon: const Icon(LucideIcons.tag, size: 22),
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 18, horizontal: 18),
               ),
@@ -125,7 +125,7 @@ void showCustomProviderDialog(
               decoration: InputDecoration(
                 labelText: 'Model ID (fallback if fetch fails)',
                 hintText: AppTranslations.ui('e.g. llama-3.1-8b-instruct'),
-                prefixIcon: Icon(Icons.smart_toy_outlined, size: 22),
+                prefixIcon: const Icon(Icons.smart_toy_outlined, size: 22),
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 18, horizontal: 18),
               ),

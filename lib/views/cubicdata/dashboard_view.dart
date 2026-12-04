@@ -101,9 +101,9 @@ class DataSheetDashboardView extends StatelessWidget {
                 _lockBar(context, 'Permanent',
                     locks[LockLevel.permanent] ?? 0, lockedTotal, Colors.red),
                 if (lockedTotal == 0)
-                  Padding(
+                  const Padding(
                     padding: EdgeInsets.symmetric(vertical: 6),
-                    child: UiText('No locked cells yet.',
+                    child: const UiText('No locked cells yet.',
                         style: TextStyle(fontSize: 12)),
                   ),
               ]),
@@ -113,7 +113,7 @@ class DataSheetDashboardView extends StatelessWidget {
             const SizedBox(height: 8),
             if (recent.isEmpty)
               _card(context, isDark,
-                  UiText('Nothing here yet.', style: TextStyle(fontSize: 12)))
+                  const UiText('Nothing here yet.', style: TextStyle(fontSize: 12)))
             else
               for (final f in recent.take(3))
                 _card(
@@ -144,7 +144,7 @@ class DataSheetDashboardView extends StatelessWidget {
             const SizedBox(height: 8),
             if (_c.clipboard.isEmpty)
               _card(context, isDark,
-                  UiText('Nothing copied yet.', style: TextStyle(fontSize: 12)))
+                  const UiText('Nothing copied yet.', style: TextStyle(fontSize: 12)))
             else
               for (final cp in _c.clipboard.take(5))
                 _card(
@@ -184,7 +184,7 @@ class DataSheetDashboardView extends StatelessWidget {
             const SizedBox(height: 8),
             if (_c.activity.isEmpty)
               _card(context, isDark,
-                  UiText('No activity yet.', style: TextStyle(fontSize: 12)))
+                  const UiText('No activity yet.', style: TextStyle(fontSize: 12)))
             else
               for (final a in _c.activity.take(15))
                 _card(

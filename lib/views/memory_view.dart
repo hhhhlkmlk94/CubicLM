@@ -62,7 +62,7 @@ class _MemoryViewState extends State<MemoryView> {
               Navigator.pop(ctx);
               _mem.clearMemories();
             },
-            child: UiText('Clear All',
+            child: const UiText('Clear All',
                 style: TextStyle(color: AppColors.error)),
           ),
         ],

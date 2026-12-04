@@ -499,9 +499,9 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
               const BorderRadius.vertical(top: Radius.circular(16)),
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.all(12),
-            child: UiText('New file',
+            child: const UiText('New file',
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -681,7 +681,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
     final confirmCtrl = TextEditingController();
     var copied = false;
     Get.dialog(AlertDialog(
-      title: UiText('Delete file?',
+      title: const UiText('Delete file?',
           style: TextStyle(color: Colors.red)),
       content: StatefulBuilder(
         builder: (ctx, setState) => Column(
@@ -916,7 +916,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
           dense: true,
           leading:
               const Icon(LucideIcons.trash2, size: 18, color: Colors.red),
-          title: UiText('Delete folder',
+          title: const UiText('Delete folder',
               style: TextStyle(color: Colors.red)),
           onTap: () {
             c.deleteFolder(folder.id);
@@ -973,7 +973,7 @@ class DataSheetTrashView extends StatelessWidget {
       ),
       body: Obx(() {
         if (c.trash.isEmpty) {
-          return Center(child: const UiText('Trash is empty.'));
+          return const Center(child: const UiText('Trash is empty.'));
         }
         return ListView.builder(
           padding: const EdgeInsets.all(16),

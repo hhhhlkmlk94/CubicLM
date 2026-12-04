@@ -306,8 +306,8 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
             children: [
               Expanded(
                 child: SegmentedButton<bool>(
-                  segments: [
-                    ButtonSegment(value: false, label: Text('Draw')),
+                  segments: const [
+                    ButtonSegment(value: false, label: const Text('Draw')),
                     ButtonSegment(value: true, label: const UiText('Digital ID')),
                   ],
                   selected: {_digital},

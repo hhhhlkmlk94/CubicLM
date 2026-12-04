@@ -30,7 +30,7 @@ class ResponsiveGridView extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: Colors.grey)),
             const SizedBox(height: 8),
-            UiText('Build the project first to see responsive previews.',
+            const UiText('Build the project first to see responsive previews.',
                 style: TextStyle(fontSize: 12, color: Colors.grey)),
           ],
         ),

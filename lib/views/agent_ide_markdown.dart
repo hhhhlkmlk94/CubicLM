@@ -88,7 +88,7 @@ class ArchitectureElementBuilder extends MarkdownElementBuilder {
             }).toList(),
           ),
           const SizedBox(height: 8),
-          UiText('Tap a component to open its code', style: TextStyle(fontSize: 9, color: Colors.grey)),
+          const UiText('Tap a component to open its code', style: TextStyle(fontSize: 9, color: Colors.grey)),
         ],
       ),
     );

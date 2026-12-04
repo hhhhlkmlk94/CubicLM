@@ -172,7 +172,7 @@ class CompareRow extends StatelessWidget {
                                     .contains(q))
                             .toList();
                     if (filtered.isEmpty) {
-                      return Padding(
+                      return const Padding(
                         padding: EdgeInsets.all(16),
                         child: const UiText('No models found'),
                       );

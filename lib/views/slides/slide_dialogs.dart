@@ -93,22 +93,22 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
               ].contains(layout)
                   ? layout
                   : 'bullets',
-              items: [
-                DropdownMenuItem(
+              items: const [
+                const DropdownMenuItem(
                     value: 'title', child: const UiText('Title & Subtitle')),
-                DropdownMenuItem(
+                const DropdownMenuItem(
                     value: 'bullets', child: const UiText('Bullet Points')),
-                DropdownMenuItem(value: 'image', child: const UiText('Image + Text')),
-                DropdownMenuItem(
+                const DropdownMenuItem(value: 'image', child: const UiText('Image + Text')),
+                const DropdownMenuItem(
                     value: 'quote', child: const UiText('Quote / Key Insight')),
-                DropdownMenuItem(
+                const DropdownMenuItem(
                     value: 'comparison', child: const UiText('Comparison (2 Columns)')),
-                DropdownMenuItem(value: 'stats', child: const UiText('Key Statistics')),
-                DropdownMenuItem(
+                const DropdownMenuItem(value: 'stats', child: const UiText('Key Statistics')),
+                const DropdownMenuItem(
                     value: 'timeline', child: const UiText('Timeline / Steps')),
-                DropdownMenuItem(
+                const DropdownMenuItem(
                     value: 'summary', child: const UiText('Summary / Takeaways')),
-                DropdownMenuItem(
+                const DropdownMenuItem(
                     value: 'chart', child: const UiText('Chart (Bar / Donut / Line)')),
               ],
               onChanged: (v) {
@@ -123,10 +123,10 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                 initialValue: ['bar', 'donut', 'line'].contains(chartType)
                     ? chartType
                     : 'bar',
-                items: [
-                  DropdownMenuItem(value: 'bar', child: const UiText('Bar Chart')),
-                  DropdownMenuItem(value: 'donut', child: const UiText('Donut Chart')),
-                  DropdownMenuItem(value: 'line', child: const UiText('Line Chart')),
+                items: const [
+                  const DropdownMenuItem(value: 'bar', child: const UiText('Bar Chart')),
+                  const DropdownMenuItem(value: 'donut', child: const UiText('Donut Chart')),
+                  const DropdownMenuItem(value: 'line', child: const UiText('Line Chart')),
                 ],
                 onChanged: (v) {
                   if (v != null) setDlg(() => chartType = v);

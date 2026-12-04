@@ -80,7 +80,7 @@ class _ImageViewerState extends State<ImageViewer> {
       await Gal.putImageBytes(_bytes);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: const UiText('Image saved to gallery'),
             duration: Duration(seconds: 2),
           ),

@@ -59,8 +59,8 @@ class _BrowserFilesViewState extends State<BrowserFilesView> with SingleTickerPr
           controller: _tabController,
           tabs: [
             Tab(text: AppTranslations.ui('Offline Pages')),
-            Tab(text: 'Videos'),
-            Tab(text: 'Documents'),
+            const Tab(text: 'Videos'),
+            const Tab(text: 'Documents'),
           ],
         ),
       ),

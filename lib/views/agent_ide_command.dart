@@ -85,7 +85,7 @@ extension _AgentIdeCommand on _AgentIdeViewState {
                     autofocus: true,
                     decoration: InputDecoration(
                       hintText: AppTranslations.ui('Type a command...'),
-                      prefixIcon: Icon(LucideIcons.terminal, size: 18),
+                      prefixIcon: const Icon(LucideIcons.terminal, size: 18),
                       border: InputBorder.none,
                     ),
                   ),

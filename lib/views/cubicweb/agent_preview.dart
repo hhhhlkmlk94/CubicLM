@@ -216,7 +216,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                           _hideFloatingPrompt();
                         }
                       },
-                      child: UiText('Apply Change', style: TextStyle(fontSize: 12)),
+                      child: const UiText('Apply Change', style: TextStyle(fontSize: 12)),
                     ),
                   ),
                 ],
@@ -506,7 +506,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                   icon: const Icon(LucideIcons.wand2, size: 14),
-                  label: UiText('Quick Fix with AI', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                  label: const UiText('Quick Fix with AI', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                   onPressed: () {
                     Get.find<AgentController>().runtimeError.value = null;
                     Get.find<AgentController>().repairFromError();

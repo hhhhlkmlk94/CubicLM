@@ -210,10 +210,10 @@ class FileEditorCardState extends State<FileEditorCard> {
 
     Get.dialog(
       AlertDialog(
-        title: Row(
-          children: [
-            Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
-            SizedBox(width: 10),
+        title: const Row(
+          children: const [
+            const Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
+            const SizedBox(width: 10),
             const UiText('AI Inline Edit'),
           ],
         ),

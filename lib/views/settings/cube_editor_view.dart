@@ -315,7 +315,7 @@ class CubeEditorView extends GetView<SettingsController> {
                 // Font Family Dropdown
                 Row(
                   children: [
-                    UiText('Font Style', style: TextStyle(fontWeight: FontWeight.w700)),
+                    const UiText('Font Style', style: TextStyle(fontWeight: FontWeight.w700)),
                     const Spacer(),
                     Obx(() => DropdownButton<String>(
                           value: controller.cubeTextFont.value,

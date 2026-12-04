@@ -152,7 +152,7 @@ class DeviceInfoSearchDelegate extends SearchDelegate<int?> {
   Widget _hitList(BuildContext context) {
     final hits = searchDeviceInfo(query);
     if (query.trim().isEmpty) {
-      return Center(
+      return const Center(
           child: const UiText('Search RAM, battery, sensors, tiers…'));
     }
     if (hits.isEmpty) {

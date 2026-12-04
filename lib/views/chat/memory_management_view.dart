@@ -49,13 +49,13 @@ class MemoryManagementView extends StatelessWidget {
               )),
             ),
           ),
-          Padding(
+          const Padding(
             padding: EdgeInsets.fromLTRB(20, 16, 16, 8),
-            child: Row(
-              children: [
-                Icon(LucideIcons.list, size: 14, color: AppColors.textMuted),
-                SizedBox(width: 8),
-                UiText('STORED FACTS',
+            child: const Row(
+              children: const [
+                const Icon(LucideIcons.list, size: 14, color: AppColors.textMuted),
+                const SizedBox(width: 8),
+                const UiText('STORED FACTS',
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.textMuted, letterSpacing: 0.8)),
               ],
             ),
@@ -128,7 +128,7 @@ class MemoryManagementView extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: () => _showClearConfirmation(context),
                 icon: const Icon(LucideIcons.eraser, size: 16, color: AppColors.error),
-                label: UiText('Clear all memory', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w700)),
+                label: const UiText('Clear all memory', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w700)),
               ),
             ),
         ],
@@ -182,7 +182,7 @@ class MemoryManagementView extends StatelessWidget {
               _svc.clearMemories();
               Navigator.pop(ctx);
             },
-            child: UiText('Clear All', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w800))
+            child: const UiText('Clear All', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w800))
           ),
         ],
       ),

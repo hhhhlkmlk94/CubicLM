@@ -134,15 +134,15 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                         if (v == 'audit') c.auditDeck();
                       },
                       itemBuilder: (_) => [
-                        PopupMenuItem(
+                        const PopupMenuItem(
                             value: 'polish', child: const UiText('Polish Design')),
-                        PopupMenuItem(
+                        const PopupMenuItem(
                             value: 'translate', child: const UiText('Translate Deck')),
-                        PopupMenuItem(
+                        const PopupMenuItem(
                             value: 'live', child: const UiText('Inject Live Data')),
-                        PopupMenuItem(
+                        const PopupMenuItem(
                             value: 'url', child: const UiText('Generate from URL')),
-                        PopupMenuItem(
+                        const PopupMenuItem(
                             value: 'audit', child: const UiText('Audit Deck')),
                       ],
                     ),

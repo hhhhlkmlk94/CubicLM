@@ -13,15 +13,15 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
       AlertDialog(
         title: Row(
           children: [
-            Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
-            SizedBox(width: 10),
+            const Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
+            const SizedBox(width: 10),
             Text(AppTranslations.ui('AI Asset Generation')),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(AppTranslations.ui('Generate a high-quality image asset directly into your project.'), style: TextStyle(fontSize: 12, color: Colors.grey)),
+            const Text(AppTranslations.ui('Generate a high-quality image asset directly into your project.'), style: TextStyle(fontSize: 12, color: Colors.grey)),
             const SizedBox(height: 16),
             TextField(
               controller: promptCtrl,
@@ -70,8 +70,8 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
       AlertDialog(
         title: Row(
           children: [
-            Icon(LucideIcons.search, size: 20, color: Dt.accent),
-            SizedBox(width: 10),
+            const Icon(LucideIcons.search, size: 20, color: Dt.accent),
+            const SizedBox(width: 10),
             Text(AppTranslations.ui('Global Project Search')),
           ],
         ),

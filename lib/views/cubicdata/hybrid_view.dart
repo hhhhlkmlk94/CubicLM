@@ -134,7 +134,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
     final confirmCtrl = TextEditingController();
     var copied = false;
     Get.dialog(AlertDialog(
-      title: UiText('Delete block?',
+      title: const UiText('Delete block?',
           style: TextStyle(color: Colors.red)),
       content: StatefulBuilder(
         builder: (ctx, setState) => Column(
@@ -221,9 +221,9 @@ class _HybridEditorViewState extends State<HybridEditorView> {
               const BorderRadius.vertical(top: Radius.circular(16)),
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.all(12),
-            child: UiText('Append component',
+            child: const UiText('Append component',
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -260,7 +260,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: Center(child: const UiText('File not found.')),
+          body: const Center(child: const UiText('File not found.')),
         );
       }
       return Scaffold(
