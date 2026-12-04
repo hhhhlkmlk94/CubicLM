@@ -84,7 +84,7 @@ class BluetoothSection extends StatelessWidget {
                                 FontWeight.w700),
                   ),
                   child:
-                      UiText('Turn on Bluetooth'),
+                      const UiText('Turn on Bluetooth'),
                 ),
               ))
         else

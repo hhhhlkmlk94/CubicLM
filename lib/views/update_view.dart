@@ -106,7 +106,7 @@ class UpdateView extends StatelessWidget {
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(ctx),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),

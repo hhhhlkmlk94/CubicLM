@@ -205,7 +205,7 @@ class _BrowserViewState extends State<BrowserView> {
           Get.closeAllSnackbars();
           _go(url);
         },
-        child: UiText('Open'),
+        child: const UiText('Open'),
       ),
     );
   }
@@ -686,7 +686,7 @@ class _BrowserViewState extends State<BrowserView> {
             const SizedBox(height: 16),
             ListTile(
               leading: const Icon(LucideIcons.list),
-              title: UiText('Auto-Summarize on Load'),
+              title: const UiText('Auto-Summarize on Load'),
               trailing: Obx(() => Switch(
                 value: _settings.browserSiteAiRules[host] == 'summarize',
                 onChanged: (v) => v ? _settings.addSiteAiRule(host, 'summarize') : _settings.removeSiteAiRule(host),
@@ -694,7 +694,7 @@ class _BrowserViewState extends State<BrowserView> {
             ),
             ListTile(
               leading: const Icon(LucideIcons.eye),
-              title: UiText('Auto-Skim on Load'),
+              title: const UiText('Auto-Skim on Load'),
               trailing: Obx(() => Switch(
                 value: _settings.browserSiteAiRules[host] == 'skim',
                 onChanged: (v) => v ? _settings.addSiteAiRule(host, 'skim') : _settings.removeSiteAiRule(host),
@@ -768,13 +768,13 @@ class _BrowserViewState extends State<BrowserView> {
     final nameCtrl = TextEditingController(text: finalName);
     final confirmedName = await Get.dialog<String>(
       AlertDialog(
-        title: UiText('Download File'),
+        title: const UiText('Download File'),
         content: TextField(
           controller: nameCtrl,
           decoration: const InputDecoration(labelText: 'Filename'),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: UiText('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: const UiText('Cancel')),
           TextButton(
             onPressed: () => Get.back(result: nameCtrl.text),
             child: const Text('Download'),
@@ -956,7 +956,7 @@ class _BrowserViewState extends State<BrowserView> {
   void _showQrGenerator(String url) {
     Get.dialog(
       AlertDialog(
-        title: UiText('Share Page QR'),
+        title: const UiText('Share Page QR'),
         content: SizedBox(
           width: 250,
           height: 250,
@@ -970,7 +970,7 @@ class _BrowserViewState extends State<BrowserView> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: UiText('Close')),
+          TextButton(onPressed: () => Get.back(), child: const UiText('Close')),
         ],
       ),
     );
@@ -1595,7 +1595,7 @@ class _BrowserViewState extends State<BrowserView> {
                 OutlinedButton.icon(
                   onPressed: () => _openExternal(tab.url.value),
                   icon: const Icon(LucideIcons.externalLink, size: 16),
-                  label: UiText('Open externally'),
+                  label: const UiText('Open externally'),
                 ),
               ],
             ),
@@ -1872,8 +1872,8 @@ class _BrowserViewState extends State<BrowserView> {
                 onPressed: () async {
                   final ok = await Get.dialog<bool>(
                     AlertDialog(
-                      title: UiText('Privacy Bomb'),
-                      content: UiText('Close all tabs and wipe history?'),
+                      title: const UiText('Privacy Bomb'),
+                      content: const UiText('Close all tabs and wipe history?'),
                       actions: [
                         TextButton(onPressed: () => Get.back(), child: const Text('No')),
                         TextButton(
@@ -1953,7 +1953,7 @@ class _BrowserViewState extends State<BrowserView> {
                       onPressed: () {
                         _browser.closedTabs.clear();
                       },
-                      child: UiText('Clear'),
+                      child: const UiText('Clear'),
                     ),
                   ],
                 ),
@@ -2343,8 +2343,8 @@ class _BrowserViewState extends State<BrowserView> {
             const Divider(height: 32),
             ListTile(
               leading: const Icon(LucideIcons.sparkles, color: Dt.accent),
-              title: UiText('Ask CubicAi Helper'),
-              subtitle: UiText('Discuss this text with the page in context'),
+              title: const UiText('Ask CubicAi Helper'),
+              subtitle: const UiText('Discuss this text with the page in context'),
               onTap: () {
                 Get.back();
                 _openCubicAiHelper(
@@ -2355,7 +2355,7 @@ class _BrowserViewState extends State<BrowserView> {
             ),
             ListTile(
               leading: const Icon(LucideIcons.copy),
-              title: UiText('Copy to Clipboard'),
+              title: const UiText('Copy to Clipboard'),
               onTap: () {
                 Clipboard.setData(ClipboardData(text: text));
                 Get.back();
@@ -2468,7 +2468,7 @@ class _ReaderPageState extends State<_ReaderPage> {
       backgroundColor:
           widget.isDark ? const Color(0xFF262624) : const Color(0xFFF8F4ED),
       appBar: AppBar(
-        title: UiText('Reader Mode'),
+        title: const UiText('Reader Mode'),
         actions: [
           IconButton(
             icon: const Text('A-',

@@ -146,11 +146,11 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: UiText('Cancel')),
+              child: const UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.pop(ctx, true),
-            child: UiText('Delete'),
+            child: const UiText('Delete'),
           ),
         ],
       ),

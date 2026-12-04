@@ -55,7 +55,7 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
       actions: [
         TextButton(
             onPressed: () => Get.back(result: false),
-            child: UiText('Cancel')),
+            child: const UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Get.back(result: true),
@@ -365,7 +365,7 @@ class _ExploreMcpTabState extends State<ExploreMcpTab> {
               ])),
       ])),
       actions: [
-        TextButton(onPressed: () => Get.back(result: false), child: UiText('Cancel')),
+        TextButton(onPressed: () => Get.back(result: false), child: const UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => Get.back(result: true),

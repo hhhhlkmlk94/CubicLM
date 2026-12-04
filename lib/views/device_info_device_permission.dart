@@ -30,7 +30,7 @@ class DevicePermissionBlock extends StatelessWidget {
           'Allow phone state access in Settings to show SIM and network info.',
           mainButton: TextButton(
             onPressed: () => openAppSettings(),
-            child: UiText('Open Settings'),
+            child: const UiText('Open Settings'),
           ),
         );
       }
@@ -67,7 +67,7 @@ class DevicePermissionBlock extends StatelessWidget {
                     fontWeight: FontWeight.w700),
               ),
               child:
-                  UiText('Grant Permission'),
+                  const UiText('Grant Permission'),
             ),
           ),
           const SizedBox(height: 14),

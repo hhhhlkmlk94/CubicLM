@@ -75,7 +75,7 @@ Widget buildDeveloperToolsSection(BuildContext context, bool isDark) {
           if (installer == null)
             Padding(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 14),
-              child: UiText('Runtime service starting…'),
+              child: const UiText('Runtime service starting…'),
             )
           else ...[
             for (var i = 0; i < stacks.length; i++) ...[
@@ -333,7 +333,7 @@ class _LinuxRuntimeSectionState extends State<LinuxRuntimeSection> {
                           style: FilledButton.styleFrom(
                               backgroundColor: Dt.accent),
                           onPressed: _openDevOptions,
-                          child: UiText('Open Developer options'),
+                          child: const UiText('Open Developer options'),
                         ),
                       ),
                     ],

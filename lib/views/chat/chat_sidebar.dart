@@ -880,7 +880,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                           }
                         },
                         icon: const Icon(Icons.add, size: 16),
-                        label: UiText('Add Files'),
+                        label: const UiText('Add Files'),
                       ),
                     ],
                   ),
@@ -931,7 +931,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardColor,
-        title: UiText('New Project'),
+        title: const UiText('New Project'),
         content: TextField(
           controller: ctrl,
           autofocus: true,
@@ -946,7 +946,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: UiText('Cancel')),
+              child: const UiText('Cancel')),
           FilledButton(
             onPressed: () {
               if (ctrl.text.trim().isNotEmpty) {

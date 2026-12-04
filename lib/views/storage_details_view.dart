@@ -214,7 +214,7 @@ class _StorageDetailsViewState extends State<StorageDetailsView> {
                                     MaterialTapTargetSize
                                         .shrinkWrap,
                               ),
-                              child: UiText('Clear'),
+                              child: const UiText('Clear'),
                             )),
                         _row(context, 'Other',
                             'System + other apps', d.otherBytes,

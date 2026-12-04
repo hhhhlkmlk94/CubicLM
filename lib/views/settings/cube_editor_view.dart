@@ -499,7 +499,7 @@ class CubeEditorView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: UiText('Select Color'),
+        title: const UiText('Select Color'),
         content: Wrap(
           spacing: 12,
           runSpacing: 12,

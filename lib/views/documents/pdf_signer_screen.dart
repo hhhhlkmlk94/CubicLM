@@ -308,7 +308,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                 child: SegmentedButton<bool>(
                   segments: [
                     ButtonSegment(value: false, label: Text('Draw')),
-                    ButtonSegment(value: true, label: UiText('Digital ID')),
+                    ButtonSegment(value: true, label: const UiText('Digital ID')),
                   ],
                   selected: {_digital},
                   onSelectionChanged: (s) => setState(() {
@@ -339,7 +339,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                 OutlinedButton.icon(
                   onPressed: () => _share(_result!, '${_pdf!.stem}-signed.pdf'),
                   icon: const Icon(LucideIcons.share2, size: 14),
-                  label: UiText('Share'),
+                  label: const UiText('Share'),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),
@@ -388,7 +388,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                         _result = null;
                       }),
                   icon: const Icon(LucideIcons.eraser, size: 14),
-                  label: UiText('Clear'),
+                  label: const UiText('Clear'),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),
@@ -411,7 +411,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                     }
                   },
                   icon: const Icon(LucideIcons.check, size: 14),
-                  label: UiText('Use signature'),
+                  label: const UiText('Use signature'),
                 ),
               ),
             ],

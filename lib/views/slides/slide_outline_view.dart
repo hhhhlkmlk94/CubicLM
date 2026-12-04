@@ -59,7 +59,7 @@ class SlideOutlineView extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: c.generating.value ? null : c.generateFromOutline,
               icon: const Icon(LucideIcons.presentation),
-              label: UiText('Generate Full Deck'),
+              label: const UiText('Generate Full Deck'),
               style: FilledButton.styleFrom(
                 backgroundColor: Dt.accent,
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -175,7 +175,7 @@ class SlideOutlineView extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: isDark ? AppColors.surface : Colors.white,
-        title: UiText('Edit Slide Outline'),
+        title: const UiText('Edit Slide Outline'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -189,7 +189,7 @@ class SlideOutlineView extends StatelessWidget {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const UiText('Cancel')),
           TextButton(
             onPressed: () {
               c.outline[index] = SlideOutline(
@@ -200,7 +200,7 @@ class SlideOutlineView extends StatelessWidget {
               );
               Navigator.pop(ctx);
             },
-            child: UiText('Save'),
+            child: const UiText('Save'),
           ),
         ],
       ),

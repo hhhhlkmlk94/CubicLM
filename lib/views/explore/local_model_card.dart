@@ -249,7 +249,7 @@ void _showBenchmarkInfo(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: UiText('Got it'),
+          child: const UiText('Got it'),
         ),
       ],
     ),

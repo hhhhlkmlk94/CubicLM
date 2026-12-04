@@ -148,7 +148,7 @@ class _LogViewState extends State<LogView> {
         actions: [
           FilledButton(
             onPressed: () => Get.back(),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),

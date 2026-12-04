@@ -445,7 +445,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: UiText('Cancel')),
+                child: const UiText('Cancel')),
             FilledButton(
               onPressed: () {
                 if (nameCtrl.text.trim().isNotEmpty &&

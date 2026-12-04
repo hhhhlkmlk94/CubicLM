@@ -76,7 +76,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),
@@ -583,7 +583,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
         actions: [
           TextButton(
             onPressed: () => Get.back(),
-            child: UiText('Close'),
+            child: const UiText('Close'),
           ),
         ],
       )),

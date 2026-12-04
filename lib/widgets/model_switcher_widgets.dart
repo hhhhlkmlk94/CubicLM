@@ -143,7 +143,7 @@ class CompareRow extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dlgCtx) => AlertDialog(
-        title: UiText('Compare with'),
+        title: const UiText('Compare with'),
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
@@ -174,7 +174,7 @@ class CompareRow extends StatelessWidget {
                     if (filtered.isEmpty) {
                       return Padding(
                         padding: EdgeInsets.all(16),
-                        child: UiText('No models found'),
+                        child: const UiText('No models found'),
                       );
                     }
                     return ListView.builder(
@@ -211,7 +211,7 @@ class CompareRow extends StatelessWidget {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(dlgCtx),
-              child: UiText('Cancel')),
+              child: const UiText('Cancel')),
         ],
       ),
     );

@@ -95,7 +95,7 @@ void showTranslatorModelNotice(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: UiText('Got it'),
+          child: const UiText('Got it'),
         ),
         FilledButton(
           onPressed: () {
@@ -105,7 +105,7 @@ void showTranslatorModelNotice(
           style: FilledButton.styleFrom(
               backgroundColor: Dt.accent,
               foregroundColor: Colors.white),
-          child: UiText('Open Model Hub'),
+          child: const UiText('Open Model Hub'),
         ),
       ],
     ),

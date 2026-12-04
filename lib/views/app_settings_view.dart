@@ -85,7 +85,7 @@ class AppSettingsView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: UiText('Code Editor Comparison'),
+        title: const UiText('Code Editor Comparison'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -103,7 +103,7 @@ class AppSettingsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),
@@ -1136,7 +1136,7 @@ class AppSettingsView extends GetView<SettingsController> {
     final picked = await showDialog<int>(
       context: context,
       builder: (dlgCtx) => SimpleDialog(
-        title: UiText('Re-lock after'),
+        title: const UiText('Re-lock after'),
         children: [
           for (final m in SettingsController.lockTimeoutOptions)
             SimpleDialogOption(

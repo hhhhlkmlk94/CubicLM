@@ -91,7 +91,7 @@ void showCliManagerSheet(BuildContext context) {
             child: FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: Dt.accent),
               icon: const Icon(LucideIcons.plus, size: 18),
-              label: UiText('Install CLI'),
+              label: const UiText('Install CLI'),
               onPressed: () {
                 Navigator.pop(sheetCtx);
                 showCliCatalogSheet(context);
@@ -149,7 +149,7 @@ Widget _cliRow(BuildContext context, BuildContext sheetCtx,
             Navigator.pop(sheetCtx);
             c.openCli(m.id);
           },
-          child: UiText('Open'),
+          child: const UiText('Open'),
         ),
       // Unhealthy states get an inline Fix shortcut (§13) — full
       // actions stay in the detail sheet to keep cards clean (§5).
@@ -197,16 +197,16 @@ Widget _storageFooter(BuildContext sheetCtx, CliManagerService mgr) {
         TextButton(
           onPressed: () async {
             final ok = await Get.dialog<bool>(AlertDialog(
-              title: UiText('Clear npm cache?'),
+              title: const UiText('Clear npm cache?'),
               content: const Text(
                   'Only the download cache is removed. Installed CLIs and runtimes stay.'),
               actions: [
                 TextButton(
                     onPressed: () => Get.back(result: false),
-                    child: UiText('Cancel')),
+                    child: const UiText('Cancel')),
                 FilledButton(
                     onPressed: () => Get.back(result: true),
-                    child: UiText('Clear')),
+                    child: const UiText('Clear')),
               ],
             ));
             if (ok != true) return;
@@ -218,7 +218,7 @@ Widget _storageFooter(BuildContext sheetCtx, CliManagerService mgr) {
                   logHistory: false);
             }
           },
-          child: UiText('Clear cache'),
+          child: const UiText('Clear cache'),
         ),
       ]);
     },
@@ -543,7 +543,7 @@ class _CliOpSheetState extends State<_CliOpSheet> {
               width: double.infinity,
               child: OutlinedButton(
                 onPressed: () => setState(() => _cancelled = true),
-                child: UiText('Cancel'),
+                child: const UiText('Cancel'),
               ),
             )
           else if (_done)
@@ -573,7 +573,7 @@ class _CliOpSheetState extends State<_CliOpSheet> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: UiText('Close'),
+                  child: const UiText('Close'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -664,7 +664,7 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                         Navigator.pop(sheetCtx);
                         c.openCli(m.id);
                       },
-                      child: UiText('Open'),
+                      child: const UiText('Open'),
                     ),
                   ),
                 const SizedBox(height: 8),
@@ -729,7 +729,7 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                           TextButton(
                               onPressed: () =>
                                   Get.back(result: false),
-                              child: UiText('Cancel')),
+                              child: const UiText('Cancel')),
                           FilledButton(
                             style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.error),
@@ -895,7 +895,7 @@ void showRecentCommandsSheet(
 void showCliDetectedDialog(CliManifest m, String version) {
   final mgr = Get.find<CliManagerService>();
   Get.dialog(AlertDialog(
-    title: UiText('New CLI detected'),
+    title: const UiText('New CLI detected'),
     content: Text(
         '${m.displayName}${version.isNotEmpty ? ' $version' : ''} is now available from the terminal.\n\nAdd to Installed CLI Tools?'),
     actions: [

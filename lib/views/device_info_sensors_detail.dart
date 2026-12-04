@@ -103,7 +103,7 @@ class SensorDetailDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: UiText('Close'),
+          child: const UiText('Close'),
         ),
       ],
     );

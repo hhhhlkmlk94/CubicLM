@@ -214,7 +214,7 @@ class FileEditorCardState extends State<FileEditorCard> {
           children: [
             Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
             SizedBox(width: 10),
-            UiText('AI Inline Edit'),
+            const UiText('AI Inline Edit'),
           ],
         ),
         content: Column(
@@ -244,11 +244,11 @@ class FileEditorCardState extends State<FileEditorCard> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: UiText('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: const UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => _performAiEdit(selection),
-            child: UiText('Edit with AI'),
+            child: const UiText('Edit with AI'),
           ),
         ],
       ),

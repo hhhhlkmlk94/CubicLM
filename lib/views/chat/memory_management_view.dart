@@ -141,7 +141,7 @@ class MemoryManagementView extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: UiText('Edit fact'),
+        title: const UiText('Edit fact'),
         content: TextField(
           controller: ctrl,
           autofocus: true,
@@ -155,14 +155,14 @@ class MemoryManagementView extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: UiText('Cancel'),
+            child: const UiText('Cancel'),
           ),
           FilledButton(
             onPressed: () {
               Navigator.pop(ctx);
               _svc.updateMemory(key, ctrl.text);
             },
-            child: UiText('Save'),
+            child: const UiText('Save'),
           ),
         ],
       ),
@@ -173,10 +173,10 @@ class MemoryManagementView extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: UiText('Clear all memory?'),
-        content: UiText('This will permanently delete everything the AI has learned about you. This cannot be undone.'),
+        title: const UiText('Clear all memory?'),
+        content: const UiText('This will permanently delete everything the AI has learned about you. This cannot be undone.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const UiText('Cancel')),
           TextButton(
             onPressed: () {
               _svc.clearMemories();

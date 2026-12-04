@@ -126,7 +126,7 @@ class _PdfEditorScreenState extends State<PdfEditorScreen> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: UiText('Cancel')),
+              child: const UiText('Cancel')),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
               child: const Text('Add')),

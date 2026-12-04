@@ -710,7 +710,7 @@ class ModelView extends GetView<ModelController> {
       BuildContext context, CloudModelController cloudModels) {
     const options = [6, 12, 24, 48, 168];
     Get.dialog(AlertDialog(
-      title: UiText('Model sync interval'),
+      title: const UiText('Model sync interval'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -736,7 +736,7 @@ class ModelView extends GetView<ModelController> {
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: UiText('Close')),
+        TextButton(onPressed: () => Get.back(), child: const UiText('Close')),
       ],
     ));
   }

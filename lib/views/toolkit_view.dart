@@ -144,7 +144,7 @@ class _ToolkitViewState extends State<ToolkitView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),

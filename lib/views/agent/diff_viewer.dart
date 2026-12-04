@@ -388,7 +388,7 @@ Future<void> showDiffDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(),
-          child: UiText('Close'),
+          child: const UiText('Close'),
         ),
       ],
     ),

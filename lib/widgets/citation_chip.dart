@@ -95,11 +95,11 @@ class CitationChip extends StatelessWidget {
             TextButton(
               onPressed: () => launchUrl(Uri.parse(url!),
                   mode: LaunchMode.externalApplication),
-              child: UiText('Open Link'),
+              child: const UiText('Open Link'),
             ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: UiText('Close'),
+            child: const UiText('Close'),
           ),
         ],
       ),

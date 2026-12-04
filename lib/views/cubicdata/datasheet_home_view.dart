@@ -168,7 +168,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
             FilledButton.icon(
               onPressed: () => _newSheet(context),
               icon: const Icon(LucideIcons.plus, size: 18),
-              label: UiText('New spreadsheet'),
+              label: const UiText('New spreadsheet'),
             ),
           ],
         ),
@@ -437,7 +437,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
         actions: [
           TextButton(
             onPressed: () => Get.back(),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),
@@ -553,7 +553,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       BuildContext context, String kind, String seed, String? folderId) {
     final nameCtrl = TextEditingController();
     Get.dialog(AlertDialog(
-      title: UiText('Name your file'),
+      title: const UiText('Name your file'),
       content: TextField(
         controller: nameCtrl,
         autofocus: true,
@@ -564,7 +564,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: UiText('Cancel')),
+            onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
           onPressed: () =>
               _createAndOpen(nameCtrl.text, kind, seed, folderId),
@@ -597,7 +597,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
   void _newFolder() {
     final nameCtrl = TextEditingController();
     Get.dialog(AlertDialog(
-      title: UiText('New folder'),
+      title: const UiText('New folder'),
       content: TextField(
         controller: nameCtrl,
         autofocus: true,
@@ -610,7 +610,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: UiText('Cancel')),
+            onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
           onPressed: () {
             datasheetController().createFolder(nameCtrl.text);
@@ -721,7 +721,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: UiText('Cancel')),
+            onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: confirmCtrl.text.trim() == file.name.trim()
@@ -729,7 +729,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                 : Colors.grey,
           ),
           onPressed: () => _tryDeleteFile(file, confirmCtrl.text),
-          child: UiText('Delete'),
+          child: const UiText('Delete'),
         ),
       ],
     ));
@@ -763,13 +763,13 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: UiText('Cancel')),
+            onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
           onPressed: () {
             datasheetController().renameFile(file.id, nameCtrl.text);
             Get.back();
           },
-          child: UiText('Save'),
+          child: const UiText('Save'),
         ),
       ],
     ));
@@ -804,7 +804,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
   void _editTags(SmartFile file) {
     final tagCtrl = TextEditingController(text: file.tags.join(', '));
     Get.dialog(AlertDialog(
-      title: UiText('Tags (comma separated)'),
+      title: const UiText('Tags (comma separated)'),
       content: TextField(
         controller: tagCtrl,
         autofocus: true,
@@ -818,14 +818,14 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: UiText('Cancel')),
+            onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
           onPressed: () {
             datasheetController()
                 .setTags(file.id, tagCtrl.text.split(','));
             Get.back();
           },
-          child: UiText('Save'),
+          child: const UiText('Save'),
         ),
       ],
     ));
@@ -844,7 +844,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
             Get.back();
             final nameCtrl = TextEditingController(text: folder.name);
             Get.dialog(AlertDialog(
-              title: UiText('Rename folder'),
+              title: const UiText('Rename folder'),
               content: TextField(
                 controller: nameCtrl,
                 autofocus: true,
@@ -861,7 +861,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                     c.renameFolder(folder.id, nameCtrl.text);
                     Get.back();
                   },
-                  child: UiText('Save'),
+                  child: const UiText('Save'),
                 ),
               ],
             ));
@@ -870,7 +870,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
         ListTile(
           dense: true,
           leading: const Icon(LucideIcons.filePlus, size: 18),
-          title: UiText('New spreadsheet here'),
+          title: const UiText('New spreadsheet here'),
           onTap: () {
             final file = c.createFile(
                 WorkspaceType.spreadsheet, 'Untitled sheet',
@@ -882,12 +882,12 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
         ListTile(
           dense: true,
           leading: const Icon(LucideIcons.folderPlus, size: 18),
-          title: UiText('New subfolder'),
+          title: const UiText('New subfolder'),
           onTap: () {
             Get.back();
             final nameCtrl = TextEditingController();
             Get.dialog(AlertDialog(
-              title: UiText('New subfolder'),
+              title: const UiText('New subfolder'),
               content: TextField(
                 controller: nameCtrl,
                 autofocus: true,
@@ -951,13 +951,13 @@ class DataSheetTrashView extends StatelessWidget {
               ? const SizedBox.shrink()
               : TextButton(
                   onPressed: () => Get.dialog(AlertDialog(
-                    title: UiText('Empty trash?'),
+                    title: const UiText('Empty trash?'),
                     content: const Text(
                         'Everything in trash is deleted forever.'),
                     actions: [
                       TextButton(
                           onPressed: () => Get.back(),
-                          child: UiText('Cancel')),
+                          child: const UiText('Cancel')),
                       FilledButton(
                         onPressed: () {
                           c.purgeTrash();
@@ -967,13 +967,13 @@ class DataSheetTrashView extends StatelessWidget {
                       ),
                     ],
                   )),
-                  child: UiText('Empty all'),
+                  child: const UiText('Empty all'),
                 )),
         ],
       ),
       body: Obx(() {
         if (c.trash.isEmpty) {
-          return Center(child: UiText('Trash is empty.'));
+          return Center(child: const UiText('Trash is empty.'));
         }
         return ListView.builder(
           padding: const EdgeInsets.all(16),

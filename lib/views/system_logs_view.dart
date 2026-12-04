@@ -69,8 +69,8 @@ class _SystemLogsViewState extends State<SystemLogsView> {
       logger = Get.find<CubicWebLogger>();
     } catch (_) {
       return Scaffold(
-        appBar: AppBar(title: UiText('CubicWeb System Logs')),
-        body: Center(child: UiText('Logger unavailable.')),
+        appBar: AppBar(title: const UiText('CubicWeb System Logs')),
+        body: Center(child: const UiText('Logger unavailable.')),
       );
     }
     return Scaffold(
@@ -535,7 +535,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                     AppSnackbar.showTop('Copied', 'Error summary copied.', logHistory: false);
                   },
                   icon: const Icon(LucideIcons.copy, size: 16),
-                  label: UiText('Copy Error'),
+                  label: const UiText('Copy Error'),
                 ),
                 OutlinedButton.icon(
                   onPressed: () {
@@ -544,7 +544,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                     AppSnackbar.showTop('Copied', 'Full details copied.', logHistory: false);
                   },
                   icon: const Icon(LucideIcons.clipboardList, size: 16),
-                  label: UiText('Copy Details'),
+                  label: const UiText('Copy Details'),
                 ),
                 if (e.fallbackAvailable == 'USE_CLOUD_RUNTIME' && c != null)
                   FilledButton.icon(
@@ -554,12 +554,12 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                       c.useCloudFallback();
                     },
                     icon: const Icon(LucideIcons.cloud, size: 16),
-                    label: UiText('Use Cloud'),
+                    label: const UiText('Use Cloud'),
                   ),
                 OutlinedButton.icon(
                   onPressed: () => Get.back(),
                   icon: const Icon(LucideIcons.cornerUpLeft, size: 16),
-                  label: UiText('Close'),
+                  label: const UiText('Close'),
                 ),
               ]),
             ],

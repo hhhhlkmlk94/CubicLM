@@ -105,13 +105,13 @@ class ComponentPromotionCard extends StatelessWidget {
                       child: Text(code, style: GoogleFonts.firaCode(fontSize: 11)),
                     ),
                     actions: [
-                      TextButton(onPressed: () => Get.back(), child: UiText('Close')),
+                      TextButton(onPressed: () => Get.back(), child: const UiText('Close')),
                     ],
                   ),
                 );
               },
               icon: const Icon(LucideIcons.code, size: 14),
-              label: UiText('View Code'),
+              label: const UiText('View Code'),
             ),
           ),
           const SizedBox(width: 8),
@@ -123,7 +123,7 @@ class ComponentPromotionCard extends StatelessWidget {
                 ac.promoteComponent(name, code);
               },
               icon: const Icon(LucideIcons.plus, size: 14),
-              label: UiText('Add to Project'),
+              label: const UiText('Add to Project'),
             ),
           ),
         ],

@@ -708,7 +708,7 @@ class _TerminalViewState extends State<TerminalView>
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: UiText('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: const UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFFCF6679)),
@@ -721,7 +721,7 @@ class _TerminalViewState extends State<TerminalView>
                 _launchLegacy(cmd);
               }
             },
-            child: UiText('Run'),
+            child: const UiText('Run'),
           ),
         ],
       ),
@@ -837,14 +837,14 @@ class _TerminalViewState extends State<TerminalView>
             },
             itemBuilder: (_) => [
               PopupMenuItem(
-                  value: 'export', child: UiText('Export transcript')),
-              PopupMenuItem(value: 'copy', child: UiText('Copy screen')),
+                  value: 'export', child: const UiText('Export transcript')),
+              PopupMenuItem(value: 'copy', child: const UiText('Copy screen')),
               PopupMenuItem(
-                  value: 'clear', child: UiText('Clear terminal')),
+                  value: 'clear', child: const UiText('Clear terminal')),
               const PopupMenuDivider(),
               PopupMenuItem(
-                  value: 'restart', child: UiText('Restart shell')),
-              PopupMenuItem(value: 'stop', child: UiText('Stop shell')),
+                  value: 'restart', child: const UiText('Restart shell')),
+              PopupMenuItem(value: 'stop', child: const UiText('Stop shell')),
             ],
           ),
         ],
@@ -1813,7 +1813,7 @@ class _TerminalViewState extends State<TerminalView>
                       setSheet(() {});
                     },
                     icon: const Icon(Icons.restore_rounded, size: 16),
-                    label: UiText('Reset to Termux defaults'),
+                    label: const UiText('Reset to Termux defaults'),
                   ),
                 ],
               ),

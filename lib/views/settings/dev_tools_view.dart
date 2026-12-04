@@ -83,7 +83,7 @@ class DevToolsView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: UiText('Strict RAM guard'),
+        title: const UiText('Strict RAM guard'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -104,7 +104,7 @@ class DevToolsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),
@@ -140,7 +140,7 @@ class DevToolsView extends GetView<SettingsController> {
     final accepted = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: UiText('Turn off Strict RAM guard?'),
+        title: const UiText('Turn off Strict RAM guard?'),
         content: const Text(
           'Blocked model loads will ask to proceed anyway instead of '
           'being refused. Android may close CubicLM mid-load if memory '
@@ -150,12 +150,12 @@ class DevToolsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: UiText('Keep it on'),
+            child: const UiText('Keep it on'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.orange),
             onPressed: () => Navigator.pop(context, true),
-            child: UiText('I accept the risk'),
+            child: const UiText('I accept the risk'),
           ),
         ],
       ),

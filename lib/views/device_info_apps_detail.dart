@@ -34,7 +34,7 @@ void showAppAnalyzeDialog(
     builder: (ctx) => AlertDialog(
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20)),
-      title: UiText('Storage analyze'),
+      title: const UiText('Storage analyze'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,7 +57,7 @@ void showAppAnalyzeDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: UiText('Close'),
+          child: const UiText('Close'),
         ),
       ],
     ),
@@ -306,7 +306,7 @@ void _showCompList(BuildContext context, String label,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: UiText('Close'),
+          child: const UiText('Close'),
         ),
       ],
     ),

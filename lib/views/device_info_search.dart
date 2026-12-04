@@ -153,7 +153,7 @@ class DeviceInfoSearchDelegate extends SearchDelegate<int?> {
     final hits = searchDeviceInfo(query);
     if (query.trim().isEmpty) {
       return Center(
-          child: UiText('Search RAM, battery, sensors, tiers…'));
+          child: const UiText('Search RAM, battery, sensors, tiers…'));
     }
     if (hits.isEmpty) {
       return Center(child: Text('No match for "$query".'));

@@ -399,7 +399,7 @@ void showAutoTuneInfoDialog(BuildContext context, bool isDark) {
       actions: [
         TextButton(
           onPressed: () => Get.back(),
-          child: UiText('Got it'),
+          child: const UiText('Got it'),
         ),
       ],
     ),

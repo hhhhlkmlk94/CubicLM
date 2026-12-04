@@ -514,7 +514,7 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: UiText('Run this command?'),
+        title: const UiText('Run this command?'),
         content: Text(
           '$cmd\n\nIt is classified as high risk. It will run inside '
           '${widget.cwd.isEmpty ? 'the sandbox' : widget.cwd}.',
@@ -523,10 +523,10 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
         actions: [
           TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: UiText('Cancel')),
+              child: const UiText('Cancel')),
           FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: UiText('Run')),
+              child: const UiText('Run')),
         ],
       ),
     );

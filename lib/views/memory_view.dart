@@ -56,7 +56,7 @@ class _MemoryViewState extends State<MemoryView> {
             'This will permanently delete all stored memories. This cannot be undone.'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: const UiText('Cancel')),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
@@ -104,7 +104,7 @@ class _MemoryViewState extends State<MemoryView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: const UiText('Cancel')),
           FilledButton(
             onPressed: () {
               if (ctrl.text.trim().isNotEmpty) {
@@ -112,7 +112,7 @@ class _MemoryViewState extends State<MemoryView> {
               }
               Navigator.pop(ctx);
             },
-            child: UiText('Save'),
+            child: const UiText('Save'),
           ),
         ],
       ),

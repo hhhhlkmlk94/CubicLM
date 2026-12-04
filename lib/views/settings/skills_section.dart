@@ -565,7 +565,7 @@ Future<void> _showUrlPreview(BuildContext context, String content,
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: Dt.accent),
           onPressed: () => Get.back(result: true),
-          child: UiText('Import'),
+          child: const UiText('Import'),
         ),
       ],
     ),
@@ -684,7 +684,7 @@ Future<void> _showImportPreview(BuildContext context, String content,
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: Dt.accent),
           onPressed: () => Get.back(result: true),
-          child: UiText('Import'),
+          child: const UiText('Import'),
         ),
       ],
     ),
@@ -754,7 +754,7 @@ void showSkillPreview(BuildContext context, bool isDark, SkillModel skill) {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: UiText('Close')),
+        TextButton(onPressed: () => Get.back(), child: const UiText('Close')),
       ],
     ),
   );
@@ -778,7 +778,7 @@ void confirmDeleteSkill(BuildContext context, bool isDark, SkillModel skill) {
             Get.back();
             Get.find<SkillRegistryService>().delete(skill.id);
           },
-          child: UiText('Delete'),
+          child: const UiText('Delete'),
         ),
       ],
     ),
@@ -906,7 +906,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Dt.accent),
               onPressed: () => Get.back(result: true),
-              child: UiText('Import'),
+              child: const UiText('Import'),
             ),
           ],
         ),

@@ -212,7 +212,7 @@ class _DocEditorViewState extends State<DocEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: Center(child: UiText('File not found.')),
+          body: Center(child: const UiText('File not found.')),
         );
       }
       final m = _metrics();
@@ -248,7 +248,7 @@ class _DocEditorViewState extends State<DocEditorView> {
         body: Column(children: [
           Expanded(
             child: _blocks.isEmpty
-                ? Center(child: UiText('Empty document.'))
+                ? Center(child: const UiText('Empty document.'))
                 : ListView.builder(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 90),
@@ -607,7 +607,7 @@ class _DocEditorViewState extends State<DocEditorView> {
           if (heads.isEmpty)
             Padding(
               padding: EdgeInsets.all(16),
-              child: UiText('No headings yet.'),
+              child: const UiText('No headings yet.'),
             ),
           for (final i in heads)
             ListTile(

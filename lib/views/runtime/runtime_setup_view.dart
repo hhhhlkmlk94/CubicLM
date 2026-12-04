@@ -511,7 +511,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
               else if (inFlight)
                 OutlinedButton.icon(
                   icon: const Icon(Icons.close_rounded, size: 14),
-                  label: UiText('Cancel'),
+                  label: const UiText('Cancel'),
                   onPressed: () => _installer.cancel(),
                 )
               else if (!s.available && runtimeSupported)
@@ -602,7 +602,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: UiText('Bundle source'),
+        title: const UiText('Bundle source'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -624,11 +624,11 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: UiText('Cancel'),
+            child: const UiText('Cancel'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: UiText('Save'),
+            child: const UiText('Save'),
           ),
         ],
       ),
@@ -682,13 +682,13 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
           const SizedBox(height: 16),
           FilledButton.icon(
             icon: const Icon(LucideIcons.bot, size: 16),
-            label: UiText('Open Agent Workspace'),
+            label: const UiText('Open Agent Workspace'),
             onPressed: () => Get.to(() => const AgentWorkspaceView()),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             icon: const Icon(LucideIcons.terminal, size: 16),
-            label: UiText('Open Terminal'),
+            label: const UiText('Open Terminal'),
             onPressed: () => Get.to(() => const TerminalView()),
           ),
         ],
@@ -730,7 +730,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
             else
               FilledButton(
                 onPressed: () => Get.back(),
-                child: UiText('Close'),
+                child: const UiText('Close'),
               ),
           ],
         ),

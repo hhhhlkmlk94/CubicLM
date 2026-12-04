@@ -98,11 +98,11 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
                       style: GoogleFonts.plusJakartaSans(fontSize: 12, height: 1.4)))),
         ])),
         actions: [
-          TextButton(onPressed: () => Get.back(result: false), child: UiText('Cancel')),
+          TextButton(onPressed: () => Get.back(result: false), child: const UiText('Cancel')),
           FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Dt.accent),
               onPressed: () => Get.back(result: true),
-              child: UiText('Import')),
+              child: const UiText('Import')),
         ],
       ));
       if (ok != true) return;

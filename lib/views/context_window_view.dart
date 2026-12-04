@@ -184,7 +184,7 @@ class _ContextWindowViewState extends State<ContextWindowView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),

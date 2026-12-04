@@ -247,7 +247,7 @@ class _AnimFrame extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () => Get.toNamed(AppRoutes.cubeEditor),
                   icon: const Icon(LucideIcons.sliders, size: 13),
-                  label: UiText('Customize 3D Cube'),
+                  label: const UiText('Customize 3D Cube'),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                     minimumSize: Size.zero,

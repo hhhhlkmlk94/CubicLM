@@ -70,7 +70,7 @@ class _DiffViewState extends State<DiffView> {
                 if (_selectedPath != null)
                   Expanded(child: _diffSplitView(_selectedPath!, c.pendingChanges[_selectedPath!]!))
                 else
-                  Expanded(child: Center(child: UiText('No changes to review'))),
+                  Expanded(child: Center(child: const UiText('No changes to review'))),
               ],
             ),
           ),
@@ -129,7 +129,7 @@ class _DiffViewState extends State<DiffView> {
           const SizedBox(width: 12),
           FilledButton.icon(
             icon: const Icon(LucideIcons.check, size: 16),
-            label: UiText('Apply All Changes'),
+            label: const UiText('Apply All Changes'),
             style: FilledButton.styleFrom(
               backgroundColor: Dt.accent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

@@ -13,7 +13,7 @@ class QrScannerView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: UiText('Scan QR Code'),
+        title: const UiText('Scan QR Code'),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),

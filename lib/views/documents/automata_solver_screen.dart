@@ -269,7 +269,7 @@ class _AutomataSolverScreenState extends State<AutomataSolverScreen> {
                         logHistory: false);
                   },
                   icon: const Icon(LucideIcons.copy, size: 13),
-                  label: UiText('Copy table'),
+                  label: const UiText('Copy table'),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),

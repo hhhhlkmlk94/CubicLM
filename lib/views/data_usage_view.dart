@@ -287,7 +287,7 @@ class _DataUsageViewState extends State<DataUsageView>
                 style: FilledButton.styleFrom(
                     backgroundColor: Dt.accent,
                     foregroundColor: Colors.white),
-                child: UiText('Grant Permission'),
+                child: const UiText('Grant Permission'),
               ),
             ],
           ),

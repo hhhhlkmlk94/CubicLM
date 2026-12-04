@@ -276,7 +276,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Get.back(), child: UiText('Cancel')),
+              onPressed: () => Get.back(), child: const UiText('Cancel')),
           FilledButton(
             onPressed: () {
               if (level == LockLevel.vault && pwCtrl.text.isEmpty) {
@@ -326,7 +326,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
           actions: [
             TextButton(
                 onPressed: () => Get.back(),
-                child: UiText('Keep locked')),
+                child: const UiText('Keep locked')),
             FilledButton(
                 onPressed: () {
                   Get.back();
@@ -350,7 +350,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
           actions: [
             TextButton(
                 onPressed: () => Get.back(),
-                child: UiText('Cancel')),
+                child: const UiText('Cancel')),
             FilledButton(
               onPressed: () {
                 if (pwCtrl.text == cell.lockPassword) {
@@ -375,12 +375,12 @@ class _SheetEditorViewState extends State<SheetEditorView> {
           actions: [
             TextButton(
                 onPressed: () => Get.back(),
-                child: UiText('Cancel')),
+                child: const UiText('Cancel')),
           ],
         ));
         // Phrase input lives in the same dialog via a second step.
         Get.dialog(AlertDialog(
-          title: UiText('Type RESTORE'),
+          title: const UiText('Type RESTORE'),
           content: TextField(
             controller: phraseCtrl,
             autofocus: true,
@@ -586,14 +586,14 @@ class _SheetEditorViewState extends State<SheetEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: Center(child: UiText('File not found.')),
+          body: Center(child: const UiText('File not found.')),
         );
       }
       final sheet = _sheet;
       if (sheet == null) {
         return Scaffold(
           appBar: AppBar(title: Text(f.name)),
-          body: Center(child: UiText('No sheets yet.')),
+          body: Center(child: const UiText('No sheets yet.')),
         );
       }
       final sel = _selected;
@@ -616,10 +616,10 @@ class _SheetEditorViewState extends State<SheetEditorView> {
             PopupMenuButton<String>(
               onSelected: (v) => _sheetMenu(f, v),
               itemBuilder: (_) => [
-                PopupMenuItem(value: 'add', child: UiText('Add sheet')),
+                PopupMenuItem(value: 'add', child: const UiText('Add sheet')),
                 PopupMenuItem(
-                    value: 'duplicate', child: UiText('Duplicate sheet')),
-                PopupMenuItem(value: 'delete', child: UiText('Delete sheet')),
+                    value: 'duplicate', child: const UiText('Duplicate sheet')),
+                PopupMenuItem(value: 'delete', child: const UiText('Delete sheet')),
               ],
             ),
           ],
@@ -1209,10 +1209,10 @@ class _SheetEditorViewState extends State<SheetEditorView> {
       }
       Get.dialog(AlertDialog(
         title: Text('Delete ${sheet.name}?'),
-        content: UiText('Cells in this sheet will be lost.'),
+        content: const UiText('Cells in this sheet will be lost.'),
         actions: [
           TextButton(
-              onPressed: () => Get.back(), child: UiText('Cancel')),
+              onPressed: () => Get.back(), child: const UiText('Cancel')),
           FilledButton(
             onPressed: () {
               f.sheets = sheets.where((s) => s.id != sheet.id).toList();
@@ -1222,7 +1222,7 @@ class _SheetEditorViewState extends State<SheetEditorView> {
               _c.saveFile(f, detail: 'Deleted ${sheet.name}');
               Get.back();
             },
-            child: UiText('Delete'),
+            child: const UiText('Delete'),
           ),
         ],
       ));

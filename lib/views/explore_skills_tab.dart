@@ -269,10 +269,10 @@ class ExploreSkillsTab extends StatelessWidget {
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: UiText('Close')),
+        TextButton(onPressed: () => Get.back(), child: const UiText('Close')),
         FilledButton.tonal(
           onPressed: () => _shareSkill(skill),
-          child: UiText('Share .md'),
+          child: const UiText('Share .md'),
         ),
       ],
     ));
@@ -302,14 +302,14 @@ class ExploreSkillsTab extends StatelessWidget {
       title: UiText('Delete skill?', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       content: Text('Delete "${skill.name}"? This cannot be undone.', style: GoogleFonts.plusJakartaSans(fontSize: 13)),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: UiText('Cancel')),
+        TextButton(onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () {
               Get.back();
               Get.find<SkillRegistryService>().delete(skill.id);
             },
-            child: UiText('Delete')),
+            child: const UiText('Delete')),
       ],
     ));
   }
@@ -574,7 +574,7 @@ class _UrlImportDialogState extends State<_UrlImportDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: UiText('Cancel')),
+            child: const UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => Navigator.pop(context, _controller.text.trim()),
@@ -683,7 +683,7 @@ class _ImportPreviewDialogState extends State<_ImportPreviewDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context),
-            child: UiText('Cancel')),
+            child: const UiText('Cancel')),
         FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => Navigator.pop(
@@ -692,7 +692,7 @@ class _ImportPreviewDialogState extends State<_ImportPreviewDialog> {
                     _nameCtrl.text.trim(),
                     _descCtrl.text.trim(),
                     _authorCtrl.text.trim())),
-            child: UiText('Import')),
+            child: const UiText('Import')),
       ],
     );
   }

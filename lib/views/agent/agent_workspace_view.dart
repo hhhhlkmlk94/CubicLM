@@ -178,12 +178,12 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
       final res = await Get.dialog<bool>(
         StatefulBuilder(
           builder: (ctx, setDialogState) => AlertDialog(
-            title: UiText('Deploy project'),
+            title: const UiText('Deploy project'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                UiText('Deploy current project files to a static host.'),
+                const UiText('Deploy current project files to a static host.'),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: provider,
@@ -213,7 +213,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             actions: [
               TextButton(
                   onPressed: () => Get.back(result: false),
-                  child: UiText('Cancel')),
+                  child: const UiText('Cancel')),
               FilledButton(
                 onPressed: () => Get.back(result: true),
                 style: FilledButton.styleFrom(backgroundColor: Dt.accent),
@@ -723,7 +723,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
               ),
               items: [
                 DropdownMenuItem<String?>(
-                    value: null, child: UiText('No project (Q&A only)')),
+                    value: null, child: const UiText('No project (Q&A only)')),
                 for (final p in projects)
                   DropdownMenuItem<String?>(
                       value: p.id,
@@ -787,7 +787,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
       final ok = await Get.dialog<bool>(
         StatefulBuilder(
           builder: (ctx, setDialogState) => AlertDialog(
-            title: UiText('New workspace project'),
+            title: const UiText('New workspace project'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -807,13 +807,13 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   items: [
                     DropdownMenuItem(
                         value: 'Static HTML',
-                        child: UiText('Static HTML / CSS / JS')),
+                        child: const UiText('Static HTML / CSS / JS')),
                     DropdownMenuItem(
                         value: 'React ESM', child: Text('React ESM + Tailwind')),
                     DropdownMenuItem(
                         value: 'Flutter Web', child: Text('Flutter starter')),
                     DropdownMenuItem(
-                        value: 'Python', child: UiText('Python script sandbox')),
+                        value: 'Python', child: const UiText('Python script sandbox')),
                     DropdownMenuItem(
                         value: 'Node', child: Text('Node.js script sandbox')),
                   ],
@@ -826,7 +826,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             actions: [
               TextButton(
                   onPressed: () => Get.back(result: false),
-                  child: UiText('Cancel')),
+                  child: const UiText('Cancel')),
               FilledButton(
                 onPressed: () => Get.back(result: true),
                 style: FilledButton.styleFrom(backgroundColor: Dt.accent),
@@ -856,7 +856,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
     try {
       final ok = await Get.dialog<bool>(
         AlertDialog(
-          title: UiText('Rename project'),
+          title: const UiText('Rename project'),
           content: TextField(
             controller: ctrl,
             autofocus: true,
@@ -865,7 +865,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
           actions: [
             TextButton(
                 onPressed: () => Get.back(result: false),
-                child: UiText('Cancel')),
+                child: const UiText('Cancel')),
             FilledButton(
                 onPressed: () => Get.back(result: true),
                 child: const Text('Rename')),
@@ -883,17 +883,17 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
   Future<void> _showDeleteProjectDialog(BuildContext context) async {
     final ok = await Get.dialog<bool>(
       AlertDialog(
-        title: UiText('Delete project?'),
+        title: const UiText('Delete project?'),
         content: const Text(
             'All workspace files and checkpoints for this project will be deleted.'),
         actions: [
           TextButton(
               onPressed: () => Get.back(result: false),
-              child: UiText('Cancel')),
+              child: const UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Get.back(result: true),
-            child: UiText('Delete'),
+            child: const UiText('Delete'),
           ),
         ],
       ),

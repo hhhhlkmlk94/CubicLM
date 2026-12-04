@@ -99,7 +99,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
           onPressed:
               c.running.value ? null : () => _showPicker(context, isDark),
           icon: const Icon(LucideIcons.plus, size: 16),
-          label: UiText('Add models'),
+          label: const UiText('Add models'),
         ),
       ]),
       if (c.picks.isEmpty)
@@ -490,7 +490,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
             ? OutlinedButton.icon(
                 onPressed: c.stop,
                 icon: const Icon(LucideIcons.square, size: 16),
-                label: UiText('Stop battle'),
+                label: const UiText('Stop battle'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.error,
                   side: BorderSide(

@@ -233,7 +233,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                         ),
                         const SizedBox(width: 8),
                         FilterChip(
-                          label: UiText('All subfolders'),
+                          label: const UiText('All subfolders'),
                           selected: c.recursiveSearch.value,
                           onSelected: (v) {
                             c.recursiveSearch.value = v;
@@ -384,7 +384,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                 child: ListTile(
                   leading: const Icon(Icons.lock_open_rounded,
                       color: Colors.orange),
-                  title: UiText('All files access required'),
+                  title: const UiText('All files access required'),
                   subtitle: const Text(
                       'Android 11+ needs this to browse shared storage.'),
                   trailing: TextButton(
@@ -660,14 +660,14 @@ class _FileManagerViewState extends State<FileManagerView> {
       icon: const Icon(Icons.more_vert_rounded, size: 18),
       onSelected: (action) => _entryAction(action, e),
       itemBuilder: (_) => [
-        PopupMenuItem(value: 'open', child: UiText('Open')),
-        PopupMenuItem(value: 'share', child: UiText('Share')),
+        PopupMenuItem(value: 'open', child: const UiText('Open')),
+        PopupMenuItem(value: 'share', child: const UiText('Share')),
         const PopupMenuItem(value: 'rename', child: Text('Rename')),
-        PopupMenuItem(value: 'copypath', child: UiText('Copy path')),
+        PopupMenuItem(value: 'copypath', child: const UiText('Copy path')),
         const PopupMenuItem(value: 'properties', child: Text('Properties')),
         if (!e.isDir && e.extension == 'zip')
-          PopupMenuItem(value: 'extract', child: UiText('Extract here')),
-        PopupMenuItem(value: 'bookmark', child: UiText('Toggle bookmark')),
+          PopupMenuItem(value: 'extract', child: const UiText('Extract here')),
+        PopupMenuItem(value: 'bookmark', child: const UiText('Toggle bookmark')),
         PopupMenuItem(
             value: 'delete',
             child: UiText('Delete', style: TextStyle(color: Colors.redAccent))),
@@ -798,7 +798,7 @@ class _FileManagerViewState extends State<FileManagerView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: const UiText('Cancel')),
           FilledButton(
             onPressed: () async {
               final result = await action(ctrl.text);
@@ -822,7 +822,7 @@ class _FileManagerViewState extends State<FileManagerView> {
         content: TextField(controller: ctrl, autofocus: true),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: UiText('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: const UiText('Cancel')),
           FilledButton(
             onPressed: () async {
               final result = await c.renameEntry(e, ctrl.text);
@@ -844,15 +844,15 @@ class _FileManagerViewState extends State<FileManagerView> {
         title: Text(paths.length == 1
             ? 'Delete this item?'
             : 'Delete ${paths.length} items?'),
-        content: UiText('This permanently removes them from the device.'),
+        content: const UiText('This permanently removes them from the device.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: UiText('Cancel')),
+              child: const UiText('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
             onPressed: () => Navigator.pop(ctx, true),
-            child: UiText('Delete'),
+            child: const UiText('Delete'),
           ),
         ],
       ),
@@ -894,7 +894,7 @@ class _FileManagerViewState extends State<FileManagerView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: UiText('Close')),
+              onPressed: () => Navigator.pop(ctx), child: const UiText('Close')),
         ],
       ),
     );

@@ -150,8 +150,8 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
             const SizedBox(height: 8),
             ListTile(
               leading: const Icon(Icons.picture_as_pdf_rounded, color: AppColors.error),
-              title: UiText('Export as PDF'),
-              subtitle: UiText('Professional paginated document'),
+              title: const UiText('Export as PDF'),
+              subtitle: const UiText('Professional paginated document'),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session, asPdf: true);
@@ -159,8 +159,8 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
             ),
             ListTile(
               leading: const Icon(Icons.image_rounded, color: AppColors.success),
-              title: UiText('Export as Image'),
-              subtitle: UiText('High-resolution screenshot'),
+              title: const UiText('Export as Image'),
+              subtitle: const UiText('High-resolution screenshot'),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session, asImage: true);
@@ -168,8 +168,8 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
             ),
             ListTile(
               leading: const Icon(Icons.description_outlined, color: AppColors.primary),
-              title: UiText('Export as Markdown'),
-              subtitle: UiText('Perfect for documentation'),
+              title: const UiText('Export as Markdown'),
+              subtitle: const UiText('Perfect for documentation'),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session);
@@ -177,8 +177,8 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
             ),
             ListTile(
               leading: const Icon(Icons.text_fields_rounded, color: Dt.textSecondary),
-              title: UiText('Export as Plain Text'),
-              subtitle: UiText('Simple and lightweight'),
+              title: const UiText('Export as Plain Text'),
+              subtitle: const UiText('Simple and lightweight'),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session, asTxt: true);
@@ -520,7 +520,7 @@ void showLabelDialog(BuildContext context, ChatSession session, bool isDark) {
             _c.setLabel(session.id, c.text);
             Navigator.pop(ctx);
           },
-          child: UiText('Save'),
+          child: const UiText('Save'),
         ),
       ],
     ),
@@ -577,7 +577,7 @@ void showPersonaDialog(BuildContext context, ChatSession session, bool isDark) {
             _c.setPersona(session.id, c.text);
             Navigator.pop(ctx);
           },
-          child: UiText('Save'),
+          child: const UiText('Save'),
         ),
       ],
     ),

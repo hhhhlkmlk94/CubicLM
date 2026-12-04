@@ -308,7 +308,7 @@ class NetworkWifiHeaderCard extends StatelessWidget {
                   icon: const Icon(
                       LucideIcons.globe,
                       size: 13),
-                  label: UiText('Public IP'),
+                  label: const UiText('Public IP'),
                   style:
                       OutlinedButton.styleFrom(
                     padding: const EdgeInsets

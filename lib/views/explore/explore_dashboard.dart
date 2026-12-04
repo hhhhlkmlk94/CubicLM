@@ -566,7 +566,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: UiText('Active Intelligence'),
+        title: const UiText('Active Intelligence'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -603,7 +603,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: UiText('Got it'),
+            child: const UiText('Got it'),
           ),
         ],
       ),

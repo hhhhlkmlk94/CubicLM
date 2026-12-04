@@ -169,7 +169,7 @@ class TranslatorModelStrip extends StatelessWidget {
                 textStyle: GoogleFonts.plusJakartaSans(
                     fontSize: 12.5, fontWeight: FontWeight.w700),
               ),
-              child: UiText('Open Hub'),
+              child: const UiText('Open Hub'),
             ),
           ],
         ),

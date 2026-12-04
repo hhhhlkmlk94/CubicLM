@@ -179,7 +179,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: UiText('Cancel')),
+            onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: confirmCtrl.text.trim() == b.title.trim()
@@ -197,7 +197,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                   snackPosition: SnackPosition.BOTTOM);
             }
           },
-          child: UiText('Delete'),
+          child: const UiText('Delete'),
         ),
       ],
     ));
@@ -260,7 +260,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: Center(child: UiText('File not found.')),
+          body: Center(child: const UiText('File not found.')),
         );
       }
       return Scaffold(
@@ -292,12 +292,12 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                         const Icon(LucideIcons.layoutGrid,
                             size: 44, color: Colors.grey),
                         const SizedBox(height: 12),
-                        UiText('Empty canvas.'),
+                        const UiText('Empty canvas.'),
                         const SizedBox(height: 12),
                         FilledButton.icon(
                           onPressed: () => _appendMenu(f),
                           icon: const Icon(LucideIcons.plus, size: 16),
-                          label: UiText('Append component'),
+                          label: const UiText('Append component'),
                         ),
                       ],
                     ),
@@ -515,7 +515,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
           Row(children: [
             OutlinedButton.icon(
               icon: const Icon(LucideIcons.copy, size: 14),
-              label: UiText('Copy link'),
+              label: const UiText('Copy link'),
               onPressed: () {
                 if ((b.referenceUrl ?? '').isEmpty) return;
                 _copy(b.referenceUrl!, 'URL');
@@ -863,18 +863,18 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       return;
     }
     Get.dialog(AlertDialog(
-      title: UiText('Delete tab?'),
+      title: const UiText('Delete tab?'),
       content: Text(
           '"${tab.title.isEmpty ? 'Tab ${active + 1}' : tab.title}" and its content will be removed.'),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: UiText('Cancel')),
+            onPressed: () => Get.back(), child: const UiText('Cancel')),
         FilledButton(
           onPressed: () {
             Get.back();
             remove();
           },
-          child: UiText('Delete'),
+          child: const UiText('Delete'),
         ),
       ],
     ));

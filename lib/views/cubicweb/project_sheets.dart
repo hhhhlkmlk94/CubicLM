@@ -161,7 +161,7 @@ Future<void> onProjectMenu(BuildContext context, String v,
     if (p == null) return;
     final nameCtrl = TextEditingController(text: p.name);
     final next = await Get.dialog<String>(AlertDialog(
-      title: UiText('Rename project'),
+      title: const UiText('Rename project'),
       content: TextField(
         controller: nameCtrl,
         autofocus: true,
@@ -171,10 +171,10 @@ Future<void> onProjectMenu(BuildContext context, String v,
       actions: [
         TextButton(
             onPressed: () => Get.back(result: null),
-            child: UiText('Cancel')),
+            child: const UiText('Cancel')),
         FilledButton(
           onPressed: () => Get.back(result: nameCtrl.text.trim()),
-          child: UiText('Save'),
+          child: const UiText('Save'),
         ),
       ],
     ));
@@ -187,16 +187,16 @@ Future<void> onProjectMenu(BuildContext context, String v,
     final p = _c.project.value;
     if (p == null) return;
     final ok = await Get.dialog<bool>(AlertDialog(
-      title: UiText('Delete project?'),
+      title: const UiText('Delete project?'),
       content: Text('"${p.name}" and all its files will be removed.'),
       actions: [
         TextButton(
             onPressed: () => Get.back(result: false),
-            child: UiText('Cancel')),
+            child: const UiText('Cancel')),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppColors.error),
           onPressed: () => Get.back(result: true),
-          child: UiText('Delete'),
+          child: const UiText('Delete'),
         ),
       ],
     ));
@@ -245,7 +245,7 @@ void showProjectSwitcher(BuildContext context) {
                   },
                 ),
               if (ws.projects.isEmpty)
-                ListTile(title: UiText('No projects yet.')),
+                ListTile(title: const UiText('No projects yet.')),
             ],
           ),
         )),
@@ -259,7 +259,7 @@ void showDeploySheet(BuildContext context) {
   if (files.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-          content: UiText('Build the project first before deploying.')),
+          content: const UiText('Build the project first before deploying.')),
     );
     return;
   }
@@ -313,7 +313,7 @@ void showDeploySheet(BuildContext context) {
                 Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                   TextButton(
                     onPressed: () => Navigator.pop(ctx),
-                    child: UiText('Cancel'),
+                    child: const UiText('Cancel'),
                   ),
                   const SizedBox(width: 8),
                   FilledButton.icon(
@@ -492,7 +492,7 @@ void shareProjectLink(BuildContext context) async {
   await Clipboard.setData(ClipboardData(text: shareUrl));
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: UiText('Share link copied to clipboard!')),
+      SnackBar(content: const UiText('Share link copied to clipboard!')),
     );
   }
 }
@@ -504,7 +504,7 @@ void exportToGitHub(BuildContext context) async {
   final repoCtrl = TextEditingController(
       text: p.name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '-'));
   final ok = await Get.dialog<bool>(AlertDialog(
-    title: UiText('Export to GitHub'),
+    title: const UiText('Export to GitHub'),
     content: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -530,11 +530,11 @@ void exportToGitHub(BuildContext context) async {
     actions: [
       TextButton(
         onPressed: () => Get.back(result: false),
-        child: UiText('Cancel'),
+        child: const UiText('Cancel'),
       ),
       FilledButton(
         onPressed: () => Get.back(result: true),
-        child: UiText('Export'),
+        child: const UiText('Export'),
       ),
     ],
   ));
@@ -762,7 +762,7 @@ void showRenameDialog(BuildContext context, bool isDark, String path,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dlgCtx),
-          child: UiText('Cancel'),
+          child: const UiText('Cancel'),
         ),
         FilledButton(
           onPressed: () async {
@@ -848,7 +848,7 @@ void showAddDialog(BuildContext context, bool isDark,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dlgCtx),
-          child: UiText('Cancel'),
+          child: const UiText('Cancel'),
         ),
         FilledButton(
           onPressed: () async {
@@ -1003,8 +1003,8 @@ void showBuilderSettingsSheet(BuildContext context) {
                     fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 16),
             Obx(() => SwitchListTile(
-                  title: UiText('Live Preview Update'),
-                  subtitle: UiText('Reload preview as AI writes'),
+                  title: const UiText('Live Preview Update'),
+                  subtitle: const UiText('Reload preview as AI writes'),
                   value: _c.enableLivePreview.value,
                   onChanged: (v) => _c.enableLivePreview.value = v,
                 )),

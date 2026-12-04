@@ -342,7 +342,7 @@ Output ONLY the JSON block. No explanation needed.''';
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(backgroundColor: Dt.accent),
                       icon: const Icon(Icons.install_mobile_rounded, size: 18),
-                      label: UiText('Install on this device'),
+                      label: const UiText('Install on this device'),
                       onPressed: _installBuiltApk,
                     ),
                   ),
@@ -356,7 +356,7 @@ Output ONLY the JSON block. No explanation needed.''';
                   Expanded(
                     child: FilledButton.icon(
                       icon: const Icon(LucideIcons.refreshCw, size: 16),
-                      label: UiText('Retry build'),
+                      label: const UiText('Retry build'),
                       onPressed: _buildOnDevice,
                     ),
                   ),
@@ -729,7 +729,7 @@ Output ONLY the JSON block. No explanation needed.''';
           if (Platform.isAndroid)
             OutlinedButton.icon(
               icon: const Icon(LucideIcons.packageOpen, size: 14),
-              label: UiText('Install APK from device'),
+              label: const UiText('Install APK from device'),
               onPressed: _installApk,
             ),
         ],
@@ -866,7 +866,7 @@ Output ONLY the JSON block. No explanation needed.''';
               TextButton.icon(
                 onPressed: _exportZip,
                 icon: const Icon(LucideIcons.download, size: 14),
-                label: UiText('Export ZIP'),
+                label: const UiText('Export ZIP'),
               ),
             ],
           ),

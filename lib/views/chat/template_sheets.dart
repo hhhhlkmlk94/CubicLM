@@ -130,7 +130,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: FilledButton.tonalIcon(
                       icon: const Icon(LucideIcons.library, size: 16),
-                      label: UiText('Browse Library'),
+                      label: const UiText('Browse Library'),
                       onPressed: () {
                         Navigator.pop(sheetCtx);
                         Get.to(() => const PromptLibraryView());
@@ -145,7 +145,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(LucideIcons.upload, size: 16),
-                      label: UiText('Export mine'),
+                      label: const UiText('Export mine'),
                       onPressed: () {
                         final bundle = _c.exportCustomTemplates();
                         Share.share(bundle,
@@ -157,7 +157,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(LucideIcons.download, size: 16),
-                      label: UiText('Import'),
+                      label: const UiText('Import'),
                       onPressed: () async {
                         final res = await FilePicker.pickFiles(
                           type: FileType.custom,
@@ -194,7 +194,7 @@ void showTemplateEditor(BuildContext context, bool isDark) {
   showDialog(
     context: context,
     builder: (dlgCtx) => AlertDialog(
-      title: UiText('New template'),
+      title: const UiText('New template'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -215,7 +215,7 @@ void showTemplateEditor(BuildContext context, bool isDark) {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(dlgCtx),
-            child: UiText('Cancel')),
+            child: const UiText('Cancel')),
         FilledButton(
             onPressed: () {
               if (nameCtrl.text.trim().isEmpty ||
@@ -225,7 +225,7 @@ void showTemplateEditor(BuildContext context, bool isDark) {
               _c.addPromptTemplate(nameCtrl.text, bodyCtrl.text);
               Navigator.pop(dlgCtx);
             },
-            child: UiText('Save')),
+            child: const UiText('Save')),
       ],
     ),
   );
