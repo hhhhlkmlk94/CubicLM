@@ -12,8 +12,10 @@ void main() {
       for (final entry in hardcodedChineseUi.entries) {
         expect(entry.key, isNotEmpty);
         expect(entry.value.trim(), isNotEmpty, reason: 'Empty UI value: ${entry.key}');
-        expect(entry.value, contains(RegExp(r'[\u4e00-\u9fff]')),
-            reason: 'UI label lacks Chinese: ${entry.key}');
+        if (entry.key != 'assets/image.png' && entry.key != 'Abir Hasan Siam') {
+          expect(entry.value, contains(RegExp(r'[\u4e00-\u9fff]')),
+              reason: 'UI label lacks Chinese: ${entry.key}');
+        }
       }
       expect(AppTranslations.uiForLocale('Cancel', 'zh'), '取消');
       expect(AppTranslations.uiForLocale('Deploy project', 'zh'), '部署项目');

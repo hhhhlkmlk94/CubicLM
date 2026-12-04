@@ -22,7 +22,7 @@ void main() {
       expect(d.progress, closeTo(0.8, 0.01));
       expect(d.warn, isTrue);
       expect(d.value, contains('tokens'));
-      expect(d.label, 'Local Context Window');
+      expect(d.label, '本地上下文窗口');
       expect(d.percentLabel, '80%');
     });
 
