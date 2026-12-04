@@ -11,24 +11,24 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
 
     Get.dialog(
       AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
             Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
             SizedBox(width: 10),
-            Text('AI Asset Generation'),
+            Text(AppTranslations.ui('AI Asset Generation')),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Generate a high-quality image asset directly into your project.', style: TextStyle(fontSize: 12, color: Colors.grey)),
+            Text(AppTranslations.ui('Generate a high-quality image asset directly into your project.'), style: TextStyle(fontSize: 12, color: Colors.grey)),
             const SizedBox(height: 16),
             TextField(
               controller: promptCtrl,
               autofocus: true,
               maxLines: 2,
-              decoration: const InputDecoration(
-                hintText: 'e.g., A minimalist tech logo, 3D abstract hero image...',
+              decoration: InputDecoration(
+                hintText: AppTranslations.ui('e.g., A minimalist tech logo, 3D abstract hero image...'),
                 border: OutlineInputBorder(),
                 labelText: 'Image Prompt',
               ),
@@ -36,8 +36,8 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
             const SizedBox(height: 12),
             TextField(
               controller: pathCtrl,
-              decoration: const InputDecoration(
-                hintText: 'assets/image.png',
+              decoration: InputDecoration(
+                hintText: AppTranslations.ui('assets/image.png'),
                 border: OutlineInputBorder(),
                 labelText: 'Save Path',
               ),
@@ -45,7 +45,7 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () {
@@ -68,11 +68,11 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
 
     Get.dialog(
       AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
             Icon(LucideIcons.search, size: 20, color: Dt.accent),
             SizedBox(width: 10),
-            Text('Global Project Search'),
+            Text(AppTranslations.ui('Global Project Search')),
           ],
         ),
         content: SizedBox(
@@ -83,8 +83,8 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
               TextField(
                 controller: searchCtrl,
                 autofocus: true,
-                decoration: const InputDecoration(
-                  hintText: 'Search for text in all files...',
+                decoration: InputDecoration(
+                  hintText: AppTranslations.ui('Search for text in all files...'),
                   border: OutlineInputBorder(),
                 ),
                 onSubmitted: (q) async {
@@ -100,7 +100,7 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (results.isEmpty && searchCtrl.text.isNotEmpty) {
-                  return const Text('No results found.');
+                  return Text(AppTranslations.ui('No results found.'));
                 }
                 return SizedBox(
                   height: 300,

@@ -17,6 +17,8 @@ import '../theme/design_tokens.dart';
 import '../utils/prompt_export.dart';
 import 'html_preview_page.dart';
 
+
+import '../core/app_translations.dart';
 /// Claude-Canvas–style artifact renderer with split editor + live preview,
 /// line numbers, "Ask AI" iteration, and persistent edits.
 class ArtifactRenderer extends StatefulWidget {
@@ -89,7 +91,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
 
   void _save() async {
     final ctrl = Get.find<ChatController>();
-    
+
     if (_ideMode && ctrl.activeProjectFile.value != null) {
       try {
         await File(ctrl.activeProjectFile.value!).writeAsString(_editController.text);
@@ -191,12 +193,12 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
       final fileName = title.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_');
       final file = File('$root${Platform.pathSeparator}$fileName');
       await file.writeAsString(content);
-      
+
       Get.snackbar('Synced', 'Saved to $root',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: AppColors.success.withValues(alpha: 0.9),
           colorText: Colors.white);
-      
+
       // Update project file list if new
       if (!project.filePaths.contains(file.path)) {
          final updated = project.copyWith(filePaths: [...project.filePaths, file.path]);
@@ -255,7 +257,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
           if (widget.versions.length > 1) _historyBar(isDark),
           // Main content area.
           Expanded(
-            child: _ideMode 
+            child: _ideMode
                 ? _ideLayout(context, isDark)
                 : (_isEditing
                     ? _editingLayout(
@@ -275,7 +277,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
     final ctrl = Get.find<ChatController>();
     final projectId = ctrl.currentProjectId.value;
     final project = ctrl.projects.firstWhereOrNull((p) => p.id == projectId);
-    
+
     return Row(
       children: [
         // File Tree Sidebar
@@ -285,7 +287,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
             border: Border(right: BorderSide(color: isDark ? Colors.white.withValues(alpha: 0.1) : Colors.black.withValues(alpha: 0.1))),
           ),
           child: project == null || project.filePaths.isEmpty
-              ? const Center(child: Text('No files', style: TextStyle(fontSize: 10)))
+              ? Center(child: Text(AppTranslations.ui('No files'), style: TextStyle(fontSize: 10)))
               : ListView(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   children: project.filePaths.map((path) {
@@ -319,7 +321,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
           child: Column(
             children: [
               if (ctrl.activeProjectFile.value == null)
-                const Expanded(child: Center(child: Text('Select a file to edit')))
+                Expanded(child: Center(child: Text(AppTranslations.ui('Select a file to edit'))))
               else ...[
                 _tabBar(isDark, ctrl.activeProjectFile.value?.split('.').last),
                 Expanded(
@@ -387,7 +389,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
             children: [
               const Icon(LucideIcons.eye, size: 13, color: Dt.textSecondary),
               const SizedBox(width: 6),
-              Text('Live Preview',
+              Text(AppTranslations.ui('Live Preview'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -454,7 +456,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
                       color: Dt.textSecondary)),
               const Spacer(),
               // Bracket auto-close hint.
-              Text('Auto-close: () {} [] <>',
+              Text(AppTranslations.ui('Auto-close: () {} [] <>'),
                   style: GoogleFonts.firaCode(
                       fontSize: 9, color: Dt.textSecondary)),
             ],
@@ -495,7 +497,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
                     ),
                     decoration: InputDecoration(
                       border: InputBorder.none,
-                      hintText: 'Edit your code here...',
+                      hintText: AppTranslations.ui('Edit your code here...'),
                       hintStyle: GoogleFonts.firaCode(
                         fontSize: 13,
                         color: isDark ? Colors.white38 : Colors.black38,
@@ -592,7 +594,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
               autofocus: true,
               style: GoogleFonts.plusJakartaSans(fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'What should I change?',
+                hintText: AppTranslations.ui('What should I change?'),
                 hintStyle: GoogleFonts.plusJakartaSans(
                     fontSize: 13, color: Dt.textSecondary),
                 border: InputBorder.none,
@@ -747,7 +749,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
             const lines = raw.trim().split('\\n');
             const labels = lines[0].split(/[|,]/).map(s => s.trim());
             const dataPoints = lines.slice(1).map(l => l.split(/[|,]/).map(s => s.trim()));
-            
+
             const datasets = labels.slice(1).map((label, i) => ({
               label: label,
               data: dataPoints.map(row => parseFloat(row[i+1]) || 0),
@@ -790,7 +792,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
 
   Widget _diffView(bool isDark) {
     if (_currentIndex == 0) {
-      return const Center(child: Text('No previous version to compare.'));
+      return Center(child: Text(AppTranslations.ui('No previous version to compare.')));
     }
     final oldText = widget.versions[_currentIndex - 1]['content'] ?? '';
     final newText = widget.versions[_currentIndex]['content'] ?? '';
@@ -926,7 +928,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
 
   Widget _tablePreview(String content, bool isDark) {
     final lines = content.trim().split('\n');
-    if (lines.isEmpty) return const Center(child: Text('Empty Table'));
+    if (lines.isEmpty) return Center(child: Text(AppTranslations.ui('Empty Table')));
 
     final rows = lines
         .map((l) => l.split(RegExp(r',|\|')).map((e) => e.trim()).toList())
@@ -967,7 +969,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
               const Icon(LucideIcons.terminal,
                   size: 16, color: AppColors.primary),
               const SizedBox(width: 8),
-              Text('Interactive Console',
+              Text(AppTranslations.ui('Interactive Console'),
                   style:
                       GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
               const Spacer(),
@@ -979,7 +981,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
                         height: 14,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(LucideIcons.play, size: 14),
-                label: const Text('Run'),
+                label: Text(AppTranslations.ui('Run')),
                 style: ElevatedButton.styleFrom(
                     visualDensity: VisualDensity.compact),
               ),
@@ -1050,13 +1052,13 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
                   size: 18,
                   color: _ideMode ? AppColors.primary : Dt.textSecondary),
               onPressed: () => setState(() => _ideMode = !_ideMode),
-              tooltip: _ideMode ? 'Artifact Mode' : 'Project IDE Mode',
+              tooltip: _ideMode ? AppTranslations.ui('Artifact Mode') : AppTranslations.ui('Project IDE Mode'),
             ),
           Icon(_getIcon(type), size: 18, color: AppColors.primary),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              _ideMode 
+              _ideMode
                 ? (ctrl.activeProjectFile.value?.split(Platform.pathSeparator).last ?? 'Project Explorer')
                 : title,
               style: GoogleFonts.plusJakartaSans(
@@ -1084,20 +1086,20 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
                         offset: _askAiCtrl.text.length);
                   });
                 },
-                tooltip: 'Ask about selection',
+                tooltip: AppTranslations.ui('Ask about selection'),
               ),
             // Ask AI button.
             _hbtn(
               icon: const Icon(LucideIcons.sparkles,
                   size: 18, color: AppColors.primary),
               onPressed: () => setState(() => _showAskAi = !_showAskAi),
-              tooltip: 'Ask AI to iterate',
+              tooltip: AppTranslations.ui('Ask AI to iterate'),
             ),
             _hbtn(
               icon: const Icon(LucideIcons.save,
                   size: 20, color: AppColors.success),
               onPressed: _save,
-              tooltip: 'Save changes',
+              tooltip: AppTranslations.ui('Save changes'),
             ),
           ] else ...[
             // HTML artifacts open in a full page (games need the space).
@@ -1106,13 +1108,13 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
                 icon: const Icon(LucideIcons.maximize2,
                     size: 18, color: AppColors.primary),
                 onPressed: () => _openFullPreview(title),
-                tooltip: 'Open full page',
+                tooltip: AppTranslations.ui('Open full page'),
               ),
             _hbtn(
               icon: const Icon(LucideIcons.save,
                   size: 18, color: AppColors.primary),
               onPressed: _syncToDisk,
-              tooltip: 'Save to Project Disk',
+              tooltip: AppTranslations.ui('Save to Project Disk'),
             ),
             _hbtn(
               icon: const Icon(LucideIcons.copy, size: 18),
@@ -1121,26 +1123,26 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
                 Get.snackbar('Copied', 'Artifact content copied to clipboard',
                     snackPosition: SnackPosition.BOTTOM);
               },
-              tooltip: 'Copy content',
+              tooltip: AppTranslations.ui('Copy content'),
             ),
             _hbtn(
               icon: const Icon(LucideIcons.download, size: 18),
               onPressed: () => PromptExport.shareAsMarkdown(
                   _editController.text,
                   baseName: title),
-              tooltip: 'Download as Markdown',
+              tooltip: AppTranslations.ui('Download as Markdown'),
             ),
             // Ask AI (also available in view mode).
             _hbtn(
               icon: const Icon(LucideIcons.sparkles,
                   size: 18, color: AppColors.primary),
               onPressed: () => setState(() => _showAskAi = !_showAskAi),
-              tooltip: 'Ask AI to iterate',
+              tooltip: AppTranslations.ui('Ask AI to iterate'),
             ),
             _hbtn(
               icon: const Icon(LucideIcons.edit3, size: 18),
               onPressed: () => setState(() => _isEditing = true),
-              tooltip: 'Edit artifact',
+              tooltip: AppTranslations.ui('Edit artifact'),
             ),
           ],
           const SizedBox(width: 8),

@@ -8,6 +8,8 @@ import 'settings_controller.dart';
 import '../services/device_info_service.dart';
 import '../services/hive_service.dart';
 
+
+import '../core/app_translations.dart';
 /// One session-only history entry. Never persisted (privacy by design).
 class BrowserVisit {
   final String title;
@@ -29,7 +31,7 @@ class ClosedTab {
 class WebTab {
   final String id;
   final RxString url = ''.obs;
-  final RxString title = 'New Tab'.obs;
+  final RxString title = AppTranslations.ui('New Tab').obs;
   final RxDouble progress = 0.0.obs;
   final RxBool loading = false.obs;
   final RxInt blockedCount = 0.obs;
@@ -80,7 +82,7 @@ class WebTab {
   /// Callers reload `about:blank` through [webController] when present.
   void reset() {
     url.value = '';
-    title.value = 'New Tab';
+    title.value = AppTranslations.ui('New Tab');
     progress.value = 0.0;
     loading.value = false;
     blockedCount.value = 0;

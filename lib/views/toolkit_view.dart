@@ -5,6 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'explore/toolkit_tab.dart';
 
+
+import '../core/app_translations.dart';
 /// Standalone Toolkit page (Battle Arena, Slide Maker, …).
 /// Moved out of Model Hub into its own bottom-navigation destination.
 class ToolkitView extends StatefulWidget {
@@ -62,14 +64,14 @@ class _ToolkitViewState extends State<ToolkitView> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Search tools',
+            tooltip: AppTranslations.ui('Search tools'),
             icon: Icon(
                 _searching ? LucideIcons.x : LucideIcons.search,
                 size: 20),
             onPressed: _toggleSearch,
           ),
           IconButton(
-            tooltip: 'About Toolkit',
+            tooltip: AppTranslations.ui('About Toolkit'),
             icon: const Icon(LucideIcons.info, size: 20),
             onPressed: () => _showToolkitInfo(context),
           ),
@@ -85,7 +87,7 @@ class _ToolkitViewState extends State<ToolkitView> {
                 controller: _searchCtrl,
                 autofocus: true,
                 decoration: InputDecoration(
-                  hintText: 'Search tools…',
+                  hintText: AppTranslations.ui('Search tools…'),
                   prefixIcon: const Icon(LucideIcons.search, size: 18),
                   suffixIcon: _query.isEmpty
                       ? null
@@ -140,7 +142,7 @@ class _ToolkitViewState extends State<ToolkitView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),

@@ -6,6 +6,8 @@ import '../../controllers/translator_controller.dart';
 import '../../core/colors.dart';
 import '../../theme/design_tokens.dart';
 
+
+import '../../core/app_translations.dart';
 /// Notice: offline translation needs an all-language model —
 /// not every local model can translate every language. Guides the
 /// user to import one or download from the Local marketplace.
@@ -65,7 +67,7 @@ void showTranslatorModelNotice(
           const Icon(LucideIcons.info, size: 18, color: Dt.accent),
           const SizedBox(width: 8),
           Expanded(
-            child: Text('You need an all-language model',
+            child: Text(AppTranslations.ui('You need an all-language model'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -91,7 +93,7 @@ void showTranslatorModelNotice(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Got it'),
+          child: Text(AppTranslations.ui('Got it')),
         ),
         FilledButton(
           onPressed: () {
@@ -101,7 +103,7 @@ void showTranslatorModelNotice(
           style: FilledButton.styleFrom(
               backgroundColor: Dt.accent,
               foregroundColor: Colors.white),
-          child: const Text('Open Model Hub'),
+          child: Text(AppTranslations.ui('Open Model Hub')),
         ),
       ],
     ),

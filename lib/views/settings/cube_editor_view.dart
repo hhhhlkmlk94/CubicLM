@@ -8,6 +8,8 @@ import '../../controllers/settings_controller.dart';
 import '../../theme/design_tokens.dart';
 import '../../core/colors.dart';
 
+
+import '../../core/app_translations.dart';
 class CubeEditorView extends GetView<SettingsController> {
   const CubeEditorView({super.key});
 
@@ -18,7 +20,7 @@ class CubeEditorView extends GetView<SettingsController> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Customize 3D Cube & Text',
+          AppTranslations.ui('Customize 3D Cube & Text'),
           style: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.w800,
             fontSize: 20,
@@ -252,7 +254,7 @@ class CubeEditorView extends GetView<SettingsController> {
 
           // ── TYPOGRAPHY & TEXT COLOR ──
           Text(
-            'Branding Text Style',
+            AppTranslations.ui('Branding Text Style'),
             style: GoogleFonts.plusJakartaSans(
               fontSize: 13,
               fontWeight: FontWeight.w800,
@@ -276,7 +278,7 @@ class CubeEditorView extends GetView<SettingsController> {
                 // Text Color Picker Tile (Obx: the dot must update live)
                 Obx(() => Row(
                       children: [
-                        Text('Text Color',
+                        Text(AppTranslations.ui('Text Color'),
                             style: GoogleFonts.plusJakartaSans(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13.5)),
@@ -311,7 +313,7 @@ class CubeEditorView extends GetView<SettingsController> {
                 // Font Family Dropdown
                 Row(
                   children: [
-                    const Text('Font Style', style: TextStyle(fontWeight: FontWeight.w700)),
+                    Text(AppTranslations.ui('Font Style'), style: TextStyle(fontWeight: FontWeight.w700)),
                     const Spacer(),
                     Obx(() => DropdownButton<String>(
                           value: controller.cubeTextFont.value,
@@ -495,7 +497,7 @@ class CubeEditorView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Select Color'),
+        title: Text(AppTranslations.ui('Select Color')),
         content: Wrap(
           spacing: 12,
           runSpacing: 12,

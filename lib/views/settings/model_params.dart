@@ -14,6 +14,8 @@ import '../../services/local_server_service.dart';
 import '../../theme/design_tokens.dart';
 import 'apple_widgets.dart';
 
+
+import '../../core/app_translations.dart';
 /// LiteRT + sampling sliders + image generation cards.
 /// Extracted from views/settings_view.dart.
 
@@ -38,8 +40,8 @@ Widget _noLocalEngineTile(BuildContext context, bool isDark) {
       context,
       isDark,
       leading: iconBox(Dt.accent, LucideIcons.smartphone),
-      title: 'On-device settings need Android',
-      subtitle: 'This device runs Cloud mode',
+      title: AppTranslations.ui('On-device settings need Android'),
+      subtitle: AppTranslations.ui('This device runs Cloud mode'),
       trailing: null,
       showDivider: false,
       onTap: () {},
@@ -53,20 +55,20 @@ Widget buildLiteRtCard(BuildContext context, bool isDark) {
   final modes = [
     (
       value: 'auto_fast',
-      title: 'Heuristic Optimization',
-      subtitle: 'Auto GPU/CPU orchestration',
+      title: AppTranslations.ui('Heuristic Optimization'),
+      subtitle: AppTranslations.ui('Auto GPU/CPU orchestration'),
       icon: LucideIcons.sparkles
     ),
     (
       value: 'gpu_fast',
-      title: 'Acceleration Engine',
-      subtitle: 'Maximum throughput (Experimental)',
+      title: AppTranslations.ui('Acceleration Engine'),
+      subtitle: AppTranslations.ui('Maximum throughput (Experimental)'),
       icon: LucideIcons.zap
     ),
     (
       value: 'cpu_safe',
-      title: 'Stability Mode',
-      subtitle: 'Predictable CPU execution',
+      title: AppTranslations.ui('Stability Mode'),
+      subtitle: AppTranslations.ui('Predictable CPU execution'),
       icon: LucideIcons.shield
     ),
   ];
@@ -95,19 +97,19 @@ Widget buildGgufAccelCard(BuildContext context, bool isDark) {
     (
       value: 'auto',
       title: 'Auto',
-      subtitle: 'Device-tier heuristic (recommended)',
+      subtitle: AppTranslations.ui('Device-tier heuristic (recommended)'),
       icon: LucideIcons.sparkles
     ),
     (
       value: 'cpu',
       title: 'CPU only',
-      subtitle: 'Stability — no GPU offload',
+      subtitle: AppTranslations.ui('Stability — no GPU offload'),
       icon: LucideIcons.shield
     ),
     (
       value: 'gpu',
       title: 'Force GPU',
-      subtitle: 'Full offload when Vulkan is present',
+      subtitle: AppTranslations.ui('Full offload when Vulkan is present'),
       icon: LucideIcons.zap
     ),
   ];
@@ -138,8 +140,8 @@ Widget buildLargeModelCard(BuildContext context, bool isDark) {
       context,
       isDark,
       leading: iconBox(Dt.accent, LucideIcons.flaskConical),
-      title: 'Large-model mode',
-      subtitle: 'Experimental 13B+ attempts — slower but safer loads',
+      title: AppTranslations.ui('Large-model mode'),
+      subtitle: AppTranslations.ui('Experimental 13B+ attempts — slower but safer loads'),
       trailing: Switch(
         value: _c.largeModelMode.value,
         activeThumbColor: Dt.accent,
@@ -171,7 +173,7 @@ Widget buildModelParametersCard(BuildContext context, bool isDark) {
     modelParameterSlider(
       context,
       isDark,
-      label: 'Top-P (local)',
+      label: AppTranslations.ui('Top-P (local)'),
       value: _c.topP.value,
       min: 0.0,
       max: 1.0,
@@ -185,7 +187,7 @@ Widget buildModelParametersCard(BuildContext context, bool isDark) {
     modelParameterSlider(
       context,
       isDark,
-      label: 'Top-K (local)',
+      label: AppTranslations.ui('Top-K (local)'),
       value: _c.topK.value.toDouble(),
       min: 1,
       max: 100,
@@ -200,7 +202,7 @@ Widget buildModelParametersCard(BuildContext context, bool isDark) {
     modelParameterSlider(
       context,
       isDark,
-      label: 'Repeat penalty (local)',
+      label: AppTranslations.ui('Repeat penalty (local)'),
       value: _c.repeatPenalty.value,
       min: 1.0,
       max: 1.5,
@@ -395,7 +397,7 @@ void showAutoTuneInfoDialog(BuildContext context, bool isDark) {
       actions: [
         TextButton(
           onPressed: () => Get.back(),
-          child: const Text('Got it'),
+          child: Text(AppTranslations.ui('Got it')),
         ),
       ],
     ),
@@ -619,7 +621,7 @@ Widget buildImageGenerationCard(BuildContext context, bool isDark) {
         Row(children: [
           const Icon(LucideIcons.ban, size: 16, color: Dt.accent),
           const SizedBox(width: 10),
-          Text('Negative prompt',
+          Text(AppTranslations.ui('Negative prompt'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 15, fontWeight: FontWeight.w700)),
         ]),
@@ -631,7 +633,7 @@ Widget buildImageGenerationCard(BuildContext context, bool isDark) {
               _c.setImageGenNegative(_c.imageGenNegativeController.text),
           style: GoogleFonts.plusJakartaSans(fontSize: 14),
           decoration: InputDecoration(
-            hintText: 'blurry, watermark, extra fingers… (empty = none)',
+            hintText: AppTranslations.ui('blurry, watermark, extra fingers… (empty = none)'),
             hintStyle: GoogleFonts.plusJakartaSans(
                 fontSize: 13, color: Theme.of(context).hintColor),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -647,7 +649,7 @@ Widget buildImageGenerationCard(BuildContext context, bool isDark) {
         Row(children: [
           const Icon(LucideIcons.gauge, size: 16, color: Dt.accent),
           const SizedBox(width: 10),
-          Text('Guidance (CFG)',
+          Text(AppTranslations.ui('Guidance (CFG)'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 15, fontWeight: FontWeight.w700)),
           const Spacer(),
@@ -693,7 +695,7 @@ Widget buildImageGenerationCard(BuildContext context, bool isDark) {
                   color: Dt.accent,
                   fontWeight: FontWeight.w800))),
           IconButton(
-            tooltip: 'Randomize seed',
+            tooltip: AppTranslations.ui('Randomize seed'),
             icon: const Icon(LucideIcons.dices, size: 20),
             onPressed: () => _c.randomizeImageSeed(),
           ),

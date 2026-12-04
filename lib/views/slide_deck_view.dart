@@ -25,6 +25,8 @@ import 'slides/slide_present_view.dart';
 import '../widgets/app_ui.dart';
 import '../widgets/model_switcher_sheet.dart';
 
+
+import '../core/app_translations.dart';
 /// Slide Maker (chat ⋮ menu): AI builds a structured deck from a topic.
 /// Text-only models reserve proper image boxes; image-capable setups can
 /// render them. Any slide can be regenerated solo or edited by hand.
@@ -79,7 +81,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Slide Maker',
+        title: Text(AppTranslations.ui('Slide Maker'),
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         actions: [
           Obx(() => c.hasDeck
@@ -99,7 +101,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                     const SizedBox(width: 4),
                     // One-click restyle button
                     PopupMenuButton<String>(
-                      tooltip: 'Restyle deck',
+                      tooltip: AppTranslations.ui('Restyle deck'),
                       enabled: !c.generating.value,
                       onSelected: (v) => c.restyleDeck(v),
                       icon: const Icon(LucideIcons.palette, size: 20),
@@ -114,13 +116,13 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                     ),
                     const SizedBox(width: 4),
                     IconButton(
-                      tooltip: 'Theme settings',
+                      tooltip: AppTranslations.ui('Theme settings'),
                       icon: const Icon(LucideIcons.settings2, size: 20),
                       onPressed: () => _showThemePicker(context),
                     ),
                     const SizedBox(width: 4),
                     PopupMenuButton<String>(
-                      tooltip: 'AI Tools',
+                      tooltip: AppTranslations.ui('AI Tools'),
                       icon: const Icon(LucideIcons.sparkles, size: 20),
                       onSelected: (v) {
                         if (v == 'polish') c.polishDesign();
@@ -130,21 +132,21 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                         if (v == 'audit') c.auditDeck();
                       },
                       itemBuilder: (_) => [
-                        const PopupMenuItem(
-                            value: 'polish', child: Text('Polish Design')),
-                        const PopupMenuItem(
-                            value: 'translate', child: Text('Translate Deck')),
-                        const PopupMenuItem(
-                            value: 'live', child: Text('Inject Live Data')),
-                        const PopupMenuItem(
-                            value: 'url', child: Text('Generate from URL')),
-                        const PopupMenuItem(
-                            value: 'audit', child: Text('Audit Deck')),
+                        PopupMenuItem(
+                            value: 'polish', child: Text(AppTranslations.ui('Polish Design'))),
+                        PopupMenuItem(
+                            value: 'translate', child: Text(AppTranslations.ui('Translate Deck'))),
+                        PopupMenuItem(
+                            value: 'live', child: Text(AppTranslations.ui('Inject Live Data'))),
+                        PopupMenuItem(
+                            value: 'url', child: Text(AppTranslations.ui('Generate from URL'))),
+                        PopupMenuItem(
+                            value: 'audit', child: Text(AppTranslations.ui('Audit Deck'))),
                       ],
                     ),
                     const SizedBox(width: 4),
                     IconButton(
-                      tooltip: 'Clear deck',
+                      tooltip: AppTranslations.ui('Clear deck'),
                       icon: Icon(LucideIcons.trash2,
                           size: 20,
                           color: AppColors.error.withValues(alpha: 0.8)),
@@ -152,7 +154,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                     ),
                     const SizedBox(width: 4),
                     PopupMenuButton<String>(
-                      tooltip: 'Export deck',
+                      tooltip: AppTranslations.ui('Export deck'),
                       icon: Icon(LucideIcons.share2,
                           color: isDark ? AppColors.textPrimary : Dt.iconDefault),
                       onSelected: (v) {
@@ -206,7 +208,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                     const Center(child: CircularProgressIndicator()),
                     const SizedBox(height: 12),
                     Center(
-                      child: Text('Designing your slides…',
+                      child: Text(AppTranslations.ui('Designing your slides…'),
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 13,
                               color: Theme.of(context).hintColor)),
@@ -327,7 +329,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 16, height: 1.35, fontWeight: FontWeight.w500),
                     decoration: InputDecoration(
-                      hintText: 'e.g. How photosynthesis works (class 8)',
+                      hintText: AppTranslations.ui('e.g. How photosynthesis works (class 8)'),
                       hintStyle: GoogleFonts.plusJakartaSans(
                           fontSize: 16, color: Dt.textPlaceholder),
                       border: InputBorder.none,
@@ -356,7 +358,7 @@ class _SlideDeckViewState extends State<SlideDeckView> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 IconButton(
-                  tooltip: 'Add source, AI research or vision sketch',
+                  tooltip: AppTranslations.ui('Add source, AI research or vision sketch'),
                   icon: Obx(() => Icon(
                         (c.sourceFile.value != null || c.useResearch.value || c.inputImage.value != null)
                             ? LucideIcons.plusCircle

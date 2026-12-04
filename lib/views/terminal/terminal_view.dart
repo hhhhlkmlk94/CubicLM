@@ -24,6 +24,8 @@ import '../../services/terminal/terminal_service.dart';
 import '../../services/terminal/terminal_theme.dart';
 import 'terminal_console.dart';
 
+
+import '../../core/app_translations.dart';
 class TerminalView extends StatefulWidget {
   const TerminalView({super.key});
 
@@ -704,7 +706,7 @@ class _TerminalViewState extends State<TerminalView>
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFFCF6679)),
@@ -717,7 +719,7 @@ class _TerminalViewState extends State<TerminalView>
                 _launchLegacy(cmd);
               }
             },
-            child: const Text('Run'),
+            child: Text(AppTranslations.ui('Run')),
           ),
         ],
       ),
@@ -832,15 +834,15 @@ class _TerminalViewState extends State<TerminalView>
               }
             },
             itemBuilder: (_) => [
-              const PopupMenuItem(
-                  value: 'export', child: Text('Export transcript')),
-              const PopupMenuItem(value: 'copy', child: Text('Copy screen')),
-              const PopupMenuItem(
-                  value: 'clear', child: Text('Clear terminal')),
+              PopupMenuItem(
+                  value: 'export', child: Text(AppTranslations.ui('Export transcript'))),
+              PopupMenuItem(value: 'copy', child: Text(AppTranslations.ui('Copy screen'))),
+              PopupMenuItem(
+                  value: 'clear', child: Text(AppTranslations.ui('Clear terminal'))),
               const PopupMenuDivider(),
-              const PopupMenuItem(
-                  value: 'restart', child: Text('Restart shell')),
-              const PopupMenuItem(value: 'stop', child: Text('Stop shell')),
+              PopupMenuItem(
+                  value: 'restart', child: Text(AppTranslations.ui('Restart shell'))),
+              PopupMenuItem(value: 'stop', child: Text(AppTranslations.ui('Stop shell'))),
             ],
           ),
         ],
@@ -1121,7 +1123,7 @@ class _TerminalViewState extends State<TerminalView>
         _key(theme, 'F$n', () => _sendSpecial('f$n')),
       _key(theme, '⌫', () => _sendSpecial('backspace')),
       _key(theme, '⏎', () => _sendSpecial('enter')),
-      for (final ch in const [
+      for (final ch in [
         '|',
         '~',
         '/',
@@ -1266,8 +1268,8 @@ class _TerminalViewState extends State<TerminalView>
               style:
                   GoogleFonts.firaCode(fontSize: 13, color: theme.foreground),
               cursorColor: theme.cursor,
-              decoration: const InputDecoration(
-                hintText: 'command…',
+              decoration: InputDecoration(
+                hintText: AppTranslations.ui('command…'),
                 hintStyle: TextStyle(color: Color(0xFF5A5A5A)),
                 border: InputBorder.none,
                 isDense: true,
@@ -1282,7 +1284,7 @@ class _TerminalViewState extends State<TerminalView>
             onPressed: () => _walkHistory(true),
           ),
           IconButton(
-            tooltip: 'Run',
+            tooltip: AppTranslations.ui('Run'),
             icon: Icon(Icons.play_arrow_rounded, color: theme.colors[2]),
             onPressed: _runLegacy,
           ),
@@ -1360,8 +1362,8 @@ class _TerminalViewState extends State<TerminalView>
                   style: GoogleFonts.firaCode(
                       fontSize: 13, color: theme.foreground),
                   cursorColor: theme.cursor,
-                  decoration: const InputDecoration(
-                    hintText: 'command…',
+                  decoration: InputDecoration(
+                    hintText: AppTranslations.ui('command…'),
                     hintStyle: TextStyle(color: Color(0xFF5A5A5A)),
                     border: InputBorder.none,
                     isDense: true,
@@ -1382,7 +1384,7 @@ class _TerminalViewState extends State<TerminalView>
                       onPressed: term.kill,
                     )
                   : IconButton(
-                      tooltip: 'Run',
+                      tooltip: AppTranslations.ui('Run'),
                       icon: Icon(Icons.play_arrow_rounded,
                           color: theme.colors[2]),
                       onPressed: _runLegacy,
@@ -1487,7 +1489,7 @@ class _TerminalViewState extends State<TerminalView>
                 theme,
                 id: TerminalService.defaultSessionId,
                 name: 'Default shell',
-                subtitle: 'App workspace',
+                subtitle: AppTranslations.ui('App workspace'),
                 active: active == TerminalService.defaultSessionId,
               ),
               for (final p in projects)
@@ -1550,7 +1552,7 @@ class _TerminalViewState extends State<TerminalView>
                 dense: true,
                 leading: const Icon(Icons.restart_alt_rounded,
                     size: 19, color: Color(0xFF9AA0A6)),
-                title: Text('Restart shell',
+                title: Text(AppTranslations.ui('Restart shell'),
                     style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                 onTap: () {
                   Navigator.of(context).maybePop();
@@ -1561,7 +1563,7 @@ class _TerminalViewState extends State<TerminalView>
                 dense: true,
                 leading: const Icon(Icons.save_alt_rounded,
                     size: 19, color: Color(0xFF9AA0A6)),
-                title: Text('Export transcript',
+                title: Text(AppTranslations.ui('Export transcript'),
                     style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                 onTap: () {
                   Navigator.of(context).maybePop();
@@ -1698,7 +1700,7 @@ class _TerminalViewState extends State<TerminalView>
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      Text('Font size',
+                      Text(AppTranslations.ui('Font size'),
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -1809,7 +1811,7 @@ class _TerminalViewState extends State<TerminalView>
                       setSheet(() {});
                     },
                     icon: const Icon(Icons.restore_rounded, size: 16),
-                    label: const Text('Reset to Termux defaults'),
+                    label: Text(AppTranslations.ui('Reset to Termux defaults')),
                   ),
                 ],
               ),

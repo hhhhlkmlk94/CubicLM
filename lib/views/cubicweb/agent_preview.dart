@@ -7,6 +7,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import '../../controllers/agent_controller.dart';
 import '../../theme/design_tokens.dart';
 
+
+import '../../core/app_translations.dart';
 /// Enhanced Preview WebView with "Studio" features:
 /// 1. Browser-style header with URL bar.
 /// 2. Draggable resize handle.
@@ -60,16 +62,16 @@ class _AgentPreviewState extends State<AgentPreview> {
   // Promise Error Interceptor
   window.onunhandledrejection = function(event) {
     window.flutter_inappwebview.callHandler('cubicOnRuntimeError', JSON.stringify({
-      message: 'Unhandled Rejection: ' + (event.reason ? event.reason.message : 'Unknown'),
+      message: AppTranslations.ui('Unhandled Rejection: ') + (event.reason ? event.reason.message : 'Unknown'),
       file: 'async',
       line: 0,
       column: 0,
       stack: event.reason ? event.reason.stack : ''
     }));
   };
-  
+
   var lastEl = null;
-  
+
   function info(el){
     try {
       var r = el.getBoundingClientRect();
@@ -80,7 +82,7 @@ class _AgentPreviewState extends State<AgentPreview> {
         x: Math.round(r.x), y: Math.round(r.y)});
     } catch(e){ return '{}'; }
   }
-  
+
   function clearLast(){
     if(lastEl) {
       lastEl.style.outline = lastEl.__cubicOldOutline || '';
@@ -126,8 +128,8 @@ class _AgentPreviewState extends State<AgentPreview> {
     t = setTimeout(function(){
       if (target && target.tagName) {
         target.style.outline = '2px solid #3B82F6';
-        setTimeout(function(){ 
-          window.flutter_inappwebview.callHandler('cubicOnElement', info(target)); 
+        setTimeout(function(){
+          window.flutter_inappwebview.callHandler('cubicOnElement', info(target));
           target.style.outline = '';
         }, 150);
       }
@@ -184,7 +186,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                     autofocus: true,
                     style: const TextStyle(fontSize: 13),
                     decoration: InputDecoration(
-                      hintText: 'e.g., make this blue, larger font...',
+                      hintText: AppTranslations.ui('e.g., make this blue, larger font...'),
                       isDense: true,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                     ),
@@ -212,7 +214,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                           _hideFloatingPrompt();
                         }
                       },
-                      child: const Text('Apply Change', style: TextStyle(fontSize: 12)),
+                      child: Text(AppTranslations.ui('Apply Change'), style: TextStyle(fontSize: 12)),
                     ),
                   ),
                 ],
@@ -282,7 +284,7 @@ class _AgentPreviewState extends State<AgentPreview> {
         children: [
           // Browser Header
           _browserHeader(context, isDark),
-          
+
           Expanded(
             child: Stack(
               children: [
@@ -353,7 +355,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                             onConsoleMessage: (_, msg) {
                               final level = msg.messageLevel.toString().split('.').last.toLowerCase();
                               ac.addConsoleLog(level, msg.message);
-                              
+
                               if (msg.messageLevel == ConsoleMessageLevel.ERROR && mounted) {
                                 widget.onConsoleError(msg.message);
                               }
@@ -389,7 +391,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                     ),
                   ],
                 ),
-                
+
                 // Hover Label (Canvas Mode)
                 if (widget.pickMode)
                   Obx(() => ac.hoveredElement.value != null
@@ -467,7 +469,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                 children: [
                   const Icon(LucideIcons.alertCircle, size: 18, color: Colors.red),
                   const SizedBox(width: 10),
-                  Text('Runtime Error Detected',
+                  Text(AppTranslations.ui('Runtime Error Detected'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 13, fontWeight: FontWeight.w800, color: Colors.red)),
                   const Spacer(),
@@ -479,7 +481,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(err['message'] ?? 'Unknown error',
+              Text(err['message'] ?? AppTranslations.ui('Unknown error'),
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.firaCode(fontSize: 11, color: Colors.red[900])),
@@ -502,7 +504,7 @@ class _AgentPreviewState extends State<AgentPreview> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                   icon: const Icon(LucideIcons.wand2, size: 14),
-                  label: const Text('Quick Fix with AI', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                  label: Text(AppTranslations.ui('Quick Fix with AI'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                   onPressed: () {
                     Get.find<AgentController>().runtimeError.value = null;
                     Get.find<AgentController>().repairFromError();

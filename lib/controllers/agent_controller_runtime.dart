@@ -159,7 +159,7 @@ extension AgentControllerRuntime on AgentController {
           severity: CwSeverity.info,
           category: CwCategory.preview,
           component: 'DEV_SERVER',
-          title: 'Development server started',
+          title: AppTranslations.ui('Development server started'),
           message:
               '${session.runtime.label} dev server live at ${session.url} (port ${session.port ?? '?'}).',
           operation: 'npm run dev',
@@ -239,7 +239,7 @@ extension AgentControllerRuntime on AgentController {
         category: CwCategory.preview,
         component: 'DEV_SERVER',
         errorCode: CwCodes.devServerFailed,
-        title: 'Development server stopped unexpectedly',
+        title: AppTranslations.ui('Development server stopped unexpectedly'),
         message:
             'The dev server process exited with code $code. The environment killed or crashed it — rewriting source files will not help.',
         operation: 'npm run dev',

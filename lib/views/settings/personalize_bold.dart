@@ -208,7 +208,7 @@ extension _PersonalizeBold on PersonalizationView {
         actions: [
           TextButton(
             onPressed: () => Get.back(),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           FilledButton(
             onPressed: () {
@@ -216,7 +216,7 @@ extension _PersonalizeBold on PersonalizationView {
                   'Custom', hsv.toColor(), isBold: controller.isBoldTheme.value);
               Get.back();
             },
-            child: const Text('Use color'),
+            child: Text(AppTranslations.ui('Use color')),
           ),
         ],
       ),

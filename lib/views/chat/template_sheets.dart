@@ -18,6 +18,8 @@ import '../../widgets/model_switcher_sheet.dart';
 import '../prompt_library_view.dart';
 import 'chat_widgets.dart';
 
+
+import '../../core/app_translations.dart';
 /// Prompt template + add-to-chat sheets.
 /// Extracted from views/chat_view.dart.
 
@@ -40,7 +42,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
             mainAxisSize: MainAxisSize.min,
             children: [
               AppSheetHeader(
-                  title: 'Prompt templates',
+                  title: AppTranslations.ui('Prompt templates'),
                   onClose: () => Navigator.pop(sheetCtx)),
               const SizedBox(height: 12),
               Padding(
@@ -48,7 +50,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                 child: TextField(
                   onChanged: (v) => _c.templateSearchQuery.value = v,
                   decoration: InputDecoration(
-                    hintText: 'Search templates...',
+                    hintText: AppTranslations.ui('Search templates...'),
                     prefixIcon: const Icon(LucideIcons.search, size: 18),
                     filled: true,
                     fillColor: isDark
@@ -69,7 +71,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   if (list.isEmpty) {
                     return Padding(
                       padding: const EdgeInsets.all(20),
-                      child: Text('No templates found',
+                      child: Text(AppTranslations.ui('No templates found'),
                           style: TextStyle(color: Theme.of(context).hintColor)),
                     );
                   }
@@ -96,7 +98,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                             : IconButton(
                                 icon: const Icon(Icons.delete_outline,
                                     size: 18),
-                                tooltip: 'Delete template',
+                                tooltip: AppTranslations.ui('Delete template'),
                                 onPressed: () =>
                                     _c.deletePromptTemplate(t['id'] ?? ''),
                               ),
@@ -126,7 +128,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: FilledButton.tonalIcon(
                       icon: const Icon(LucideIcons.library, size: 16),
-                      label: const Text('Browse Library'),
+                      label: Text(AppTranslations.ui('Browse Library')),
                       onPressed: () {
                         Navigator.pop(sheetCtx);
                         Get.to(() => const PromptLibraryView());
@@ -141,7 +143,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(LucideIcons.upload, size: 16),
-                      label: const Text('Export mine'),
+                      label: Text(AppTranslations.ui('Export mine')),
                       onPressed: () {
                         final bundle = _c.exportCustomTemplates();
                         Share.share(bundle,
@@ -153,7 +155,7 @@ void showTemplateSheet(BuildContext context, bool isDark) {
                   Expanded(
                     child: OutlinedButton.icon(
                       icon: const Icon(LucideIcons.download, size: 16),
-                      label: const Text('Import'),
+                      label: Text(AppTranslations.ui('Import')),
                       onPressed: () async {
                         final res = await FilePicker.pickFiles(
                           type: FileType.custom,
@@ -190,28 +192,28 @@ void showTemplateEditor(BuildContext context, bool isDark) {
   showDialog(
     context: context,
     builder: (dlgCtx) => AlertDialog(
-      title: const Text('New template'),
+      title: Text(AppTranslations.ui('New template')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           TextField(
               controller: nameCtrl,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
-                  labelText: 'Name', hintText: 'e.g. Debug SQL')),
+              decoration: InputDecoration(
+                  labelText: 'Name', hintText: AppTranslations.ui('e.g. Debug SQL'))),
           const SizedBox(height: 8),
           TextField(
               controller: bodyCtrl,
               maxLines: 4,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                   labelText: 'Prompt text',
-                  hintText: 'Instructions… (your text goes after)')),
+                  hintText: AppTranslations.ui('Instructions… (your text goes after)'))),
         ],
       ),
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(dlgCtx),
-            child: const Text('Cancel')),
+            child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
             onPressed: () {
               if (nameCtrl.text.trim().isEmpty ||
@@ -221,7 +223,7 @@ void showTemplateEditor(BuildContext context, bool isDark) {
               _c.addPromptTemplate(nameCtrl.text, bodyCtrl.text);
               Navigator.pop(dlgCtx);
             },
-            child: const Text('Save')),
+            child: Text(AppTranslations.ui('Save'))),
       ],
     ),
   );
@@ -290,8 +292,8 @@ void showAddToChatSheet(
               const SizedBox(height: 10),
               AppSheetRowCard(
                 leading: const AppIconCircle(icon: LucideIcons.layoutTemplate),
-                title: 'Prompt templates',
-                subtitle: 'Insert a saved prompt into the composer',
+                title: AppTranslations.ui('Prompt templates'),
+                subtitle: AppTranslations.ui('Insert a saved prompt into the composer'),
                 onTap: () {
                   Navigator.pop(sheetCtx);
                   showTemplateSheet(context, isDark);
@@ -304,7 +306,7 @@ void showAddToChatSheet(
                 final on = _c.isSearchMode.value;
                 return AppSheetRowCard(
                   leading: const AppIconCircle(icon: LucideIcons.search),
-                  title: 'Deep Search',
+                  title: AppTranslations.ui('Deep Search'),
                   subtitle: on
                       ? 'Perplexity-style answers on'
                       : 'Perplexity-style answers off',
@@ -322,7 +324,7 @@ void showAddToChatSheet(
                 final on = vision?.isLive.value ?? false;
                 return AppSheetRowCard(
                   leading: const AppIconCircle(icon: LucideIcons.video),
-                  title: 'Live Vision',
+                  title: AppTranslations.ui('Live Vision'),
                   subtitle: on
                       ? 'Snapshot loop running'
                       : 'Snapshot loop off',
@@ -337,8 +339,8 @@ void showAddToChatSheet(
               const SizedBox(height: 10),
               AppSheetRowCard(
                 leading: const AppIconCircle(icon: LucideIcons.sparkles),
-                title: 'Polish Prompt',
-                subtitle: 'AI-rewrite the composer draft',
+                title: AppTranslations.ui('Polish Prompt'),
+                subtitle: AppTranslations.ui('AI-rewrite the composer draft'),
                 trailing: const Icon(LucideIcons.chevronRight,
                     size: 18, color: Dt.textSecondary),
                 onTap: () {

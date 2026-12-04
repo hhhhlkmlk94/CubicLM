@@ -18,6 +18,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../services/terminal/terminal_emulator.dart';
 import '../../services/terminal/terminal_theme.dart';
 
+
+import '../../core/app_translations.dart';
 /// A search hit: absolute line + cell range (end exclusive).
 class TerminalMatch {
   final int line;
@@ -599,7 +601,7 @@ class TerminalConsoleState extends State<TerminalConsole> {
                 bottom: 12,
                 child: _RoundButton(
                   icon: Icons.arrow_downward_rounded,
-                  tooltip: 'Jump to bottom',
+                  tooltip: AppTranslations.ui('Jump to bottom'),
                   onTap: () {
                     _autoScroll = true;
                     _jumpToBottom();
@@ -666,10 +668,10 @@ class TerminalConsoleState extends State<TerminalConsole> {
                   style:
                       GoogleFonts.firaCode(fontSize: 12, color: Colors.white),
                   cursorColor: theme.cursor,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
-                    hintText: 'Find in terminal…',
+                    hintText: AppTranslations.ui('Find in terminal…'),
                     hintStyle: TextStyle(color: Color(0xFF6E7681)),
                   ),
                   onChanged: _onSearchChanged,
@@ -688,19 +690,19 @@ class TerminalConsoleState extends State<TerminalConsole> {
                 ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Previous match',
+                tooltip: AppTranslations.ui('Previous match'),
                 icon: const Icon(Icons.keyboard_arrow_up_rounded, size: 18),
                 onPressed: _matches.isEmpty ? null : () => _stepMatch(-1),
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Next match',
+                tooltip: AppTranslations.ui('Next match'),
                 icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
                 onPressed: _matches.isEmpty ? null : () => _stepMatch(1),
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Close search',
+                tooltip: AppTranslations.ui('Close search'),
                 icon: const Icon(Icons.close_rounded, size: 18),
                 onPressed: _closeSearch,
               ),

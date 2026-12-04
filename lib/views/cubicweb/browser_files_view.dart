@@ -9,6 +9,8 @@ import '../../utils/export_file.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
+
+import '../../core/app_translations.dart';
 class BrowserFilesView extends StatefulWidget {
   const BrowserFilesView({super.key});
 
@@ -50,11 +52,11 @@ class _BrowserFilesViewState extends State<BrowserFilesView> with SingleTickerPr
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Downloads & Files', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
+        title: Text(AppTranslations.ui('Downloads & Files'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
         bottom: TabBar(
           controller: _tabController,
-          tabs: const [
-            Tab(text: 'Offline Pages'),
+          tabs: [
+            Tab(text: AppTranslations.ui('Offline Pages')),
             Tab(text: 'Videos'),
             Tab(text: 'Documents'),
           ],
@@ -155,7 +157,7 @@ class _BrowserFilesViewState extends State<BrowserFilesView> with SingleTickerPr
   Future<void> _openFile(String path, {bool isWebArchive = false}) async {
     if (path.isEmpty) return;
     final ext = '.${path.split('.').last.toLowerCase()}';
-    
+
     if (isWebArchive) {
       // Reload in browser
       _browser.addTab(url: 'file://$path');

@@ -170,7 +170,7 @@ extension ChatControllerAttachments on ChatController {
 
     if (!isVision) {
       Get.snackbar(
-        'Warning: Text-Only Model',
+        AppTranslations.ui('Warning: Text-Only Model'),
         'The selected model ($modelName) might not support images. If you get an error, switch to a vision model (like Gemini, GPT-4o, or Claude 3).',
         snackPosition: SnackPosition.TOP,
         duration: const Duration(seconds: 6),
@@ -195,7 +195,7 @@ extension ChatControllerAttachments on ChatController {
     }
     if (ok) return;
     Get.snackbar(
-      'Warning: Text-Only Engine',
+      AppTranslations.ui('Warning: Text-Only Engine'),
       'On-device vision needs a LiteRT vision model — GGUF models are text-only here. Switch to Cloud for vision.',
       snackPosition: SnackPosition.TOP,
       duration: const Duration(seconds: 6),
@@ -290,7 +290,7 @@ extension ChatControllerAttachments on ChatController {
   String _generateProjectStructure(List<DocumentChunk> chunks) {
     final buffer = StringBuffer();
     buffer.writeln('Project Structure Overview:');
-    
+
     final tree = <String, Set<String>>{};
     for (final c in chunks) {
       final parts = c.source.split('/');
@@ -306,7 +306,7 @@ extension ChatControllerAttachments on ChatController {
         buffer.writeln('Subfolders: ${tree.values.expand((e) => e).join(', ')}');
       }
     }
-    
+
     buffer.writeln('Total files: ${chunks.length}');
     buffer.writeln('---');
     return buffer.toString();

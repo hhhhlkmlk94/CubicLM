@@ -5,6 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+
+import '../core/app_translations.dart';
 /// File-chip shown above the composer. Stateful so the base64 thumbnail is
 /// decoded ONCE per attachment — not on every keystroke rebuild of the
 /// composer bar.
@@ -231,7 +233,7 @@ class _AttachmentPreviewState extends State<AttachmentPreview> {
       case 'image':  return 'Image';
       case 'pdf':    return 'PDF';
       case 'audio':  return 'Audio';
-      case 'text':   return 'Text file';
+      case 'text':   return AppTranslations.ui('Text file');
       default:       return 'Attachment';
     }
   }

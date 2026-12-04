@@ -13,6 +13,8 @@ import '../../services/skills/url_skill_source.dart';
 import '../../theme/design_tokens.dart';
 import 'apple_widgets.dart';
 
+
+import '../../core/app_translations.dart';
 /// Skills section + import/preview/delete flows.
 /// Extracted from views/settings_view.dart.
 // ── Skills ──
@@ -51,7 +53,7 @@ Widget buildSkillsSection(BuildContext context, bool isDark) {
           FilledButton.icon(
             onPressed: () => showImportOptions(context),
             icon: const Icon(LucideIcons.upload, size: 16),
-            label: Text('Import',
+            label: Text(AppTranslations.ui('Import'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 13, fontWeight: FontWeight.w700)),
             style: FilledButton.styleFrom(
@@ -265,11 +267,11 @@ void showImportOptions(BuildContext context) {
             ),
           ),
           const SizedBox(height: 16),
-          Text('Import Skill',
+          Text(AppTranslations.ui('Import Skill'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
-          Text('Choose a source — all imports show a preview before saving.',
+          Text(AppTranslations.ui('Choose a source — all imports show a preview before saving.'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,
                   color: Theme.of(context).hintColor,
@@ -279,8 +281,8 @@ void showImportOptions(BuildContext context) {
             context,
             isDark,
             icon: LucideIcons.fileText,
-            title: 'From file',
-            subtitle: 'Pick a .md file from your device',
+            title: AppTranslations.ui('From file'),
+            subtitle: AppTranslations.ui('Pick a .md file from your device'),
             onTap: () {
               Get.back();
               _importSkillFromFile(context);
@@ -290,8 +292,8 @@ void showImportOptions(BuildContext context) {
             context,
             isDark,
             icon: LucideIcons.github,
-            title: 'Browse Anthropic skills',
-            subtitle: 'Flat list from anthropics/skills on GitHub',
+            title: AppTranslations.ui('Browse Anthropic skills'),
+            subtitle: AppTranslations.ui('Flat list from anthropics/skills on GitHub'),
             onTap: () {
               Get.back();
               _browseGithubSkills(context);
@@ -302,7 +304,7 @@ void showImportOptions(BuildContext context) {
             isDark,
             icon: LucideIcons.link2,
             title: 'From URL',
-            subtitle: 'Paste any direct link to a raw markdown file',
+            subtitle: AppTranslations.ui('Paste any direct link to a raw markdown file'),
             onTap: () {
               Get.back();
               _importFromUrl(context);
@@ -383,13 +385,13 @@ Future<void> _importFromUrl(BuildContext context) async {
     AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Dt.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text('Import from URL',
+      title: Text(AppTranslations.ui('Import from URL'),
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Paste a direct link to a raw markdown file.',
+          Text(AppTranslations.ui('Paste a direct link to a raw markdown file.'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 12, color: Theme.of(context).hintColor)),
           const SizedBox(height: 12),
@@ -436,7 +438,7 @@ Future<void> _importFromUrl(BuildContext context) async {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const CircularProgressIndicator(color: Dt.accent),
           const SizedBox(height: 16),
-          Text('Fetching…',
+          Text(AppTranslations.ui('Fetching…'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 13, fontWeight: FontWeight.w600)),
         ]),
@@ -486,7 +488,7 @@ Future<void> _showUrlPreview(BuildContext context, String content,
     AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Dt.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text('Import Skill',
+      title: Text(AppTranslations.ui('Import Skill'),
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: SingleChildScrollView(
         child: Column(
@@ -561,7 +563,7 @@ Future<void> _showUrlPreview(BuildContext context, String content,
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: Dt.accent),
           onPressed: () => Get.back(result: true),
-          child: const Text('Import'),
+          child: Text(AppTranslations.ui('Import')),
         ),
       ],
     ),
@@ -605,7 +607,7 @@ Future<void> _showImportPreview(BuildContext context, String content,
     AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Dt.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text('Import Skill',
+      title: Text(AppTranslations.ui('Import Skill'),
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       content: SingleChildScrollView(
         child: Column(
@@ -680,7 +682,7 @@ Future<void> _showImportPreview(BuildContext context, String content,
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: Dt.accent),
           onPressed: () => Get.back(result: true),
-          child: const Text('Import'),
+          child: Text(AppTranslations.ui('Import')),
         ),
       ],
     ),
@@ -750,7 +752,7 @@ void showSkillPreview(BuildContext context, bool isDark, SkillModel skill) {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: const Text('Close')),
+        TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Close'))),
       ],
     ),
   );
@@ -761,7 +763,7 @@ void confirmDeleteSkill(BuildContext context, bool isDark, SkillModel skill) {
     AlertDialog(
       backgroundColor: isDark ? Dt.cardDark : Dt.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text('Delete skill?',
+      title: Text(AppTranslations.ui('Delete skill?'),
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       content: Text('Delete "${skill.name}"? This cannot be undone.',
           style: GoogleFonts.plusJakartaSans(fontSize: 13)),
@@ -774,7 +776,7 @@ void confirmDeleteSkill(BuildContext context, bool isDark, SkillModel skill) {
             Get.back();
             Get.find<SkillRegistryService>().delete(skill.id);
           },
-          child: const Text('Delete'),
+          child: Text(AppTranslations.ui('Delete')),
         ),
       ],
     ),
@@ -850,7 +852,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
           backgroundColor: widget.isDark ? Dt.cardDark : Dt.card,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text('Import Skill',
+          title: Text(AppTranslations.ui('Import Skill'),
               style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
           content: SingleChildScrollView(
             child: Column(
@@ -902,7 +904,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Dt.accent),
               onPressed: () => Get.back(result: true),
-              child: const Text('Import'),
+              child: Text(AppTranslations.ui('Import')),
             ),
           ],
         ),
@@ -954,11 +956,11 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Browse Anthropic skills',
+                  Text(AppTranslations.ui('Browse Anthropic skills'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 16, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 2),
-                  Text('anthropics/skills — flat list, no search',
+                  Text(AppTranslations.ui('anthropics/skills — flat list, no search'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           color: Theme.of(context).hintColor,
@@ -1010,7 +1012,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
                       const Icon(LucideIcons.alertTriangle,
                           size: 32, color: AppColors.warning),
                       const SizedBox(height: 12),
-                      Text('Failed to load',
+                      Text(AppTranslations.ui('Failed to load'),
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 14, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
@@ -1030,7 +1032,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
                       if (_error != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
-                          child: Text('Showing cached list if available.',
+                          child: Text(AppTranslations.ui('Showing cached list if available.'),
                               style: GoogleFonts.plusJakartaSans(
                                   fontSize: 11,
                                   color: Theme.of(context).hintColor)),
@@ -1042,7 +1044,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
               final list = snap.data ?? [];
               if (list.isEmpty) {
                 return Center(
-                  child: Text('No skills found',
+                  child: Text(AppTranslations.ui('No skills found'),
                       style: GoogleFonts.plusJakartaSans(
                           color: Theme.of(context).hintColor)),
                 );
@@ -1098,7 +1100,7 @@ class GithubBrowseSheetState extends State<GithubBrowseSheet> {
                               minimumSize: const Size(0, 32),
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            child: Text('Import',
+                            child: Text(AppTranslations.ui('Import'),
                                 style: GoogleFonts.plusJakartaSans(
                                     fontSize: 12, fontWeight: FontWeight.w700)),
                           ),

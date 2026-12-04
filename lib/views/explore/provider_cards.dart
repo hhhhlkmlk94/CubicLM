@@ -14,6 +14,8 @@ import '../../theme/design_tokens.dart';
 import 'provider_dialogs.dart';
 import 'provider_theme.dart';
 
+
+import '../../core/app_translations.dart';
 /// Cloud provider cards, badges, model list tiles.
 /// Extracted from views/model_view.dart.
 
@@ -185,7 +187,7 @@ Widget buildProviderCard(BuildContext context, CloudProviderInfo provider) {
                         (cloudModels.searchByProvider[provider.id] ?? '')
                                 .isNotEmpty
                             ? IconButton(
-                                tooltip: 'Clear',
+                                tooltip: AppTranslations.ui('Clear'),
                                 onPressed: () {
                                   cloudModels.searchByProvider[provider.id] =
                                       '';
@@ -389,7 +391,7 @@ Widget buildProviderCard(BuildContext context, CloudProviderInfo provider) {
                                     context, cloudModels, provider),
                                 icon:
                                     const Icon(LucideIcons.keyRound, size: 20),
-                                tooltip: 'Edit API Key',
+                                tooltip: AppTranslations.ui('Edit API Key'),
                                 style: IconButton.styleFrom(
                                   backgroundColor: isDark
                                       ? Colors.white.withValues(alpha: 0.05)
@@ -404,7 +406,7 @@ Widget buildProviderCard(BuildContext context, CloudProviderInfo provider) {
                                       cloudModels.importModels(provider.id),
                                   icon: const Icon(LucideIcons.download,
                                       size: 20),
-                                  tooltip: 'Import from /models',
+                                  tooltip: AppTranslations.ui('Import from /models'),
                                   style: IconButton.styleFrom(
                                     backgroundColor: isDark
                                         ? Colors.white.withValues(alpha: 0.05)
@@ -437,7 +439,7 @@ Widget buildProviderCard(BuildContext context, CloudProviderInfo provider) {
                                               .cancelTesting(provider.id),
                                           icon: const Icon(LucideIcons.square,
                                               size: 18),
-                                          tooltip: 'Cancel testing',
+                                          tooltip: AppTranslations.ui('Cancel testing'),
                                           style: IconButton.styleFrom(
                                             backgroundColor: AppColors.error
                                                 .withValues(alpha: 0.12),
@@ -470,7 +472,7 @@ Widget buildProviderCard(BuildContext context, CloudProviderInfo provider) {
                                     cloudModels.refreshModels(provider.id),
                                 icon:
                                     const Icon(LucideIcons.refreshCw, size: 20),
-                                tooltip: 'Refresh Models',
+                                tooltip: AppTranslations.ui('Refresh Models'),
                                 style: IconButton.styleFrom(
                                   backgroundColor: isDark
                                       ? Colors.white.withValues(alpha: 0.05)

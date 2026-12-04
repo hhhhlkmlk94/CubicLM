@@ -15,6 +15,8 @@ import '../services/mcp/mcp_config.dart';
 import '../services/mcp/mcp_registry_service.dart';
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Add/edit bottom sheet for one MCP server. Shared entry point for
 /// server management (Explore list; Settings links here).
 class McpServerSheet extends StatefulWidget {
@@ -160,7 +162,7 @@ class _McpServerSheetState extends State<McpServerSheet> {
                   ),
                 ),
               ),
-              Text(editing ? 'Edit MCP server' : 'Add MCP server',
+              Text(editing ? AppTranslations.ui('Edit MCP server') : AppTranslations.ui('Add MCP server'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 17, fontWeight: FontWeight.w800)),
               const SizedBox(height: 16),
@@ -168,7 +170,7 @@ class _McpServerSheetState extends State<McpServerSheet> {
                   controller: _nameCtrl,
                   decoration: InputDecoration(
                       labelText: 'Server name',
-                      hintText: 'My MCP Server',
+                      hintText: AppTranslations.ui('My MCP Server'),
                       prefixIcon:
                           const Icon(LucideIcons.tag, size: 18),
                       border: OutlineInputBorder(
@@ -192,7 +194,7 @@ class _McpServerSheetState extends State<McpServerSheet> {
                   obscureText: _obscure,
                   decoration: InputDecoration(
                       labelText: 'Bearer token (optional)',
-                      hintText: 'Paste API key / token',
+                      hintText: AppTranslations.ui('Paste API key / token'),
                       prefixIcon:
                           const Icon(LucideIcons.keyRound, size: 18),
                       suffixIcon: IconButton(
@@ -207,7 +209,7 @@ class _McpServerSheetState extends State<McpServerSheet> {
                           borderRadius: BorderRadius.circular(12)),
                       isDense: true)),
               const SizedBox(height: 4),
-              Text('Token stored in secure storage, never in Hive.',
+              Text(AppTranslations.ui('Token stored in secure storage, never in Hive.'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       color: Theme.of(context).hintColor)),
@@ -225,7 +227,7 @@ class _McpServerSheetState extends State<McpServerSheet> {
                                     strokeWidth: 2,
                                     color: Colors.white))
                             : const Icon(LucideIcons.save, size: 16),
-                        label: Text(_saving ? 'Savingâ€¦' : 'Save',
+                        label: Text(_saving ? AppTranslations.ui('Savingâ€¦') : AppTranslations.ui('Save'),
                             style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700)),
@@ -243,7 +245,7 @@ class _McpServerSheetState extends State<McpServerSheet> {
                         ? null
                         : () => _save(andTest: true),
                     icon: const Icon(LucideIcons.activity, size: 16),
-                    label: Text(_testing ? 'Testingâ€¦' : 'Test',
+                    label: Text(_testing ? AppTranslations.ui('Testingâ€¦') : 'Test',
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w700)),

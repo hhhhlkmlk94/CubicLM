@@ -94,7 +94,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
         style: GoogleFonts.firaCode(fontSize: 11.5),
         decoration: InputDecoration(
           isDense: true,
-          hintText: 'Filter files…',
+          hintText: AppTranslations.ui('Filter files…'),
           prefixIcon: const Icon(LucideIcons.search, size: 13),
           suffixIcon: _fileFilter.isEmpty
               ? null
@@ -133,7 +133,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             icon: const Icon(LucideIcons.filePlus, size: 13),
-            label: const Text('New file', style: TextStyle(fontSize: 11)),
+            label: Text(AppTranslations.ui('New file'), style: TextStyle(fontSize: 11)),
             onPressed: controller.projectId.value == null
                 ? null
                 : () => _newFileDialog(context),
@@ -148,19 +148,19 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
     if (pid == null) return;
     final ctrl = TextEditingController();
     final path = await Get.dialog<String>(AlertDialog(
-      title: const Text('New file'),
+      title: Text(AppTranslations.ui('New file')),
       content: TextField(
         controller: ctrl,
         autofocus: true,
         style: GoogleFonts.firaCode(fontSize: 12),
-        decoration: const InputDecoration(
+        decoration: InputDecoration(
           hintText: 'src/components/Button.tsx',
-          helperText: 'Relative to the project root',
+          helperText: AppTranslations.ui('Relative to the project root'),
         ),
         onSubmitted: (v) => Get.back(result: v.trim()),
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           onPressed: () => Get.back(result: ctrl.text.trim()),
           child: const Text('Create'),
@@ -292,10 +292,10 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                       _deleteDialog(context, node.path);
                     }
                   },
-                  itemBuilder: (_) => const [
+                  itemBuilder: (_) => [
                     PopupMenuItem(
                         value: 'mention',
-                        child: Text('Mention in prompt',
+                        child: Text(AppTranslations.ui('Mention in prompt'),
                             style: TextStyle(fontSize: 13))),
                     PopupMenuItem(
                         value: 'rename',
@@ -303,7 +303,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                             style: TextStyle(fontSize: 13))),
                     PopupMenuItem(
                         value: 'delete',
-                        child: Text('Delete',
+                        child: Text(AppTranslations.ui('Delete'),
                             style: TextStyle(
                                 fontSize: 13, color: Colors.red))),
                   ],
@@ -322,17 +322,17 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
 
   Future<void> _deleteDialog(BuildContext context, String path) async {
     final ok = await Get.dialog<bool>(AlertDialog(
-      title: const Text('Delete file?'),
+      title: Text(AppTranslations.ui('Delete file?')),
       content: Text('"$path" will be removed.'),
       actions: [
         TextButton(
             onPressed: () => Get.back(result: false),
-            child: const Text('Cancel')),
+            child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           style:
               FilledButton.styleFrom(backgroundColor: AppColors.error),
           onPressed: () => Get.back(result: true),
-          child: const Text('Delete'),
+          child: Text(AppTranslations.ui('Delete')),
         ),
       ],
     ));
@@ -351,15 +351,15 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
   Future<void> _renameDialog(BuildContext context, String oldPath) async {
     final ctrl = TextEditingController(text: oldPath);
     final newPath = await Get.dialog<String>(AlertDialog(
-      title: const Text('Rename file'),
+      title: Text(AppTranslations.ui('Rename file')),
       content: TextField(
         controller: ctrl,
         style: GoogleFonts.firaCode(fontSize: 12),
-        decoration: const InputDecoration(hintText: 'relative/path'),
+        decoration: InputDecoration(hintText: AppTranslations.ui('relative/path')),
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
             onPressed: () => Get.back(result: ctrl.text.trim()),
             child: const Text('Rename')),
@@ -382,7 +382,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
       final path = controller.openFile.value ?? _openFile;
       if (path == null) {
         return Center(
-          child: Text('Select a file to view it.',
+          child: Text(AppTranslations.ui('Select a file to view it.'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 12.5, color: Theme.of(context).hintColor)),
         );
@@ -467,7 +467,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       onPressed: () => _cancelEdit(),
-                      child: const Text('Cancel',
+                      child: Text(AppTranslations.ui('Cancel'),
                           style: TextStyle(fontSize: 11)),
                     ),
                     FilledButton(
@@ -478,7 +478,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       onPressed: () => _saveEdit(pid, path),
-                      child: const Text('Save',
+                      child: Text(AppTranslations.ui('Save'),
                           style: TextStyle(fontSize: 11)),
                     ),
                   ] else ...[
@@ -490,7 +490,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                       ),
                       icon: const Icon(LucideIcons.pencil, size: 12),
                       label:
-                          const Text('Edit', style: TextStyle(fontSize: 11)),
+                          Text(AppTranslations.ui('Edit'), style: TextStyle(fontSize: 11)),
                       onPressed: rec.truncated
                           ? null
                           : () => _beginEdit(path, rec.text),
@@ -551,12 +551,12 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
     if (!_editing || !_editDirty) return true;
     final discard = await Get.dialog<bool>(
       AlertDialog(
-        title: const Text('Discard unsaved edits?'),
+        title: Text(AppTranslations.ui('Discard unsaved edits?')),
         content: Text('You have unsaved changes in "${_editPath ?? 'this file'}".'),
         actions: [
           TextButton(
               onPressed: () => Get.back(result: false),
-              child: const Text('Keep editing')),
+              child: Text(AppTranslations.ui('Keep editing'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Get.back(result: true),
@@ -746,7 +746,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
               children: [
                 const Icon(LucideIcons.fileDiff, size: 15, color: Dt.accent),
                 const SizedBox(width: 8),
-                Text('Changed files',
+                Text(AppTranslations.ui('Changed files'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 12.5, fontWeight: FontWeight.w800)),
                 const Spacer(),
@@ -761,7 +761,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                         onPressed: controller.running.value
                             ? null
                             : () => controller.undoAll(),
-                        child: const Text('Undo all',
+                        child: Text(AppTranslations.ui('Undo all'),
                             style: TextStyle(fontSize: 11.5)),
                       ),
                     if (files.isNotEmpty)
@@ -773,7 +773,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
                         onPressed: controller.running.value
                             ? null
                             : () => controller.acceptAll(),
-                        child: const Text('Accept all',
+                        child: Text(AppTranslations.ui('Accept all'),
                             style: TextStyle(fontSize: 11.5)),
                       ),
                     if (cpId != null)
@@ -793,12 +793,12 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
             ),
             const SizedBox(height: 8),
             if (files.isEmpty && cpId == null)
-              Text('No changes yet.',
+              Text(AppTranslations.ui('No changes yet.'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11.5,
                       color: Theme.of(context).hintColor))
             else if (files.isEmpty)
-              Text('Working tree matches the checkpoint baseline.',
+              Text(AppTranslations.ui('Working tree matches the checkpoint baseline.'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11.5,
                       color: Theme.of(context).hintColor)),
@@ -853,7 +853,7 @@ extension _AgentWorkspaceFiles on _AgentWorkspaceViewState {
             children: [
               TextButton.icon(
                 icon: const Icon(LucideIcons.maximize2, size: 13),
-                label: const Text('Full diff', style: TextStyle(fontSize: 12)),
+                label: Text(AppTranslations.ui('Full diff'), style: TextStyle(fontSize: 12)),
                 onPressed: () async {
                   final lines = await _computeDiff(controller, filePath);
                   if (!context.mounted) return;

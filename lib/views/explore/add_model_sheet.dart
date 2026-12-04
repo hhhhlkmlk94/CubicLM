@@ -7,6 +7,8 @@ import '../../controllers/model_controller.dart';
 import '../../core/colors.dart';
 import '../../theme/design_tokens.dart';
 
+
+import '../../core/app_translations.dart';
 /// Add-model-from-URL bottom sheet + field widgets.
 /// Extracted from views/model_view.dart (one responsibility per file).
 
@@ -203,7 +205,7 @@ class _AddModelUrlSheetState extends State<_AddModelUrlSheet> {
       size: widget.sizeController.text.isEmpty
           ? 'Unknown size'
           : widget.sizeController.text,
-      description: 'Added custom model via URL',
+      description: AppTranslations.ui('Added custom model via URL'),
       template: widget.templateController.text,
       isVision: widget.isVision.value,
     );
@@ -399,7 +401,7 @@ class _AddModelUrlSheetState extends State<_AddModelUrlSheet> {
                     }),
                     const SizedBox(height: 20),
 
-                    const _SectionLabel(label: 'MODEL INFO'),
+                    _SectionLabel(label: AppTranslations.ui('MODEL INFO')),
                     const SizedBox(height: 8),
                     _SheetTextField(
                       controller: widget.nameController,
@@ -418,7 +420,7 @@ class _AddModelUrlSheetState extends State<_AddModelUrlSheet> {
                     ),
                     const SizedBox(height: 20),
 
-                    const _SectionLabel(label: 'FILE SIZE'),
+                    _SectionLabel(label: AppTranslations.ui('FILE SIZE')),
                     const SizedBox(height: 8),
                     Row(
                       children: [
@@ -440,7 +442,7 @@ class _AddModelUrlSheetState extends State<_AddModelUrlSheet> {
                     ),
                     const SizedBox(height: 20),
 
-                    const _SectionLabel(label: 'CHAT TEMPLATE'),
+                    _SectionLabel(label: AppTranslations.ui('CHAT TEMPLATE')),
                     const SizedBox(height: 8),
                     _TemplateSelector(
                       controller: widget.templateController,

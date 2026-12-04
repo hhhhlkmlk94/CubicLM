@@ -17,6 +17,8 @@ import '../../utils/slide_deck.dart';
 import '../../utils/slide_palette.dart';
 import 'slide_canvas.dart';
 
+
+import '../../core/app_translations.dart';
 class SlidePresentView extends StatefulWidget {
   final List<Slide> slides;
   final SlideDeckTheme theme;
@@ -170,7 +172,7 @@ class _SlidePresentViewState extends State<SlidePresentView> {
                   ),
                   child: Row(children: [
                     IconButton(
-                      tooltip: 'Close',
+                      tooltip: AppTranslations.ui('Close'),
                       icon: const Icon(LucideIcons.x,
                           size: 20, color: Colors.white),
                       onPressed: () => Get.back(),

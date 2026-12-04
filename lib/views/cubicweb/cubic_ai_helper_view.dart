@@ -17,6 +17,8 @@ import '../../theme/design_tokens.dart';
 import '../../widgets/model_switcher_sheet.dart';
 import '../../widgets/site_favicon.dart';
 
+
+import '../../core/app_translations.dart';
 /// Full-screen route opened from the CubicWeb menu (and AI entry points).
 class CubicAiHelperView extends StatelessWidget {
   const CubicAiHelperView({super.key});
@@ -33,7 +35,7 @@ class CubicAiHelperView extends StatelessWidget {
         backgroundColor: isDark ? Dt.cardDark : Dt.card,
         leading: IconButton(
           icon: const Icon(LucideIcons.arrowLeft),
-          tooltip: 'Back to browser',
+          tooltip: AppTranslations.ui('Back to browser'),
           onPressed: () => Get.back(),
         ),
         title: Row(
@@ -69,13 +71,13 @@ class CubicAiHelperView extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(LucideIcons.refreshCw, size: 18),
-            tooltip: 'Refresh page context',
+            tooltip: AppTranslations.ui('Refresh page context'),
             onPressed: () => c.refreshContext(),
           ),
           Obx(() => IconButton(
                 icon: Icon(c.isBusy.value ? LucideIcons.square : LucideIcons.trash2,
                     size: 18),
-                tooltip: c.isBusy.value ? 'Stop generating' : 'New conversation',
+                tooltip: c.isBusy.value ? AppTranslations.ui('Stop generating') : AppTranslations.ui('New conversation'),
                 onPressed: () => c.isBusy.value ? c.stop() : c.clear(),
               )),
         ],
@@ -207,7 +209,7 @@ class _CubicAiHelperPanelState extends State<CubicAiHelperPanel> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    attached && title.isNotEmpty ? title : 'No page attached',
+                    attached && title.isNotEmpty ? title : AppTranslations.ui('No page attached'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.plusJakartaSans(
@@ -432,7 +434,7 @@ class _CubicAiHelperPanelState extends State<CubicAiHelperPanel> {
                         strokeWidth: 2, color: Dt.accent),
                   ),
                   const SizedBox(width: 8),
-                  Text('Thinking…',
+                  Text(AppTranslations.ui('Thinking…'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12, color: Theme.of(context).hintColor)),
                 ],
@@ -505,7 +507,7 @@ class _CubicAiHelperPanelState extends State<CubicAiHelperPanel> {
               onSubmitted: (_) => _submit(),
               style: GoogleFonts.plusJakartaSans(fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Ask about this page…',
+                hintText: AppTranslations.ui('Ask about this page…'),
                 hintStyle: GoogleFonts.plusJakartaSans(
                     fontSize: 13, color: Theme.of(context).hintColor),
                 border: OutlineInputBorder(

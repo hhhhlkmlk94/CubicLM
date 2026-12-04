@@ -6,6 +6,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import '../../controllers/translator_controller.dart';
 import 'translator_script_font.dart';
 
+
+import '../../core/app_translations.dart';
 /// Source text input + counter + paste/clear.
 class TranslatorInputCard extends StatelessWidget {
   final TranslatorController c;
@@ -49,7 +51,7 @@ class TranslatorInputCard extends StatelessWidget {
               // (InputDecoration.collapsed leaves focusedBorder null,
               // which falls back to the theme).
               decoration: InputDecoration(
-                hintText: 'Enter text to translate…',
+                hintText: AppTranslations.ui('Enter text to translate…'),
                 hintStyle: GoogleFonts.plusJakartaSans(
                     fontSize: 14, color: hint),
                 border: InputBorder.none,
@@ -76,7 +78,7 @@ class TranslatorInputCard extends StatelessWidget {
                       size: 17, color: hint),
                 ),
                 IconButton(
-                  tooltip: 'Clear',
+                  tooltip: AppTranslations.ui('Clear'),
                   onPressed: len == 0 ? null : c.clearAll,
                   icon: Icon(LucideIcons.x,
                       size: 17, color: hint),

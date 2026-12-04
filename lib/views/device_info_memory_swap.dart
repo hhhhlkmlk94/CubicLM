@@ -5,6 +5,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Memory tab: Swap/Zram card.
 /// Snapshot passed in as a plain map — fully static, never rebuilds on
 /// the sampling timer.
@@ -91,7 +93,7 @@ class SwapCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text('Swap/ Zram',
+                  child: Text(AppTranslations.ui('Swap/ Zram'),
                       style:
                           GoogleFonts.plusJakartaSans(
                               fontSize: 14,

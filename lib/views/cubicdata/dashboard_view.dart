@@ -16,6 +16,8 @@ import 'doc_view.dart';
 import 'hybrid_view.dart';
 import 'sheet_view.dart';
 
+
+import '../../core/app_translations.dart';
 class DataSheetDashboardView extends StatelessWidget {
   const DataSheetDashboardView({super.key});
 
@@ -97,9 +99,9 @@ class DataSheetDashboardView extends StatelessWidget {
                 _lockBar(context, 'Permanent',
                     locks[LockLevel.permanent] ?? 0, lockedTotal, Colors.red),
                 if (lockedTotal == 0)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 6),
-                    child: Text('No locked cells yet.',
+                    child: Text(AppTranslations.ui('No locked cells yet.'),
                         style: TextStyle(fontSize: 12)),
                   ),
               ]),
@@ -109,7 +111,7 @@ class DataSheetDashboardView extends StatelessWidget {
             const SizedBox(height: 8),
             if (recent.isEmpty)
               _card(context, isDark,
-                  const Text('Nothing here yet.', style: TextStyle(fontSize: 12)))
+                  Text(AppTranslations.ui('Nothing here yet.'), style: TextStyle(fontSize: 12)))
             else
               for (final f in recent.take(3))
                 _card(
@@ -140,7 +142,7 @@ class DataSheetDashboardView extends StatelessWidget {
             const SizedBox(height: 8),
             if (_c.clipboard.isEmpty)
               _card(context, isDark,
-                  const Text('Nothing copied yet.', style: TextStyle(fontSize: 12)))
+                  Text(AppTranslations.ui('Nothing copied yet.'), style: TextStyle(fontSize: 12)))
             else
               for (final cp in _c.clipboard.take(5))
                 _card(
@@ -180,7 +182,7 @@ class DataSheetDashboardView extends StatelessWidget {
             const SizedBox(height: 8),
             if (_c.activity.isEmpty)
               _card(context, isDark,
-                  const Text('No activity yet.', style: TextStyle(fontSize: 12)))
+                  Text(AppTranslations.ui('No activity yet.'), style: TextStyle(fontSize: 12)))
             else
               for (final a in _c.activity.take(15))
                 _card(

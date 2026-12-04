@@ -9,6 +9,8 @@ import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 import 'hub/hub_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// RAM card with ZRAM/Swap memory indicator.
 class DashRamCard extends StatelessWidget {
   const DashRamCard({super.key});
@@ -199,7 +201,7 @@ class DashRamCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Text('ZRAM / Swap',
+                    Text(AppTranslations.ui('ZRAM / Swap'),
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700)),

@@ -11,6 +11,8 @@ import '../services/hive_service.dart';
 import '../theme/design_tokens.dart';
 import '../widgets/image_viewer.dart';
 
+
+import '../core/app_translations.dart';
 class GalleryController extends GetxController {
   final HiveService _hive = Get.find<HiveService>();
   final items = <Map<dynamic, dynamic>>[].obs;
@@ -150,7 +152,7 @@ class _GalleryViewState extends State<GalleryView> {
           final hasItems = _ctrl.items.isNotEmpty;
           if (!hasItems) return const SizedBox.shrink();
           return IconButton(
-            tooltip: 'Clear all',
+            tooltip: AppTranslations.ui('Clear all'),
             onPressed: () => _confirmClearAll(context),
             icon: Icon(LucideIcons.trash2,
                 size: 18, color: AppColors.error.withValues(alpha: 0.7)),
@@ -266,7 +268,7 @@ class _GalleryViewState extends State<GalleryView> {
             backgroundColor: isDark ? Dt.cardDark : Colors.white,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            title: Text('Clear gallery?',
+            title: Text(AppTranslations.ui('Clear gallery?'),
                 style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
             content: Text(
               'Delete all generated images? Files will be removed from device storage. This cannot be undone.',
@@ -545,7 +547,7 @@ class _GalleryTile extends StatelessWidget {
                 ),
               ListTile(
                 leading: const Icon(LucideIcons.eye, size: 22, color: Dt.accent),
-                title: Text('View fullscreen',
+                title: Text(AppTranslations.ui('View fullscreen'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14, fontWeight: FontWeight.w600)),
                 onTap: () {
@@ -555,7 +557,7 @@ class _GalleryTile extends StatelessWidget {
               ),
               ListTile(
                 leading: const Icon(LucideIcons.share2, size: 22),
-                title: Text('Share image',
+                title: Text(AppTranslations.ui('Share image'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14, fontWeight: FontWeight.w600)),
                 onTap: () async {
@@ -566,7 +568,7 @@ class _GalleryTile extends StatelessWidget {
               ListTile(
                 leading: const Icon(LucideIcons.trash2,
                     size: 22, color: AppColors.error),
-                title: Text('Delete',
+                title: Text(AppTranslations.ui('Delete'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -608,7 +610,7 @@ class _GalleryTile extends StatelessWidget {
             backgroundColor: isDark ? Dt.cardDark : Colors.white,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            title: Text('Delete image?',
+            title: Text(AppTranslations.ui('Delete image?'),
                 style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
             content: Text(
               'Remove this image from gallery and delete the file?',

@@ -18,6 +18,8 @@ import '../slide_deck_view.dart';
 import '../terminal/terminal_view.dart';
 import '../translator_view.dart';
 
+
+import '../../core/app_translations.dart';
 /// Explore Toolkit tab cards.
 /// Extracted from views/model_view.dart (one responsibility per file).
 
@@ -45,14 +47,14 @@ List<_ToolSpec> _toolSpecs() => [
       ),
       _ToolSpec(
         icon: LucideIcons.bot,
-        title: 'Agent Workspace',
+        title: AppTranslations.ui('Agent Workspace'),
         description:
             'OpenCode / Claude-Code-class coding workspace for any imported project: chat with tool cards, real PTY terminal jailed to the folder, file editor, @-mentions, /commands, !shell escapes, AGENTS.md rules, checkpoints and per-file undo. Cloud or on-device.',
         open: () => const AgentWorkspaceView(),
       ),
       _ToolSpec(
         icon: LucideIcons.folderOpen,
-        title: 'CubicFiles Manager',
+        title: AppTranslations.ui('CubicFiles Manager'),
         description:
             'Full on-device file manager: browse internal storage, categories, bookmarks and recents, list/grid, sorting, hidden files, recursive search, multi-select copy/move/share/delete, new folder/file, rename, properties, ZIP compress & extract, open-with-system and storage stats.',
         open: () => const FileManagerView(),
@@ -66,35 +68,35 @@ List<_ToolSpec> _toolSpecs() => [
       ),
       _ToolSpec(
         icon: LucideIcons.package,
-        title: 'Runtime & Toolchains',
+        title: AppTranslations.ui('Runtime & Toolchains'),
         description:
             'Android: one core Ubuntu runtime plus Node, Python, Android/JVM, C/C++ and PHP bundles from the release channel. Desktop: the same stacks are detected on your PATH. Both feed the terminal and the agent shell.',
         open: () => const RuntimeSetupView(),
       ),
       _ToolSpec(
         icon: LucideIcons.swords,
-        title: 'Battle Arena',
+        title: AppTranslations.ui('Battle Arena'),
         description:
             'Race up to 4 cloud models on one prompt — same-time or one-by-one (on-device allowed). Live monitor ranks finish, speed and length, then declares an overall winner.',
         open: () => const BattleArenaView(),
       ),
       _ToolSpec(
         icon: LucideIcons.presentation,
-        title: 'Slide Maker',
+        title: AppTranslations.ui('Slide Maker'),
         description:
             'AI designs every slide from a topic — Docs / Slides / PDF views, freehand move + resize, manual photos, per-slide regen. Exports Markdown, PDF and web slides.',
         open: () => const SlideDeckView(),
       ),
       _ToolSpec(
         icon: LucideIcons.terminalSquare,
-        title: 'CubicWeb Builder',
+        title: AppTranslations.ui('CubicWeb Builder'),
         description:
             'Agent IDE: tell AI what to build — websites in any framework, live preview, console-error auto-fix, file explorer. Static + ESM runs on-device.',
         open: () => const AgentIdeView(),
       ),
       _ToolSpec(
         icon: LucideIcons.smartphone,
-        title: 'CubicApp Builder',
+        title: AppTranslations.ui('CubicApp Builder'),
         description:
             'Build Android apps with AI — pick a template, describe your app, export ZIP with GitHub Actions workflow. Push to GitHub for automatic APK build.',
         open: () => const CubicAppBuilderView(),
@@ -108,14 +110,14 @@ List<_ToolSpec> _toolSpecs() => [
       ),
       _ToolSpec(
         icon: LucideIcons.fileText,
-        title: 'CubicDocuments Converter',
+        title: AppTranslations.ui('CubicDocuments Converter'),
         description:
             'Organize, convert, edit, compress, protect, sign and summarize PDFs & Office documents — merge, split, rotate, Word/Excel/PowerPoint/JPG conversions, OCR, image extraction, AI summary and a full Automata Theory solver. File processing stays on-device; AI Summary uses your configured model.',
         open: () => const CubicDocumentsView(),
       ),
       _ToolSpec(
         icon: LucideIcons.globe,
-        title: 'CubicWeb Browser',
+        title: AppTranslations.ui('CubicWeb Browser'),
         description:
             'Private in-app browser: ads and trackers blocked from a built-in list, no history saved. Extract any page into chat for the local model.',
         open: () => const BrowserView(),

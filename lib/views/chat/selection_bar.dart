@@ -9,6 +9,8 @@ import '../../core/colors.dart';
 import '../../models/chat_message.dart';
 import '../../theme/design_tokens.dart';
 
+
+import '../../core/app_translations.dart';
 /// Message selection row + bar.
 /// Extracted from views/chat_view.dart.
 
@@ -63,7 +65,7 @@ Widget selectionBar(BuildContext context, bool isDark) {
                     fontWeight: FontWeight.w800, fontSize: 14)),
             const Spacer(),
             IconButton(
-              tooltip: 'Copy selected',
+              tooltip: AppTranslations.ui('Copy selected'),
               icon: const Icon(LucideIcons.copy, size: 20),
               onPressed: n == 0
                   ? null
@@ -71,13 +73,13 @@ Widget selectionBar(BuildContext context, bool isDark) {
                       ClipboardData(text: _c.selectedAsMarkdown())),
             ),
             IconButton(
-              tooltip: 'Share selected',
+              tooltip: AppTranslations.ui('Share selected'),
               icon: const Icon(LucideIcons.share2, size: 20),
               onPressed:
                   n == 0 ? null : () => Share.share(_c.selectedAsMarkdown()),
             ),
             IconButton(
-              tooltip: 'Delete selected',
+              tooltip: AppTranslations.ui('Delete selected'),
               icon: const Icon(LucideIcons.trash2,
                   size: 20, color: AppColors.error),
               onPressed: n == 0 ? null : () => _c.deleteSelected(),

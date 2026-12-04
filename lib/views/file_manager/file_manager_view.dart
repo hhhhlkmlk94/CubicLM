@@ -19,6 +19,8 @@ import '../../services/file_manager/fs_entry.dart';
 import '../../theme/design_tokens.dart';
 import '../../utils/app_snackbar.dart';
 
+
+import '../../core/app_translations.dart';
 class FileManagerView extends StatefulWidget {
   const FileManagerView({super.key});
 
@@ -148,12 +150,12 @@ class _FileManagerViewState extends State<FileManagerView> {
           actions: [
             if (!atHome) ...[
               IconButton(
-                tooltip: 'Search',
+                tooltip: AppTranslations.ui('Search'),
                 icon: const Icon(LucideIcons.search, size: 20),
                 onPressed: () => setState(() => _searchOpen = !_searchOpen),
               ),
               IconButton(
-                tooltip: c.viewMode.value == 'list' ? 'Grid view' : 'List view',
+                tooltip: c.viewMode.value == 'list' ? AppTranslations.ui('Grid view') : AppTranslations.ui('List view'),
                 icon: Icon(
                   c.viewMode.value == 'list'
                       ? Icons.grid_view_rounded
@@ -165,7 +167,7 @@ class _FileManagerViewState extends State<FileManagerView> {
               ),
               _sortMenu(),
               IconButton(
-                tooltip: c.showHidden.value ? 'Hide hidden files' : 'Show hidden files',
+                tooltip: c.showHidden.value ? AppTranslations.ui('Hide hidden files') : AppTranslations.ui('Show hidden files'),
                 icon: Icon(
                   c.showHidden.value
                       ? Icons.visibility_rounded
@@ -213,9 +215,9 @@ class _FileManagerViewState extends State<FileManagerView> {
                           child: TextField(
                             controller: _searchCtrl,
                             autofocus: true,
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               isDense: true,
-                              hintText: 'Search by name…',
+                              hintText: AppTranslations.ui('Search by name…'),
                               prefixIcon: Icon(LucideIcons.search, size: 16),
                             ),
                             onChanged: (v) {
@@ -229,7 +231,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                         ),
                         const SizedBox(width: 8),
                         FilterChip(
-                          label: const Text('All subfolders'),
+                          label: Text(AppTranslations.ui('All subfolders')),
                           selected: c.recursiveSearch.value,
                           onSelected: (v) {
                             c.recursiveSearch.value = v;
@@ -287,7 +289,7 @@ class _FileManagerViewState extends State<FileManagerView> {
         const PopupMenuDivider(),
         PopupMenuItem(
           value: 'toggle_dir',
-          child: Text(c.sortDesc.value ? 'Descending ↓' : 'Ascending ↑'),
+          child: Text(c.sortDesc.value ? AppTranslations.ui('Descending ↓') : AppTranslations.ui('Ascending ↑')),
         ),
       ],
     );
@@ -380,7 +382,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                 child: ListTile(
                   leading: const Icon(Icons.lock_open_rounded,
                       color: Colors.orange),
-                  title: const Text('All files access required'),
+                  title: Text(AppTranslations.ui('All files access required')),
                   subtitle: const Text(
                       'Android 11+ needs this to browse shared storage.'),
                   trailing: TextButton(
@@ -656,17 +658,17 @@ class _FileManagerViewState extends State<FileManagerView> {
       icon: const Icon(Icons.more_vert_rounded, size: 18),
       onSelected: (action) => _entryAction(action, e),
       itemBuilder: (_) => [
-        const PopupMenuItem(value: 'open', child: Text('Open')),
-        const PopupMenuItem(value: 'share', child: Text('Share')),
+        PopupMenuItem(value: 'open', child: Text(AppTranslations.ui('Open'))),
+        PopupMenuItem(value: 'share', child: Text(AppTranslations.ui('Share'))),
         const PopupMenuItem(value: 'rename', child: Text('Rename')),
-        const PopupMenuItem(value: 'copypath', child: Text('Copy path')),
+        PopupMenuItem(value: 'copypath', child: Text(AppTranslations.ui('Copy path'))),
         const PopupMenuItem(value: 'properties', child: Text('Properties')),
         if (!e.isDir && e.extension == 'zip')
-          const PopupMenuItem(value: 'extract', child: Text('Extract here')),
-        const PopupMenuItem(value: 'bookmark', child: Text('Toggle bookmark')),
-        const PopupMenuItem(
+          PopupMenuItem(value: 'extract', child: Text(AppTranslations.ui('Extract here'))),
+        PopupMenuItem(value: 'bookmark', child: Text(AppTranslations.ui('Toggle bookmark'))),
+        PopupMenuItem(
             value: 'delete',
-            child: Text('Delete', style: TextStyle(color: Colors.redAccent))),
+            child: Text(AppTranslations.ui('Delete'), style: TextStyle(color: Colors.redAccent))),
       ],
     );
   }
@@ -794,7 +796,7 @@ class _FileManagerViewState extends State<FileManagerView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () async {
               final result = await action(ctrl.text);
@@ -818,7 +820,7 @@ class _FileManagerViewState extends State<FileManagerView> {
         content: TextField(controller: ctrl, autofocus: true),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () async {
               final result = await c.renameEntry(e, ctrl.text);
@@ -840,15 +842,15 @@ class _FileManagerViewState extends State<FileManagerView> {
         title: Text(paths.length == 1
             ? 'Delete this item?'
             : 'Delete ${paths.length} items?'),
-        content: const Text('This permanently removes them from the device.'),
+        content: Text(AppTranslations.ui('This permanently removes them from the device.')),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: Text(AppTranslations.ui('Delete')),
           ),
         ],
       ),
@@ -890,7 +892,7 @@ class _FileManagerViewState extends State<FileManagerView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+              onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Close'))),
         ],
       ),
     );

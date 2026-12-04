@@ -71,7 +71,7 @@ extension ChatControllerVoice on ChatController {
 
   void _onTextChanged() {
     inputText.value = textController.text;
-    
+
     // LaTeX Preview logic
     _latexDebounce?.cancel();
     _latexDebounce = Timer(const Duration(milliseconds: 300), () {
@@ -140,9 +140,9 @@ extension ChatControllerVoice on ChatController {
             'Allow microphone access in system settings to use voice input.',
             snackPosition: SnackPosition.BOTTOM,
             duration: const Duration(seconds: 5),
-            mainButton: const TextButton(
+            mainButton: TextButton(
               onPressed: openAppSettings,
-              child: Text('Open settings'),
+              child: Text(AppTranslations.ui('Open settings')),
             ),
           );
           return;

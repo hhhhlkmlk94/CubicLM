@@ -18,7 +18,7 @@ extension _BrowserSheetsEngine on _BrowserViewState {
               alignment: Alignment.centerLeft,
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text('Search engine',
+                child: Text(AppTranslations.ui('Search engine'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 16, fontWeight: FontWeight.bold)),
               ),
@@ -68,7 +68,7 @@ extension _BrowserSheetsEngine on _BrowserViewState {
             const Divider(),
             ListTile(
               leading: const Icon(LucideIcons.plus),
-              title: const Text('Add Custom Engine'),
+              title: Text(AppTranslations.ui('Add Custom Engine')),
               onTap: () => _showAddEngineDialog(),
             ),
           ],
@@ -82,16 +82,16 @@ extension _BrowserSheetsEngine on _BrowserViewState {
     final templateCtrl = TextEditingController(text: 'https://search.com/search?q=%s');
     Get.dialog(
       AlertDialog(
-        title: const Text('Add Search Engine'),
+        title: Text(AppTranslations.ui('Add Search Engine')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Name')),
-            TextField(controller: templateCtrl, decoration: const InputDecoration(labelText: 'URL Template (%s for query)')),
+            TextField(controller: templateCtrl, decoration: InputDecoration(labelText: AppTranslations.ui('URL Template (%s for query)'))),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
           TextButton(
             onPressed: () {
               _settings.addCustomSearchEngine(nameCtrl.text, templateCtrl.text);

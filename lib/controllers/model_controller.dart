@@ -23,6 +23,8 @@ import '../models/ai_model.dart';
 import '../core/constants.dart';
 import 'settings_controller.dart';
 
+
+import '../core/app_translations.dart';
 part 'model_catalog.dart';
 part 'model_downloads.dart';
 part 'model_loading.dart';

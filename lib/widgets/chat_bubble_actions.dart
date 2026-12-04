@@ -35,7 +35,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
             if (widget.onEdit != null)
               _actionButton(
                 icon: Icons.edit_outlined,
-                tooltip: 'Edit',
+                tooltip: AppTranslations.ui('Edit'),
                 onTap: widget.onEdit!,
                 color: iconColor,
                 size: iconSize,
@@ -44,7 +44,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
               icon: widget.message.isPinned
                   ? Icons.push_pin_rounded
                   : Icons.push_pin_outlined,
-              tooltip: widget.message.isPinned ? 'Unpin from context' : 'Pin to context',
+              tooltip: widget.message.isPinned ? AppTranslations.ui('Unpin from context') : AppTranslations.ui('Pin to context'),
               onTap: () => Get.find<ChatController>().toggleMessagePin(widget.message),
               color: widget.message.isPinned ? AppColors.primary : iconColor,
               size: iconSize,
@@ -68,7 +68,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
             ),
             _actionButton(
               icon: Icons.ios_share_rounded,
-              tooltip: 'Share',
+              tooltip: AppTranslations.ui('Share'),
               onTap: () {
                 final text = widget.message.content.trim();
                 if (text.isNotEmpty) Share.share(text);
@@ -163,7 +163,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
             if (!isUser) _buildTtsButton(iconColor, iconSize),
             _actionButton(
               icon: Icons.ios_share_rounded,
-              tooltip: 'Share',
+              tooltip: AppTranslations.ui('Share'),
               onTap: () {
                 final text = widget.message.content.trim();
                 if (text.isNotEmpty) Share.share(text);
@@ -182,7 +182,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
             if (widget.onBranch != null)
               _actionButton(
                 icon: Icons.call_split_rounded,
-                tooltip: 'Branch in new chat',
+                tooltip: AppTranslations.ui('Branch in new chat'),
                 onTap: widget.onBranch!,
                 color: iconColor,
                 size: iconSize,
@@ -205,7 +205,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
               icon: widget.message.feedback == 'unhelpful'
                   ? Icons.thumb_down_rounded
                   : Icons.thumb_down_outlined,
-              tooltip: 'Not helpful',
+              tooltip: AppTranslations.ui('Not helpful'),
               onTap: () => Get.find<ChatController>()
                   .setFeedback(widget.message.id, 'unhelpful'),
               color: widget.message.feedback == 'unhelpful'
@@ -217,7 +217,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
               icon: widget.message.isPinned
                   ? Icons.push_pin_rounded
                   : Icons.push_pin_outlined,
-              tooltip: widget.message.isPinned ? 'Unpin from context' : 'Pin to context',
+              tooltip: widget.message.isPinned ? AppTranslations.ui('Unpin from context') : AppTranslations.ui('Pin to context'),
               onTap: () => Get.find<ChatController>().toggleMessagePin(widget.message),
               color: widget.message.isPinned ? AppColors.primary : iconColor,
               size: iconSize - 2,
@@ -268,7 +268,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
           children: [
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Text('Message History',
+              child: Text(AppTranslations.ui('Message History'),
                   style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.w800, fontSize: 16)),
             ),
@@ -380,7 +380,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
     if (!Get.isRegistered<TtsService>()) {
       return _actionButton(
         icon: Icons.volume_up_rounded,
-        tooltip: 'Read aloud',
+        tooltip: AppTranslations.ui('Read aloud'),
         onTap: () {
           if (Get.isRegistered<TtsService>()) {
             Get.find<TtsService>().speak(resolveSpeakText());
@@ -395,7 +395,7 @@ extension _ChatBubbleActions on _ChatBubbleState {
       final isSpeaking = tts.isSpeaking.value;
       return _actionButton(
         icon: isSpeaking ? Icons.stop_rounded : Icons.volume_up_rounded,
-        tooltip: isSpeaking ? 'Stop' : 'Read aloud',
+        tooltip: isSpeaking ? 'Stop' : AppTranslations.ui('Read aloud'),
         onTap: () => tts.speak(resolveSpeakText()),
         color: iconColor,
         size: iconSize,

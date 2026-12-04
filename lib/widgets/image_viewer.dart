@@ -7,6 +7,8 @@ import 'package:gal/gal.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+
+import '../core/app_translations.dart';
 class ImageViewer extends StatefulWidget {
   final Uint8List bytes;
 
@@ -76,8 +78,8 @@ class _ImageViewerState extends State<ImageViewer> {
       await Gal.putImageBytes(_bytes);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Image saved to gallery'),
+          SnackBar(
+            content: Text(AppTranslations.ui('Image saved to gallery')),
             duration: Duration(seconds: 2),
           ),
         );
@@ -185,7 +187,7 @@ class _ImageViewerState extends State<ImageViewer> {
                     const SizedBox(width: 24),
                     _ActionButton(
                       icon: Icons.share_rounded,
-                      label: 'Share',
+                      label: AppTranslations.ui('Share'),
                       isLoading: _isSharing,
                       onTap: _share,
                     ),

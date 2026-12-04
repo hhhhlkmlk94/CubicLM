@@ -136,14 +136,14 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
     try {
       final input = await Get.dialog<String>(
         AlertDialog(
-          title: const Text('Connect local dev server'),
+          title: Text(AppTranslations.ui('Connect local dev server')),
           content: TextField(
             controller: ctrl,
             autofocus: true,
             style: GoogleFonts.firaCode(fontSize: 12),
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'Loopback URL or port',
-              hintText: '5173 or http://localhost:5173',
+              hintText: AppTranslations.ui('5173 or http://localhost:5173'),
             ),
             onSubmitted: (v) => Get.back(result: v.trim()),
           ),
@@ -151,11 +151,11 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
             if (_customUrl != null)
               TextButton(
                 onPressed: () => Get.back(result: ''),
-                child: const Text('Use static'),
+                child: Text(AppTranslations.ui('Use static')),
               ),
             TextButton(
               onPressed: () => Get.back(),
-              child: const Text('Cancel'),
+              child: Text(AppTranslations.ui('Cancel')),
             ),
             FilledButton(
               onPressed: () => Get.back(result: ctrl.text.trim()),
@@ -218,7 +218,7 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
                 const SizedBox(height: 14),
                 OutlinedButton.icon(
                   icon: const Icon(LucideIcons.plug, size: 14),
-                  label: const Text('Connect localhost dev server',
+                  label: Text(AppTranslations.ui('Connect localhost dev server'),
                       style: TextStyle(fontSize: 12)),
                   onPressed: _promptDevServerUrl,
                 ),
@@ -253,7 +253,7 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
                 ),
               ),
               IconButton(
-                tooltip: 'Connect dev server port/URL',
+                tooltip: AppTranslations.ui('Connect dev server port/URL'),
                 icon: Icon(LucideIcons.plug,
                     size: 14, color: _customUrl != null ? Dt.accent : null),
                 onPressed: _promptDevServerUrl,
@@ -268,14 +268,14 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
                 constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
               ),
               IconButton(
-                tooltip: 'Open in browser',
+                tooltip: AppTranslations.ui('Open in browser'),
                 icon: const Icon(Icons.open_in_new_rounded, size: 16),
                 onPressed: _url == null ? null : _openExternal,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
               ),
               IconButton(
-                tooltip: 'Restart server',
+                tooltip: AppTranslations.ui('Restart server'),
                 icon: const Icon(Icons.restart_alt_rounded, size: 16),
                 onPressed: () async {
                   await _previewService?.stop();
@@ -322,7 +322,7 @@ class _AgentPreviewPaneState extends State<_AgentPreviewPane> {
                       setState(() => _consoleErrors.clear());
                       widget.onFixErrors!(joined);
                     },
-                    child: const Text('Fix with agent',
+                    child: Text(AppTranslations.ui('Fix with agent'),
                         style: TextStyle(fontSize: 11)),
                   ),
                 IconButton(

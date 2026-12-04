@@ -51,6 +51,8 @@ import '../services/memory_service.dart';
 import '../services/vector_service.dart';
 import '../utils/artifact_parser.dart';
 
+
+import '../core/app_translations.dart';
 part 'chat_controller_sessions.dart';
 part 'chat_controller_templates.dart';
 part 'chat_controller_messages.dart';

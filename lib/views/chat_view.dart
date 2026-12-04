@@ -32,6 +32,8 @@ import '../widgets/voice_overlay.dart';
 import '../core/colors.dart';
 import '../services/tts_service.dart';
 
+
+import '../core/app_translations.dart';
 /// Per-mounted-instance Scaffold key for [ChatView]. ChatView can exist
 /// twice in the tree at once (home IndexedStack + a pushed route) — a
 /// single shared GlobalKey then duplicates and corrupts the tree
@@ -197,7 +199,7 @@ class ChatView extends GetView<ChatController> {
                                 duration: const Duration(milliseconds: 200),
                                 curve: Curves.easeOutBack,
                                 child: Semantics(
-                                  label: 'Scroll to bottom',
+                                  label: AppTranslations.ui('Scroll to bottom'),
                                   button: true,
                                   child: FloatingActionButton.small(
                                     onPressed: controller.jumpToBottom,
@@ -376,7 +378,7 @@ class ChatView extends GetView<ChatController> {
           final iconColor = isDark ? AppColors.textPrimary : Dt.iconDefault;
           final muted = Theme.of(context).hintColor;
           return PopupMenuButton<String>(
-            tooltip: 'More options',
+            tooltip: AppTranslations.ui('More options'),
             icon: Icon(LucideIcons.moreVertical,
                 size: Dt.iconSize - 2, color: iconColor),
             onSelected: (v) {
@@ -390,7 +392,7 @@ class ChatView extends GetView<ChatController> {
                 value: 'arena',
                 child: Row(children: [
                   Icon(LucideIcons.gitCompare,
-                      size: 16, 
+                      size: 16,
                       color: controller.responseMode.value > 0 ? Theme.of(context).primaryColor : null),
                   const SizedBox(width: 10),
                   Text(
@@ -407,7 +409,7 @@ class ChatView extends GetView<ChatController> {
                   Icon(LucideIcons.search,
                       size: 16, color: hasSession ? null : muted),
                   const SizedBox(width: 10),
-                  Text('Find in chat',
+                  Text(AppTranslations.ui('Find in chat'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 14, color: hasSession ? null : muted)),
                 ]),
@@ -419,7 +421,7 @@ class ChatView extends GetView<ChatController> {
                   Icon(LucideIcons.share2,
                       size: 16, color: hasSession ? null : muted),
                   const SizedBox(width: 10),
-                  Text('Export chat',
+                  Text(AppTranslations.ui('Export chat'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 14, color: hasSession ? null : muted)),
                 ]),
@@ -436,7 +438,7 @@ class ChatView extends GetView<ChatController> {
                       color:
                           selecting ? Theme.of(context).primaryColor : (hasSession ? null : muted)),
                   const SizedBox(width: 10),
-                  Text(selecting ? 'Done selecting' : 'Select messages',
+                  Text(selecting ? AppTranslations.ui('Done selecting') : AppTranslations.ui('Select messages'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 14, color: hasSession ? null : muted)),
                 ]),
@@ -447,7 +449,7 @@ class ChatView extends GetView<ChatController> {
         Padding(
           padding: const EdgeInsets.only(right: 12),
           child: IconButton(
-              tooltip: 'New Chat',
+              tooltip: AppTranslations.ui('New Chat'),
               icon: Icon(LucideIcons.messageSquarePlus,
                   size: Dt.iconSize - 2,
                   color: isDark ? Theme.of(context).primaryColor : Theme.of(context).primaryColor),
@@ -500,7 +502,7 @@ class ChatView extends GetView<ChatController> {
                     final thought = controller.streamingThought.value;
                     final answer = controller.streamingAnswer.value;
                     final isThinking = controller.streamingIsThinking.value;
-                    
+
                     final hasThought = thought.trim().isNotEmpty;
                     final hasAnswer = hasPrintable(answer);
 

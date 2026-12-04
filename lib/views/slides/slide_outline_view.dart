@@ -7,6 +7,8 @@ import '../../core/colors.dart';
 import '../../theme/design_tokens.dart';
 import '../../utils/slide_deck.dart';
 
+
+import '../../core/app_translations.dart';
 class SlideOutlineView extends StatelessWidget {
   final SlideDeckController c = Get.find<SlideDeckController>();
 
@@ -55,7 +57,7 @@ class SlideOutlineView extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: c.generating.value ? null : c.generateFromOutline,
               icon: const Icon(LucideIcons.presentation),
-              label: const Text('Generate Full Deck'),
+              label: Text(AppTranslations.ui('Generate Full Deck')),
               style: FilledButton.styleFrom(
                 backgroundColor: Dt.accent,
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -166,12 +168,12 @@ class SlideOutlineView extends StatelessWidget {
     final titleCtrl = TextEditingController(text: item.title);
     final descCtrl = TextEditingController(text: item.description);
     final pointsCtrl = TextEditingController(text: item.keyPoints.join('\n'));
-    
+
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: isDark ? AppColors.surface : Colors.white,
-        title: const Text('Edit Slide Outline'),
+        title: Text(AppTranslations.ui('Edit Slide Outline')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -180,12 +182,12 @@ class SlideOutlineView extends StatelessWidget {
             TextField(
               controller: pointsCtrl,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Key Points (one per line)'),
+              decoration: InputDecoration(labelText: AppTranslations.ui('Key Points (one per line)')),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           TextButton(
             onPressed: () {
               c.outline[index] = SlideOutline(
@@ -196,7 +198,7 @@ class SlideOutlineView extends StatelessWidget {
               );
               Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(AppTranslations.ui('Save')),
           ),
         ],
       ),

@@ -6,6 +6,8 @@ import '../services/device_extra_service.dart';
 import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Connectivity tab: Bluetooth section (header + card).
 /// Three states: not present / off (settings button) / on (details).
 /// Static snapshot — plain params only, no rebuilds on the timer.
@@ -80,7 +82,7 @@ class BluetoothSection extends StatelessWidget {
                                 FontWeight.w700),
                   ),
                   child:
-                      const Text('Turn on Bluetooth'),
+                      Text(AppTranslations.ui('Turn on Bluetooth')),
                 ),
               ))
         else

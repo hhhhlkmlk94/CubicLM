@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+
+import '../core/app_translations.dart';
 /// Global search across CubicDevice Info: keyword → tab index.
 ///
 /// Tab order mirrors DeviceInfoView._tabs (keep in sync):
@@ -124,7 +126,7 @@ class DeviceInfoSearchDelegate extends SearchDelegate<int?> {
   List<Widget>? buildActions(BuildContext context) => [
         if (query.isNotEmpty)
           IconButton(
-            tooltip: 'Clear',
+            tooltip: AppTranslations.ui('Clear'),
             icon: const Icon(Icons.clear),
             onPressed: () => query = '',
           ),
@@ -148,8 +150,8 @@ class DeviceInfoSearchDelegate extends SearchDelegate<int?> {
   Widget _hitList(BuildContext context) {
     final hits = searchDeviceInfo(query);
     if (query.trim().isEmpty) {
-      return const Center(
-          child: Text('Search RAM, battery, sensors, tiers…'));
+      return Center(
+          child: Text(AppTranslations.ui('Search RAM, battery, sensors, tiers…')));
     }
     if (hits.isEmpty) {
       return Center(child: Text('No match for "$query".'));

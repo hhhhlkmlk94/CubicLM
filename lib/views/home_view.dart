@@ -17,6 +17,8 @@ import 'model_view.dart';
 import 'toolkit_view.dart';
 import 'app_settings_view.dart';
 
+
+import '../core/app_translations.dart';
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
 
@@ -227,7 +229,7 @@ class _HomeViewState extends State<HomeView> {
       child: Column(children: [
         const SizedBox(height: 24),
         Semantics(
-          label: 'Primary navigation',
+          label: AppTranslations.ui('Primary navigation'),
           child: Image.asset(
             'assets/icons/CubicLM.png',
             width: 40,
@@ -315,7 +317,7 @@ class _HomeViewState extends State<HomeView> {
             ),
             child: const Icon(Icons.add_rounded, color: AppColors.primary, size: 22),
           ),
-          tooltip: 'New Chat',
+          tooltip: AppTranslations.ui('New Chat'),
         ),
         const SizedBox(height: 24),
       ]),

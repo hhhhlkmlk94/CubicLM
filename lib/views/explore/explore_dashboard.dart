@@ -32,6 +32,8 @@ import '../device_info_view.dart';
 import 'add_model_sheet.dart';
 import 'local_model_card.dart';
 
+
+import '../../core/app_translations.dart';
 /// Dashboard page content hosted inside Explore (ModelView).
 class ExploreDashboard extends StatefulWidget {
   const ExploreDashboard({super.key});
@@ -470,7 +472,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text('Reading device memory…',
+                child: Text(AppTranslations.ui('Reading device memory…'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
@@ -562,7 +564,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Active Intelligence'),
+        title: Text(AppTranslations.ui('Active Intelligence')),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -599,7 +601,7 @@ class _ExploreDashboardState extends State<ExploreDashboard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),
@@ -782,7 +784,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                   onChanged: (v) =>
                       setState(() => _query = v.trim().toLowerCase()),
                   decoration: InputDecoration(
-                    hintText: 'Search downloaded models…',
+                    hintText: AppTranslations.ui('Search downloaded models…'),
                     prefixIcon:
                         const Icon(LucideIcons.search, size: 17),
                     suffixIcon: _query.isEmpty
@@ -826,7 +828,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                                 .withValues(alpha: 0.8)),
                       ),
                       child: IconButton(
-                        tooltip: 'Import from storage',
+                        tooltip: AppTranslations.ui('Import from storage'),
                         onPressed: busy
                             ? null
                             : () {
@@ -920,7 +922,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                             } catch (_) {}
                           },
                           icon: const Icon(LucideIcons.download, size: 17),
-                          label: Text('Download models',
+                          label: Text(AppTranslations.ui('Download models'),
                               style: GoogleFonts.plusJakartaSans(
                                   fontWeight: FontWeight.w700)),
                           style: FilledButton.styleFrom(
@@ -946,7 +948,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                               icon: const Icon(
                                   Icons.file_upload_outlined,
                                   size: 16),
-                              label: Text('Import from storage',
+                              label: Text(AppTranslations.ui('Import from storage'),
                                   style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700)),
@@ -975,7 +977,7 @@ class _DownloadedFrameState extends State<_DownloadedFrame> {
                               },
                               icon: const Icon(LucideIcons.link,
                                   size: 16),
-                              label: Text('Add model URL',
+                              label: Text(AppTranslations.ui('Add model URL'),
                                   style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700)),

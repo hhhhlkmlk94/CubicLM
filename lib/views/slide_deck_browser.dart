@@ -25,7 +25,7 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
             children: [
               Row(
                 children: [
-                  Text('Slide Sorter',
+                  Text(AppTranslations.ui('Slide Sorter'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 20, fontWeight: FontWeight.w800)),
                   const Spacer(),
@@ -103,11 +103,11 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Resize Deck'),
+        title: Text(AppTranslations.ui('Resize Deck')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Enter target slide count (AI will merge/split slides):'),
+            Text(AppTranslations.ui('Enter target slide count (AI will merge/split slides):')),
             TextField(
               controller: ctrl,
               keyboardType: TextInputType.number,
@@ -116,7 +116,7 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () {
               final count = int.tryParse(ctrl.text);
@@ -221,7 +221,7 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
               color: Theme.of(context).hintColor)),
       const Spacer(),
       IconButton(
-        tooltip: 'Present fullscreen',
+        tooltip: AppTranslations.ui('Present fullscreen'),
         icon: const Icon(LucideIcons.play, size: 18),
         onPressed: () => Get.to(() => SlidePresentView(
               slides: c.slides.toList(),
@@ -230,7 +230,7 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
             )),
       ),
       IconButton(
-        tooltip: 'Add blank slide',
+        tooltip: AppTranslations.ui('Add blank slide'),
         icon: const Icon(LucideIcons.plus, size: 18),
         onPressed: () {
           c.addBlank();
@@ -369,15 +369,15 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
                     color: Dt.accent)),
             if (s.speakerNotes.isNotEmpty) ...[
               const SizedBox(width: 6),
-              const Tooltip(
-                message: 'Has speaker notes',
+              Tooltip(
+                message: AppTranslations.ui('Has speaker notes'),
                 child: Icon(LucideIcons.mic, size: 12, color: Dt.accent),
               ),
             ],
             if (s.citations.isNotEmpty) ...[
               const SizedBox(width: 6),
-              const Tooltip(
-                message: 'Has citations',
+              Tooltip(
+                message: AppTranslations.ui('Has citations'),
                 child: Icon(LucideIcons.scroll, size: 12, color: Dt.accent),
               ),
             ],
@@ -397,13 +397,13 @@ extension _SlideDeckBrowser on _SlideDeckViewState {
               _miniBtn(context, LucideIcons.refreshCw, 'Regenerate this slide',
                   () => c.regenerateSlide(index)),
               PopupMenuButton<String>(
-                tooltip: 'Transform layout',
+                tooltip: AppTranslations.ui('Transform layout'),
                 icon: const Icon(LucideIcons.layout, size: 16, color: Dt.textSecondary),
                 onSelected: (v) => c.transformLayout(index, v),
                 itemBuilder: (_) => [
-                  const PopupMenuItem(value: 'cards', child: Text('Feature Cards')),
-                  const PopupMenuItem(value: 'gallery', child: Text('Image Gallery')),
-                  const PopupMenuItem(value: 'stats', child: Text('Key Stats')),
+                  PopupMenuItem(value: 'cards', child: Text(AppTranslations.ui('Feature Cards'))),
+                  PopupMenuItem(value: 'gallery', child: Text(AppTranslations.ui('Image Gallery'))),
+                  PopupMenuItem(value: 'stats', child: Text(AppTranslations.ui('Key Stats'))),
                   const PopupMenuItem(value: 'timeline', child: Text('Timeline')),
                 ],
               ),

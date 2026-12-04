@@ -15,7 +15,7 @@ extension ModelControllerSafety on ModelController {
     final ramLabel = DownloadService.formatWholeMb(availableBytes);
     final confirmed = await Get.dialog<bool>(
       AlertDialog(
-        title: const Text('Load anyway? (risky)'),
+        title: Text(AppTranslations.ui('Load anyway? (risky)')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,12 +34,12 @@ extension ModelControllerSafety on ModelController {
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.orange),
             onPressed: () => Get.back(result: true),
-            child: const Text('Load anyway'),
+            child: Text(AppTranslations.ui('Load anyway')),
           ),
         ],
       ),
@@ -134,7 +134,7 @@ extension ModelControllerSafety on ModelController {
 
     final result = await Get.dialog<ModelLoadAction>(
       AlertDialog(
-        title: const Text('Restart recommended'),
+        title: Text(AppTranslations.ui('Restart recommended')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +153,7 @@ extension ModelControllerSafety on ModelController {
         actions: [
           TextButton(
             onPressed: () => Get.back(result: ModelLoadAction.cancel),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           TextButton(
             onPressed: () async {
@@ -164,14 +164,14 @@ extension ModelControllerSafety on ModelController {
                 SystemNavigator.pop();
               }
             },
-            child: const Text('Restart app'),
+            child: Text(AppTranslations.ui('Restart app')),
           ),
           ElevatedButton(
             onPressed: () async {
               await _refreshAvailableRamGb();
               Get.back(result: ModelLoadAction.continueLoad);
             },
-            child: const Text('Load anyway'),
+            child: Text(AppTranslations.ui('Load anyway')),
           ),
         ],
       ),
@@ -203,7 +203,7 @@ extension ModelControllerSafety on ModelController {
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           ElevatedButton(
             onPressed: () => Get.back(result: true),

@@ -16,7 +16,7 @@ extension _AgentIdePanes on _AgentIdeViewState {
     final url = c.previewUrl.value;
     if (url == null || url.isEmpty) {
       return Center(
-        child: Text('Preview unavailable.',
+        child: Text(AppTranslations.ui('Preview unavailable.'),
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 13, color: Theme.of(context).hintColor)),
       );
@@ -164,8 +164,8 @@ extension _AgentIdePanes on _AgentIdeViewState {
                 child: TextField(
                   controller: _termCtrl,
                   style: GoogleFonts.firaCode(fontSize: 12, color: Colors.white70),
-                  decoration: const InputDecoration(
-                    hintText: 'Type command or response...',
+                  decoration: InputDecoration(
+                    hintText: AppTranslations.ui('Type command or response...'),
                     hintStyle: TextStyle(color: Colors.white24, fontSize: 11),
                     border: InputBorder.none,
                     isDense: true,
@@ -206,7 +206,7 @@ extension _AgentIdePanes on _AgentIdeViewState {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   const Icon(LucideIcons.image, size: 13, color: Dt.accent),
                   const SizedBox(width: 6),
-                  Text('Screenshot attached',
+                  Text(AppTranslations.ui('Screenshot attached'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 11, color: Dt.accent)),
                   const SizedBox(width: 6),
@@ -226,7 +226,7 @@ extension _AgentIdePanes on _AgentIdeViewState {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(status ?? 'Working…',
+            child: Text(status ?? AppTranslations.ui('Working…'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -254,7 +254,7 @@ extension _AgentIdePanes on _AgentIdeViewState {
                 },
               )),
         ),
-        Text('Output appears here when the structure is complete.',
+        Text(AppTranslations.ui('Output appears here when the structure is complete.'),
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 11, color: const Color(0xFF8E8B85))),
       ]),

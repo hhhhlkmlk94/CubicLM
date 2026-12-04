@@ -30,6 +30,8 @@ import 'suggestion_chips.dart';
 import 'tool_steps_widget.dart';
 import '../views/chat/project_context_view.dart';
 
+
+import '../core/app_translations.dart';
 part 'chat_bubble_actions.dart';
 part 'chat_bubble_bars.dart';
 part 'chat_bubble_helpers.dart';

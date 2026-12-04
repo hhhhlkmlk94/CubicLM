@@ -24,6 +24,8 @@ import '../theme/design_tokens.dart';
 import '../widgets/app_ui.dart';
 import '../widgets/thinking_orb.dart';
 
+
+import '../core/app_translations.dart';
 /// Dedicated App Settings page — personalisation & about info.
 ///
 /// Split out of the main Config page: appearance (theme), typography
@@ -81,7 +83,7 @@ class AppSettingsView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Code Editor Comparison'),
+        title: Text(AppTranslations.ui('Code Editor Comparison')),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -99,7 +101,7 @@ class AppSettingsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),
@@ -146,15 +148,15 @@ class AppSettingsView extends GetView<SettingsController> {
         ),
         title: Text('settings_title'.tr,
             style: GoogleFonts.plusJakartaSans(
-                fontWeight: FontWeight.w800, 
-                fontSize: 24, 
+                fontWeight: FontWeight.w800,
+                fontSize: 24,
                 color: Theme.of(context).colorScheme.onSurface,
                 letterSpacing: -1)),
         toolbarHeight: 70,
         centerTitle: false,
         actions: [
           Obx(() => IconButton(
-                tooltip: 'Search settings',
+                tooltip: AppTranslations.ui('Search settings'),
                 icon: Icon(
                     controller.settingsSearching.value
                         ? LucideIcons.x
@@ -176,7 +178,7 @@ class AppSettingsView extends GetView<SettingsController> {
             onPressed: () => Get.to(() => const ProfileView()),
           ),
           IconButton(
-            tooltip: 'System logs',
+            tooltip: AppTranslations.ui('System logs'),
             icon: const Icon(LucideIcons.terminal, size: 20),
             onPressed: () => Get.to(() => const LogView()),
           ),
@@ -276,10 +278,10 @@ class AppSettingsView extends GetView<SettingsController> {
                       isDark,
                       leading: Icon(LucideIcons.volume2,
                           size: 20, color: Theme.of(context).primaryColor),
-                      title: 'Read aloud',
+                      title: AppTranslations.ui('Read aloud'),
                       subtitle: controller.readAloudEnabled.value
                           ? 'Tap speaker on assistant messages to hear them'
-                          : 'Text-to-speech is off',
+                          : AppTranslations.ui('Text-to-speech is off'),
                       value: controller.readAloudEnabled.value,
                       onChanged: (v) {
                         controller.setReadAloudEnabled(v);
@@ -320,7 +322,7 @@ class AppSettingsView extends GetView<SettingsController> {
                   const Spacer(),
                   IconButton(
                     icon: Icon(LucideIcons.info, size: 16, color: Theme.of(context).primaryColor),
-                    tooltip: 'Editor Information',
+                    tooltip: AppTranslations.ui('Editor Information'),
                     visualDensity: VisualDensity.compact,
                     onPressed: () => _showCodeEditorInfo(context),
                   ),
@@ -333,8 +335,8 @@ class AppSettingsView extends GetView<SettingsController> {
                       isDark,
                       leading: Icon(LucideIcons.layout,
                           size: 20, color: Theme.of(context).primaryColor),
-                      title: 'Canvas Split Editor',
-                      subtitle: 'Side-by-side code editor + live preview with auto-close',
+                      title: AppTranslations.ui('Canvas Split Editor'),
+                      subtitle: AppTranslations.ui('Side-by-side code editor + live preview with auto-close'),
                       trailing: controller.codeEditorType.value == 'split'
                           ? Icon(LucideIcons.check, size: 20, color: Theme.of(context).primaryColor)
                           : null,
@@ -345,8 +347,8 @@ class AppSettingsView extends GetView<SettingsController> {
                       isDark,
                       leading: Icon(LucideIcons.code,
                           size: 20, color: Theme.of(context).primaryColor),
-                      title: 'Lightweight Editor',
-                      subtitle: 'Plain TextField + line numbers (zero overhead)',
+                      title: AppTranslations.ui('Lightweight Editor'),
+                      subtitle: AppTranslations.ui('Plain TextField + line numbers (zero overhead)'),
                       trailing: controller.codeEditorType.value == 'plain'
                           ? Icon(LucideIcons.check, size: 20, color: Theme.of(context).primaryColor)
                           : null,
@@ -357,7 +359,7 @@ class AppSettingsView extends GetView<SettingsController> {
                       isDark,
                       leading: Icon(LucideIcons.clipboardPaste,
                           size: 20, color: Theme.of(context).primaryColor),
-                      title: 'Long-paste to file',
+                      title: AppTranslations.ui('Long-paste to file'),
                       subtitle: controller.longPasteToFile.value
                           ? 'Huge pastes attach as .md files'
                           : 'Huge pastes stay as text',
@@ -372,7 +374,7 @@ class AppSettingsView extends GetView<SettingsController> {
                     leading: Icon(LucideIcons.gauge,
                         size: 20,
                         color: Theme.of(context).primaryColor),
-                    title: 'Context window',
+                    title: AppTranslations.ui('Context window'),
                     subtitle: style == 'ring'
                         ? 'Ring badge in the chat header'
                         : style == 'composer'
@@ -394,7 +396,7 @@ class AppSettingsView extends GetView<SettingsController> {
                       leading: Icon(LucideIcons.globe,
                           size: 20,
                           color: Theme.of(context).primaryColor),
-                      title: 'Web access',
+                      title: AppTranslations.ui('Web access'),
                       subtitle: controller.showWebAccess.value
                           ? 'Visible in the composer'
                           : 'Hidden from the composer',
@@ -408,7 +410,7 @@ class AppSettingsView extends GetView<SettingsController> {
                       leading: Icon(LucideIcons.search,
                           size: 20,
                           color: Theme.of(context).primaryColor),
-                      title: 'Deep Search',
+                      title: AppTranslations.ui('Deep Search'),
                       subtitle: controller.showDeepSearch.value
                           ? 'Visible in the composer'
                           : 'Hidden from the composer',
@@ -422,7 +424,7 @@ class AppSettingsView extends GetView<SettingsController> {
                       leading: Icon(LucideIcons.video,
                           size: 20,
                           color: Theme.of(context).primaryColor),
-                      title: 'Live Vision',
+                      title: AppTranslations.ui('Live Vision'),
                       subtitle: controller.showLiveVision.value
                           ? 'Visible in the composer'
                           : 'Hidden from the composer',
@@ -436,7 +438,7 @@ class AppSettingsView extends GetView<SettingsController> {
                       leading: Icon(LucideIcons.sparkles,
                           size: 20,
                           color: Theme.of(context).primaryColor),
-                      title: 'Polish Prompt',
+                      title: AppTranslations.ui('Polish Prompt'),
                       subtitle: controller.showPolishPrompt.value
                           ? 'Visible in the composer'
                           : 'Hidden from the composer',
@@ -469,7 +471,7 @@ class AppSettingsView extends GetView<SettingsController> {
                   isDark,
                   leading: Icon(LucideIcons.listChecks,
                       size: 20, color: Theme.of(context).primaryColor),
-                  title: 'Recommended setup',
+                  title: AppTranslations.ui('Recommended setup'),
                   subtitle:
                       'Notifications, battery, runtime, keys — all optional',
                   trailing: const Icon(LucideIcons.chevronRight, size: 20),
@@ -484,7 +486,7 @@ class AppSettingsView extends GetView<SettingsController> {
                       isDark,
                       leading: Icon(LucideIcons.fingerprint,
                           size: 20, color: Theme.of(context).primaryColor),
-                      title: 'App Lock',
+                      title: AppTranslations.ui('App Lock'),
                       subtitle: !controller.biometricsAvailable.value
                           ? 'No biometric hardware detected on this device'
                           : !controller.hasEnrolledBiometrics.value
@@ -524,7 +526,7 @@ class AppSettingsView extends GetView<SettingsController> {
                     isDark,
                     leading: Icon(LucideIcons.scanFace,
                         size: 20, color: Theme.of(context).primaryColor),
-                    title: 'Biometric only',
+                    title: AppTranslations.ui('Biometric only'),
                     subtitle: controller.lockBiometricOnly.value
                         ? 'Device PIN will NOT unlock the app'
                         : 'Allow device PIN as fallback',
@@ -615,8 +617,8 @@ class AppSettingsView extends GetView<SettingsController> {
                   isDark,
                   leading: Icon(LucideIcons.arrowDownToLine,
                       size: 20, color: Theme.of(context).primaryColor),
-                  title: 'View Update',
-                  subtitle: 'Version, highlights & update settings',
+                  title: AppTranslations.ui('View Update'),
+                  subtitle: AppTranslations.ui('Version, highlights & update settings'),
                   trailing: Icon(LucideIcons.chevronRight,
                       size: 18, color: Theme.of(context).hintColor),
                   onTap: () => Get.toNamed(AppRoutes.update),
@@ -667,7 +669,7 @@ class AppSettingsView extends GetView<SettingsController> {
             controller: _searchCtrl,
             autofocus: true,
             decoration: InputDecoration(
-              hintText: 'Search settings…',
+              hintText: AppTranslations.ui('Search settings…'),
               prefixIcon:
                   const Icon(LucideIcons.search, size: 18),
               suffixIcon: IconButton(
@@ -762,112 +764,112 @@ class AppSettingsView extends GetView<SettingsController> {
             tab: 0,
             open: () => Get.toNamed(AppRoutes.personalization)),
         _SettingSearchEntry(
-            title: 'Chat response style',
+            title: AppTranslations.ui('Chat response style'),
             keywords: 'typing stream response style blurry instant animation',
             tab: 0,
             open: () => Get.to(() => const ChatResponseStylePickerView())),
-        const _SettingSearchEntry(
-            title: 'Theme mode', keywords: 'dark light system', tab: 0),
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Theme mode'), keywords: AppTranslations.ui('dark light system'), tab: 0),
         _SettingSearchEntry(
             title: 'Language',
             keywords: 'bangla english locale',
             tab: 0,
             open: () => Get.to(() => const LanguagePickerView())),
-        const _SettingSearchEntry(
-            title: 'Memory', keywords: 'long term recall facts', tab: 0),
-        const _SettingSearchEntry(
-            title: 'Read aloud',
+        _SettingSearchEntry(
+            title: 'Memory', keywords: AppTranslations.ui('long term recall facts'), tab: 0),
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Read aloud'),
             keywords: 'tts speech voice speaker',
             tab: 0),
-        const _SettingSearchEntry(
-            title: 'Thinking orbs', keywords: 'animation', tab: 0),
-        const _SettingSearchEntry(
-            title: 'Startup', keywords: 'autoload resume', tab: 0),
         _SettingSearchEntry(
-            title: 'App info',
+            title: AppTranslations.ui('Thinking orbs'), keywords: 'animation', tab: 0),
+        _SettingSearchEntry(
+            title: 'Startup', keywords: AppTranslations.ui('autoload resume'), tab: 0),
+        _SettingSearchEntry(
+            title: AppTranslations.ui('App info'),
             keywords: 'version about update',
             tab: 0,
             open: () => Get.toNamed(AppRoutes.update)),
-        const _SettingSearchEntry(
-            title: 'Node server',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Node server'),
             keywords: 'api openai endpoint start stop',
             tab: 1),
         const _SettingSearchEntry(
             title: 'API key',
             keywords: 'token bearer security auth',
             tab: 1),
-        const _SettingSearchEntry(
-            title: 'Recent requests',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Recent requests'),
             keywords: 'traffic log server calls',
             tab: 1),
         const _SettingSearchEntry(
             title: 'Hardware',
             keywords: 'device ram soc cpu gpu info',
             tab: 2),
-        const _SettingSearchEntry(
-            title: 'Inference mode',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Inference mode'),
             keywords: 'local cloud',
             tab: 2),
-        const _SettingSearchEntry(
-            title: 'System prompt',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('System prompt'),
             keywords: 'persona instructions',
             tab: 2),
-        const _SettingSearchEntry(
-            title: 'Skills', keywords: 'extensions prompts', tab: 2),
+        _SettingSearchEntry(
+            title: 'Skills', keywords: AppTranslations.ui('extensions prompts'), tab: 2),
         const _SettingSearchEntry(
             title: 'MCP server',
             keywords: 'tools remote model context protocol',
             tab: 2),
-        const _SettingSearchEntry(
-            title: 'Context size',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Context size'),
             keywords: 'context window memory tokens',
             tab: 3),
-        const _SettingSearchEntry(
-            title: 'Output tokens',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Output tokens'),
             keywords: 'max tokens length response',
             tab: 3),
         const _SettingSearchEntry(
             title: 'Temperature',
             keywords: 'sampling top-p top-k creativity',
             tab: 3),
-        const _SettingSearchEntry(
-            title: 'Image generation',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Image generation'),
             keywords: 'steps resolution size stable diffusion',
             tab: 3),
-        const _SettingSearchEntry(
-            title: 'Strict RAM guard',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Strict RAM guard'),
             keywords: 'memory safety load block',
             tab: 4),
-        const _SettingSearchEntry(
-            title: 'Developer tools',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Developer tools'),
             keywords: 'toolchain node python runtime install',
             tab: 4),
-        const _SettingSearchEntry(
-            title: 'Linux runtime',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Linux runtime'),
             keywords: 'ubuntu proot terminal history',
             tab: 4),
-        const _SettingSearchEntry(
-            title: 'Export chats',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Export chats'),
             keywords: 'backup json download',
             tab: 5),
-        const _SettingSearchEntry(
-            title: 'Import chats',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Import chats'),
             keywords: 'restore backup upload',
             tab: 5),
-        const _SettingSearchEntry(
-            title: 'Auto backup',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Auto backup'),
             keywords: 'automatic schedule',
             tab: 5),
-        const _SettingSearchEntry(
-            title: 'Export folder',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Export folder'),
             keywords: 'downloads directory location',
             tab: 5),
-        const _SettingSearchEntry(
-            title: 'Usage statistics',
+        _SettingSearchEntry(
+            title: AppTranslations.ui('Usage statistics'),
             keywords: 'stats count events',
             tab: 5),
         _SettingSearchEntry(
-            title: 'System logs',
+            title: AppTranslations.ui('System logs'),
             keywords: 'diagnostics errors crash debug health',
             tab: 5,
             open: () => Get.to(() => const LogView())),
@@ -1132,7 +1134,7 @@ class AppSettingsView extends GetView<SettingsController> {
     final picked = await showDialog<int>(
       context: context,
       builder: (dlgCtx) => SimpleDialog(
-        title: const Text('Re-lock after'),
+        title: Text(AppTranslations.ui('Re-lock after')),
         children: [
           for (final m in SettingsController.lockTimeoutOptions)
             SimpleDialogOption(
@@ -1296,13 +1298,13 @@ class AppSettingsView extends GetView<SettingsController> {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            Text('Context window display',
+            Text(AppTranslations.ui('Context window display'),
                 style: GoogleFonts.plusJakartaSans(
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             option('header', 'Chat header',
                 'Full bar below the header (default)', LucideIcons.panelTop),
-            option('composer', 'Text box',
+            option('composer', AppTranslations.ui('Text box'),
                 'Slim bar above the send button', LucideIcons.textCursorInput),
             option('ring', 'Ring badge',
                 'Tiny % circle in the header — tap for details',

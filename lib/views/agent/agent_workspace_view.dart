@@ -47,6 +47,8 @@ import '../chat/template_sheets.dart' show showAddToChatSheet;
 import 'agent_terminal_pane.dart';
 import 'diff_viewer.dart';
 
+
+import '../../core/app_translations.dart';
 part 'agent_workspace_chat.dart';
 part 'agent_workspace_files.dart';
 part 'agent_workspace_preview.dart';
@@ -174,12 +176,12 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
       final res = await Get.dialog<bool>(
         StatefulBuilder(
           builder: (ctx, setDialogState) => AlertDialog(
-            title: const Text('Deploy project'),
+            title: Text(AppTranslations.ui('Deploy project')),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Deploy current project files to a static host.'),
+                Text(AppTranslations.ui('Deploy current project files to a static host.')),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: provider,
@@ -200,7 +202,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     labelText: provider == 'netlify'
                         ? 'Netlify Personal Access Token'
                         : 'Vercel API Token',
-                    hintText: 'Enter personal access token',
+                    hintText: AppTranslations.ui('Enter personal access token'),
                   ),
                   obscureText: true,
                 ),
@@ -209,7 +211,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             actions: [
               TextButton(
                   onPressed: () => Get.back(result: false),
-                  child: const Text('Cancel')),
+                  child: Text(AppTranslations.ui('Cancel'))),
               FilledButton(
                 onPressed: () => Get.back(result: true),
                 style: FilledButton.styleFrom(backgroundColor: Dt.accent),
@@ -245,7 +247,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Agent Workspace',
+              Text(AppTranslations.ui('Agent Workspace'),
                   style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.w800)),
               Text(name,
@@ -259,7 +261,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
         actions: [
           if (canSplit)
             IconButton(
-              tooltip: _splitView ? 'Tab layout' : 'Split view (3 panes)',
+              tooltip: _splitView ? AppTranslations.ui('Tab layout') : AppTranslations.ui('Split view (3 panes)'),
               icon: Icon(
                 _splitView
                     ? Icons.web_asset_outlined
@@ -276,7 +278,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     : () => _openChatSwitcher(context, controller, _promptCtrl),
               )),
           Obx(() => IconButton(
-                tooltip: 'Deploy project',
+                tooltip: AppTranslations.ui('Deploy project'),
                 icon: const Icon(Icons.cloud_upload_outlined, size: 20),
                 onPressed: controller.projectId.value == null ||
                         controller.running.value
@@ -284,7 +286,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     : () => _showDeployDialog(context),
               )),
           Obx(() => IconButton(
-                tooltip: 'Export project ZIP',
+                tooltip: AppTranslations.ui('Export project ZIP'),
                 icon: const Icon(Icons.folder_zip_outlined, size: 20),
                 onPressed: controller.projectId.value == null ||
                         controller.running.value
@@ -665,7 +667,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   PopupMenuButton<String>(
                     padding: EdgeInsets.zero,
                     icon: const Icon(LucideIcons.moreVertical, size: 15),
-                    tooltip: 'Project actions',
+                    tooltip: AppTranslations.ui('Project actions'),
                     onSelected: (v) async {
                       if (v == 'rename') {
                         await _showRenameProjectDialog(context);
@@ -679,24 +681,24 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     },
                     itemBuilder: (_) => [
                       if (!isWide)
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: 'checkpoints',
-                          child: Text('Checkpoints & changes',
+                          child: Text(AppTranslations.ui('Checkpoints & changes'),
                               style: TextStyle(fontSize: 13)),
                         ),
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: 'rename',
-                        child: Text('Rename project',
+                        child: Text(AppTranslations.ui('Rename project'),
                             style: TextStyle(fontSize: 13)),
                       ),
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: 'fork',
-                        child: Text('Fork project',
+                        child: Text(AppTranslations.ui('Fork project'),
                             style: TextStyle(fontSize: 13)),
                       ),
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: 'delete',
-                        child: Text('Delete project',
+                        child: Text(AppTranslations.ui('Delete project'),
                             style: TextStyle(fontSize: 13, color: Colors.red)),
                       ),
                     ],
@@ -719,7 +721,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
               ),
               items: [
                 const DropdownMenuItem<String?>(
-                    value: null, child: Text('No project (Q&A only)')),
+                    value: null, child: Text(AppTranslations.ui('No project (Q&A only)'))),
                 for (final p in projects)
                   DropdownMenuItem<String?>(
                       value: p.id,
@@ -751,7 +753,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 8)),
                     icon: const Icon(Icons.folder_open_rounded, size: 15),
-                    label: const Text('Import', style: TextStyle(fontSize: 12)),
+                    label: Text(AppTranslations.ui('Import'), style: TextStyle(fontSize: 12)),
                     onPressed: controller.importing.value ||
                             controller.running.value
                         ? null
@@ -783,16 +785,16 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
       final ok = await Get.dialog<bool>(
         StatefulBuilder(
           builder: (ctx, setDialogState) => AlertDialog(
-            title: const Text('New workspace project'),
+            title: Text(AppTranslations.ui('New workspace project')),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: nameCtrl,
                   autofocus: true,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Project name',
-                    hintText: 'Leave blank for auto name',
+                    hintText: AppTranslations.ui('Leave blank for auto name'),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -800,16 +802,16 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                   initialValue: template,
                   isDense: true,
                   decoration: const InputDecoration(labelText: 'Template'),
-                  items: const [
+                  items: [
                     DropdownMenuItem(
                         value: 'Static HTML',
-                        child: Text('Static HTML / CSS / JS')),
+                        child: Text(AppTranslations.ui('Static HTML / CSS / JS'))),
                     DropdownMenuItem(
                         value: 'React ESM', child: Text('React ESM + Tailwind')),
                     DropdownMenuItem(
                         value: 'Flutter Web', child: Text('Flutter starter')),
                     DropdownMenuItem(
-                        value: 'Python', child: Text('Python script sandbox')),
+                        value: 'Python', child: Text(AppTranslations.ui('Python script sandbox'))),
                     DropdownMenuItem(
                         value: 'Node', child: Text('Node.js script sandbox')),
                   ],
@@ -822,7 +824,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             actions: [
               TextButton(
                   onPressed: () => Get.back(result: false),
-                  child: const Text('Cancel')),
+                  child: Text(AppTranslations.ui('Cancel'))),
               FilledButton(
                 onPressed: () => Get.back(result: true),
                 style: FilledButton.styleFrom(backgroundColor: Dt.accent),
@@ -852,7 +854,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
     try {
       final ok = await Get.dialog<bool>(
         AlertDialog(
-          title: const Text('Rename project'),
+          title: Text(AppTranslations.ui('Rename project')),
           content: TextField(
             controller: ctrl,
             autofocus: true,
@@ -861,7 +863,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
           actions: [
             TextButton(
                 onPressed: () => Get.back(result: false),
-                child: const Text('Cancel')),
+                child: Text(AppTranslations.ui('Cancel'))),
             FilledButton(
                 onPressed: () => Get.back(result: true),
                 child: const Text('Rename')),
@@ -879,17 +881,17 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
   Future<void> _showDeleteProjectDialog(BuildContext context) async {
     final ok = await Get.dialog<bool>(
       AlertDialog(
-        title: const Text('Delete project?'),
+        title: Text(AppTranslations.ui('Delete project?')),
         content: const Text(
             'All workspace files and checkpoints for this project will be deleted.'),
         actions: [
           TextButton(
               onPressed: () => Get.back(result: false),
-              child: const Text('Cancel')),
+              child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Get.back(result: true),
-            child: const Text('Delete'),
+            child: Text(AppTranslations.ui('Delete')),
           ),
         ],
       ),
@@ -946,7 +948,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
             ),
             const SizedBox(height: 6),
             if (list.isEmpty)
-              Text('None yet — one is saved before every agent run.',
+              Text(AppTranslations.ui('None yet — one is saved before every agent run.'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11, color: Theme.of(context).hintColor)),
             for (final cp in list.take(8))
@@ -977,7 +979,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                         : () => controller.restoreCheckpoint(cp.id),
                   ),
                   IconButton(
-                    tooltip: 'Delete',
+                    tooltip: AppTranslations.ui('Delete'),
                     icon: Icon(Icons.delete_outline_rounded,
                         size: 15, color: Colors.red.withValues(alpha: 0.8)),
                     onPressed: controller.running.value
@@ -1010,7 +1012,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
               children: [
                 const Icon(LucideIcons.activity, size: 15, color: Dt.accent),
                 const SizedBox(width: 8),
-                Text('File changes',
+                Text(AppTranslations.ui('File changes'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 12, fontWeight: FontWeight.w800)),
                 const Spacer(),

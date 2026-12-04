@@ -15,6 +15,8 @@ import '../services/inference_service.dart';
 import '../theme/design_tokens.dart';
 import 'model_switcher_widgets.dart';
 
+
+import '../core/app_translations.dart';
 class LocalModelList extends StatefulWidget {
   final ScrollController scrollController;
   final bool isDark;
@@ -52,8 +54,8 @@ class LocalModelListState extends State<LocalModelList> {
       if (entries.isEmpty) {
         return EmptyState(
           icon: Icons.download_rounded,
-          title: 'No models downloaded',
-          message: 'Download a model to chat on device.',
+          title: AppTranslations.ui('No models downloaded'),
+          message: AppTranslations.ui('Download a model to chat on device.'),
           actionLabel: 'Browse models',
           onAction: () {
             Navigator.pop(context);
@@ -90,7 +92,7 @@ class LocalModelListState extends State<LocalModelList> {
                     isDark ? AppColors.textPrimary : Dt.textPrimary,
               ),
               decoration: InputDecoration(
-                hintText: 'Search downloaded models…',
+                hintText: AppTranslations.ui('Search downloaded models…'),
                 hintStyle: GoogleFonts.plusJakartaSans(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -99,7 +101,7 @@ class LocalModelListState extends State<LocalModelList> {
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Clear',
+                        tooltip: AppTranslations.ui('Clear'),
                         onPressed: () => setState(() => _query = ''),
                         icon: const Icon(Icons.close_rounded, size: 17),
                       ),

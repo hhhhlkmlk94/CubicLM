@@ -40,7 +40,7 @@ extension _ChatBubbleBars on _ChatBubbleState {
             ),
             _menuTile(
               icon: Icons.ios_share_rounded,
-              label: 'Share',
+              label: AppTranslations.ui('Share'),
               isDark: isDark,
               onTap: () {
                 Navigator.pop(context);
@@ -51,7 +51,7 @@ extension _ChatBubbleBars on _ChatBubbleState {
             if (!isUser)
               _menuTile(
                 icon: Icons.volume_up_rounded,
-                label: 'Read aloud',
+                label: AppTranslations.ui('Read aloud'),
                 isDark: isDark,
                 onTap: () {
                   Navigator.pop(context);
@@ -83,7 +83,7 @@ extension _ChatBubbleBars on _ChatBubbleState {
             if (!isUser && widget.onBranch != null)
               _menuTile(
                 icon: Icons.call_split_rounded,
-                label: 'Branch in new chat',
+                label: AppTranslations.ui('Branch in new chat'),
                 isDark: isDark,
                 onTap: () {
                   Navigator.pop(context);
@@ -93,7 +93,7 @@ extension _ChatBubbleBars on _ChatBubbleState {
             if (widget.onDelete != null)
               _menuTile(
                 icon: Icons.delete_outline_rounded,
-                label: 'Delete message',
+                label: AppTranslations.ui('Delete message'),
                 isDark: isDark,
                 onTap: () {
                   Navigator.pop(context);
@@ -291,7 +291,7 @@ extension _ChatBubbleBars on _ChatBubbleState {
                   Icon(LucideIcons.sparkles, size: 12, color: Theme.of(context).primaryColor),
             ),
             const SizedBox(width: 6),
-            Text('Skills used',
+            Text(AppTranslations.ui('Skills used'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,

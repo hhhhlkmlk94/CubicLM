@@ -28,8 +28,8 @@ extension _AgentIdeSheets on _AgentIdeViewState {
             TextField(
               controller: ctrl,
               maxLines: 5,
-              decoration: const InputDecoration(
-                hintText: 'e.g. You are a senior React developer focused on performance...',
+              decoration: InputDecoration(
+                hintText: AppTranslations.ui('e.g. You are a senior React developer focused on performance...'),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -148,9 +148,9 @@ extension _AgentIdeSheets on _AgentIdeViewState {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Brand Identity', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800)),
+            Text(AppTranslations.ui('Brand Identity'), style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
-            const Text('Define your brand styles to keep the AI consistent.', style: TextStyle(color: Colors.grey)),
+            Text(AppTranslations.ui('Define your brand styles to keep the AI consistent.'), style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             TextField(
               controller: primaryCtrl,
@@ -178,7 +178,7 @@ extension _AgentIdeSheets on _AgentIdeViewState {
                   Get.back();
                   AppSnackbar.showTop('Brand Updated', 'AI will now follow these styles.');
                 },
-                child: const Text('Save Brand'),
+                child: Text(AppTranslations.ui('Save Brand')),
               ),
             ),
             const SizedBox(height: 16),

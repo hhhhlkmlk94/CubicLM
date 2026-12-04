@@ -17,6 +17,8 @@ import '../../theme/design_tokens.dart';
 import '../../utils/export_file.dart';
 import 'datasheet_home_view.dart';
 
+
+import '../../core/app_translations.dart';
 class DocEditorView extends StatefulWidget {
   final String fileId;
   const DocEditorView({super.key, required this.fileId});
@@ -208,7 +210,7 @@ class _DocEditorViewState extends State<DocEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: const Center(child: Text('File not found.')),
+          body: Center(child: Text(AppTranslations.ui('File not found.'))),
         );
       }
       final m = _metrics();
@@ -225,7 +227,7 @@ class _DocEditorViewState extends State<DocEditorView> {
               onPressed: () => _outlineSheet(f),
             ),
             IconButton(
-              tooltip: 'Export Markdown',
+              tooltip: AppTranslations.ui('Export Markdown'),
               icon: const Icon(LucideIcons.share, size: 20),
               onPressed: () {
                 final md = _toMarkdown(f);
@@ -244,7 +246,7 @@ class _DocEditorViewState extends State<DocEditorView> {
         body: Column(children: [
           Expanded(
             child: _blocks.isEmpty
-                ? const Center(child: Text('Empty document.'))
+                ? Center(child: Text(AppTranslations.ui('Empty document.')))
                 : ListView.builder(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 90),
@@ -479,7 +481,7 @@ class _DocEditorViewState extends State<DocEditorView> {
 
   Widget _slashMenu(SmartFile f, DocumentBlock b) {
     const templates = [
-      ('paragraph', 'Text', 'Just start writing', LucideIcons.text),
+      ('paragraph', 'Text', AppTranslations.ui('Just start writing'), LucideIcons.text),
       ('heading1', 'Heading 1', 'Big section heading', LucideIcons.heading1),
       ('heading2', 'Heading 2', 'Smaller heading', LucideIcons.heading2),
       ('bullet_list_item', 'Bullet', 'Bulleted list item', LucideIcons.list),
@@ -508,9 +510,9 @@ class _DocEditorViewState extends State<DocEditorView> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: Text('Insert block',
+            child: Text(AppTranslations.ui('Insert block'),
                 style:
                     TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
           ),
@@ -601,9 +603,9 @@ class _DocEditorViewState extends State<DocEditorView> {
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
           if (heads.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(16),
-              child: Text('No headings yet.'),
+              child: Text(AppTranslations.ui('No headings yet.')),
             ),
           for (final i in heads)
             ListTile(

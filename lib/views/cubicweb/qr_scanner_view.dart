@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:get/get.dart';
 
+
+import '../../core/app_translations.dart';
 class QrScannerView extends StatelessWidget {
   const QrScannerView({super.key});
 
@@ -9,7 +11,7 @@ class QrScannerView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scan QR Code'),
+        title: Text(AppTranslations.ui('Scan QR Code')),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),

@@ -24,6 +24,8 @@ import '../../utils/app_snackbar.dart';
 import '../agent/agent_workspace_view.dart';
 import '../terminal/terminal_view.dart';
 
+
+import '../../core/app_translations.dart';
 class RuntimeSetupView extends StatefulWidget {
   const RuntimeSetupView({super.key});
 
@@ -68,7 +70,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Rescan toolchains',
+            tooltip: AppTranslations.ui('Rescan toolchains'),
             icon: const Icon(LucideIcons.refreshCw, size: 18),
             onPressed: () async {
               await _installer.detectHost();
@@ -77,7 +79,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
             },
           ),
           IconButton(
-            tooltip: 'Bundle source (self-hosting)',
+            tooltip: AppTranslations.ui('Bundle source (self-hosting)'),
             icon: const Icon(LucideIcons.server, size: 18),
             onPressed: () => _editBaseUrl(context),
           ),
@@ -202,7 +204,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
         ),
         (
           icon: LucideIcons.packageCheck,
-          title: 'Core runtime',
+          title: AppTranslations.ui('Core runtime'),
           detail: core.state == ToolchainState.ready
               ? (hostCore != null && !Platform.isAndroid
                   ? 'Host shell detected — terminal + agent run in your '
@@ -217,7 +219,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
         if (!Platform.isAndroid && !kIsWeb)
           (
             icon: LucideIcons.terminal,
-            title: 'Toolchains on PATH',
+            title: AppTranslations.ui('Toolchains on PATH'),
             detail: hostCount == 0
                 ? 'None detected yet — tap Rescan after installing Node, '
                     'Python, a JDK, GCC or PHP'
@@ -507,7 +509,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
               else if (inFlight)
                 OutlinedButton.icon(
                   icon: const Icon(Icons.close_rounded, size: 14),
-                  label: const Text('Cancel'),
+                  label: Text(AppTranslations.ui('Cancel')),
                   onPressed: () => _installer.cancel(),
                 )
               else if (!s.available && runtimeSupported)
@@ -598,7 +600,7 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Bundle source'),
+        title: Text(AppTranslations.ui('Bundle source')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -620,11 +622,11 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Save'),
+            child: Text(AppTranslations.ui('Save')),
           ),
         ],
       ),
@@ -678,13 +680,13 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
           const SizedBox(height: 16),
           FilledButton.icon(
             icon: const Icon(LucideIcons.bot, size: 16),
-            label: const Text('Open Agent Workspace'),
+            label: Text(AppTranslations.ui('Open Agent Workspace')),
             onPressed: () => Get.to(() => const AgentWorkspaceView()),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             icon: const Icon(LucideIcons.terminal, size: 16),
-            label: const Text('Open Terminal'),
+            label: Text(AppTranslations.ui('Open Terminal')),
             onPressed: () => Get.to(() => const TerminalView()),
           ),
         ],
@@ -721,12 +723,12 @@ class _RuntimeSetupViewState extends State<RuntimeSetupView> {
             if (_step < 2)
               FilledButton(
                 onPressed: () => setState(() => _step++),
-                child: Text(_step == 0 ? 'Choose toolchains' : 'Finish'),
+                child: Text(_step == 0 ? AppTranslations.ui('Choose toolchains') : 'Finish'),
               )
             else
               FilledButton(
                 onPressed: () => Get.back(),
-                child: const Text('Close'),
+                child: Text(AppTranslations.ui('Close')),
               ),
           ],
         ),

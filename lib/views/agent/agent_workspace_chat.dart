@@ -400,7 +400,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
           Icon(Icons.save_outlined,
               size: 13, color: Colors.orange.withValues(alpha: 0.9)),
           const SizedBox(width: 8),
-          Text('Checkpoint saved — you can roll back from the sidebar.',
+          Text(AppTranslations.ui('Checkpoint saved — you can roll back from the sidebar.'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 11, color: Theme.of(context).hintColor)),
         ],
@@ -506,7 +506,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
               ),
             ),
             IconButton(
-              tooltip: 'Commit changes (auto message)',
+              tooltip: AppTranslations.ui('Commit changes (auto message)'),
               icon: const Icon(Icons.commit_rounded,
                   size: 18, color: Dt.accent),
               visualDensity: VisualDensity.compact,
@@ -518,7 +518,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
               onPressed: controller.running.value
                   ? null
                   : () => controller.acceptAll(),
-              child: const Text('Accept all'),
+              child: Text(AppTranslations.ui('Accept all')),
             ),
           ],
         ),
@@ -578,7 +578,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
                   border: Border.all(
                       color: AppColors.error.withValues(alpha: 0.3)),
                 ),
-                child: Text('Listening… speak now',
+                child: Text(AppTranslations.ui('Listening… speak now'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         color: AppColors.error,
@@ -616,7 +616,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
             children: [
               AppCircleButton(
                 icon: LucideIcons.plus,
-                tooltip: 'Add to prompt',
+                tooltip: AppTranslations.ui('Add to prompt'),
                 onTap: () {
                   if (!controller.running.value) {
                     showAddToChatSheet(
@@ -701,7 +701,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
                     if (micAvailable && !controller.running.value) ...[
                       AppCircleButton(
                         icon: LucideIcons.mic,
-                        tooltip: 'Voice input',
+                        tooltip: AppTranslations.ui('Voice input'),
                         iconColor: controller.isListening.value
                             ? AppColors.error
                             : null,
@@ -1010,7 +1010,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
             children: [
               ListTile(
                 leading: const Icon(Icons.add_comment_outlined),
-                title: const Text('New chat'),
+                title: Text(AppTranslations.ui('New chat')),
                 onTap: () {
                   Navigator.of(ctx).pop();
                   c.newChat();
@@ -1019,7 +1019,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
               ),
               const Divider(height: 8),
               if (list.isEmpty)
-                const ListTile(title: Text('No chats yet.')),
+                ListTile(title: Text(AppTranslations.ui('No chats yet.'))),
               for (final chat in list)
                 ListTile(
                   selected: chat.id == c.activeChatId.value,
@@ -1039,7 +1039,7 @@ extension _AgentWorkspaceChat on _AgentWorkspaceViewState {
                     style: GoogleFonts.plusJakartaSans(fontSize: 11),
                   ),
                   trailing: IconButton(
-                    tooltip: 'Delete chat',
+                    tooltip: AppTranslations.ui('Delete chat'),
                     icon: const Icon(Icons.delete_outline_rounded,
                         size: 18),
                     onPressed: () => c.deleteChat(chat.id),

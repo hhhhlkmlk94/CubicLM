@@ -6,6 +6,8 @@ import 'package:permission_handler/permission_handler.dart';
 import '../controllers/device_info_controller.dart';
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Device tab: Grant Permission button block.
 /// Visibility depends on [DeviceInfoController.extras], so the gate
 /// lives in a tiny Obx wrapping just this block (button + its spacing).
@@ -26,7 +28,7 @@ class DevicePermissionBlock extends StatelessWidget {
           'Allow phone state access in Settings to show SIM and network info.',
           mainButton: TextButton(
             onPressed: () => openAppSettings(),
-            child: const Text('Open Settings'),
+            child: Text(AppTranslations.ui('Open Settings')),
           ),
         );
       }
@@ -63,7 +65,7 @@ class DevicePermissionBlock extends StatelessWidget {
                     fontWeight: FontWeight.w700),
               ),
               child:
-                  const Text('Grant Permission'),
+                  Text(AppTranslations.ui('Grant Permission')),
             ),
           ),
           const SizedBox(height: 14),

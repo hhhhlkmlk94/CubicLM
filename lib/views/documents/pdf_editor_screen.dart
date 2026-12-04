@@ -14,6 +14,8 @@ import '../../utils/export_file.dart';
 import 'doc_catalog.dart';
 import 'documents_home_view.dart';
 
+
+import '../../core/app_translations.dart';
 const double _dpi = 120.0;
 
 class PdfEditorScreen extends StatefulWidget {
@@ -110,19 +112,19 @@ class _PdfEditorScreenState extends State<PdfEditorScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: DocInk.panel,
-        title: Text('Add text',
+        title: Text(AppTranslations.ui('Add text'),
             style: GoogleFonts.firaCode(fontSize: 13, color: DocInk.text)),
         content: TextField(
           controller: controller,
           autofocus: true,
           maxLines: 4,
           style: GoogleFonts.firaCode(fontSize: 12, color: DocInk.text),
-          decoration: const InputDecoration(hintText: 'Type text…'),
+          decoration: InputDecoration(hintText: AppTranslations.ui('Type text…')),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel')),
+              child: Text(AppTranslations.ui('Cancel'))),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
               child: const Text('Add')),
@@ -256,7 +258,7 @@ class _PdfEditorScreenState extends State<PdfEditorScreen> {
         actions: [
           if (_result != null)
             IconButton(
-              tooltip: 'Save output',
+              tooltip: AppTranslations.ui('Save output'),
               icon: const Icon(LucideIcons.download, size: 18),
               onPressed: () => ExportFile.saveBytes(
                 bytes: _result!,
@@ -365,7 +367,7 @@ class _PdfEditorScreenState extends State<PdfEditorScreen> {
                   },
               ),
               IconButton(
-                tooltip: 'Clear page',
+                tooltip: AppTranslations.ui('Clear page'),
                 icon: const Icon(LucideIcons.eraser, size: 17),
                 color: DocInk.text,
                 onPressed: () => setState(() {
@@ -374,7 +376,7 @@ class _PdfEditorScreenState extends State<PdfEditorScreen> {
                     }),
               ),
               IconButton(
-                tooltip: 'Save',
+                tooltip: AppTranslations.ui('Save'),
                 icon: const Icon(LucideIcons.check, size: 18),
                 color: DocInk.green,
                 onPressed: _save,

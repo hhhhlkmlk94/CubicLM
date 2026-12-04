@@ -26,12 +26,12 @@ extension _BrowserSheetsAi on _BrowserViewState {
           mainAxisSize: MainAxisSize.min,
           children: [
             _sheetHandle(),
-            Text('AI Theme Generator', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
+            Text(AppTranslations.ui('AI Theme Generator'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
             const SizedBox(height: 12),
             TextField(
               controller: ctrl,
-              decoration: const InputDecoration(
-                hintText: 'Describe a theme (e.g. Neon Cyberpunk)...',
+              decoration: InputDecoration(
+                hintText: AppTranslations.ui('Describe a theme (e.g. Neon Cyberpunk)...'),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -41,7 +41,7 @@ extension _BrowserSheetsAi on _BrowserViewState {
                 Get.back();
                 _generateAiTheme(ctrl.text);
               },
-              child: const Text('Generate Theme'),
+              child: Text(AppTranslations.ui('Generate Theme')),
             ),
             if (_settings.browserCustomTheme.isNotEmpty)
               TextButton(
@@ -49,7 +49,7 @@ extension _BrowserSheetsAi on _BrowserViewState {
                   Get.back();
                   _settings.applyAiTheme({});
                 },
-                child: const Text('Reset Theme', style: TextStyle(color: Colors.red)),
+                child: Text(AppTranslations.ui('Reset Theme'), style: TextStyle(color: Colors.red)),
               ),
           ],
         ),

@@ -6,6 +6,8 @@ import '../theme/design_tokens.dart';
 import 'device_info_category_widgets.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// SoC tier ladder card (S → D) with your band ticked.
 /// Fully static — [tier] is a plain value.
 class CategoryLadderCard extends StatelessWidget {
@@ -23,7 +25,7 @@ class CategoryLadderCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text('SoC tier ladder',
+                Text(AppTranslations.ui('SoC tier ladder'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         fontWeight: FontWeight.w800)),

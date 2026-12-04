@@ -16,6 +16,8 @@ import '../../services/app_log_service.dart';
 import '../../theme/design_tokens.dart';
 import 'datasheet_home_view.dart';
 
+
+import '../../core/app_translations.dart';
 class HybridEditorView extends StatefulWidget {
   final String fileId;
   const HybridEditorView({super.key, required this.fileId});
@@ -130,7 +132,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
     final confirmCtrl = TextEditingController();
     var copied = false;
     Get.dialog(AlertDialog(
-      title: const Text('Delete block?',
+      title: Text(AppTranslations.ui('Delete block?'),
           style: TextStyle(color: Colors.red)),
       content: StatefulBuilder(
         builder: (ctx, setState) => Column(
@@ -143,7 +145,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                     style: const TextStyle(fontSize: 13)),
               ),
               IconButton(
-                tooltip: 'Copy title',
+                tooltip: AppTranslations.ui('Copy title'),
                 icon: Icon(
                     copied ? LucideIcons.check : LucideIcons.copy,
                     size: 15,
@@ -175,7 +177,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: confirmCtrl.text.trim() == b.title.trim()
@@ -193,7 +195,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                   snackPosition: SnackPosition.BOTTOM);
             }
           },
-          child: const Text('Delete'),
+          child: Text(AppTranslations.ui('Delete')),
         ),
       ],
     ));
@@ -217,9 +219,9 @@ class _HybridEditorViewState extends State<HybridEditorView> {
               const BorderRadius.vertical(top: Radius.circular(16)),
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(12),
-            child: Text('Append component',
+            child: Text(AppTranslations.ui('Append component'),
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -256,7 +258,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       if (f == null) {
         return Scaffold(
           appBar: AppBar(),
-          body: const Center(child: Text('File not found.')),
+          body: Center(child: Text(AppTranslations.ui('File not found.'))),
         );
       }
       return Scaffold(
@@ -288,12 +290,12 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                         const Icon(LucideIcons.layoutGrid,
                             size: 44, color: Colors.grey),
                         const SizedBox(height: 12),
-                        const Text('Empty canvas.'),
+                        Text(AppTranslations.ui('Empty canvas.')),
                         const SizedBox(height: 12),
                         FilledButton.icon(
                           onPressed: () => _appendMenu(f),
                           icon: const Icon(LucideIcons.plus, size: 16),
-                          label: const Text('Append component'),
+                          label: Text(AppTranslations.ui('Append component')),
                         ),
                       ],
                     ),
@@ -396,7 +398,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                 },
               ),
               IconButton(
-                tooltip: 'Paste from clipboard',
+                tooltip: AppTranslations.ui('Paste from clipboard'),
                 icon: const Icon(LucideIcons.clipboardPaste, size: 15),
                 onPressed: () async {
                   if (b.locked) return;
@@ -412,7 +414,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
               ),
             ],
             IconButton(
-              tooltip: 'Delete block',
+              tooltip: AppTranslations.ui('Delete block'),
               icon: const Icon(LucideIcons.trash2, size: 16),
               onPressed: () => _deleteBlock(f, b, index),
             ),
@@ -511,7 +513,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
           Row(children: [
             OutlinedButton.icon(
               icon: const Icon(LucideIcons.copy, size: 14),
-              label: const Text('Copy link'),
+              label: Text(AppTranslations.ui('Copy link')),
               onPressed: () {
                 if ((b.referenceUrl ?? '').isEmpty) return;
                 _copy(b.referenceUrl!, 'URL');
@@ -726,8 +728,8 @@ class _HybridEditorViewState extends State<HybridEditorView> {
         Expanded(
           child: TextField(
             controller: newCtrl,
-            decoration: const InputDecoration(
-              hintText: 'New item…',
+            decoration: InputDecoration(
+              hintText: AppTranslations.ui('New item…'),
               isDense: true,
             ),
             onSubmitted: (v) {
@@ -766,7 +768,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Prompt Frame template',
+        Text(AppTranslations.ui('Prompt Frame template'),
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 9,
                 fontWeight: FontWeight.w800,
@@ -828,7 +830,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
               icon: Icon(
                   copiedNow ? LucideIcons.check : LucideIcons.copy,
                   size: 12),
-              label: Text(copiedNow ? 'COPIED' : 'COPY FORMAT',
+              label: Text(copiedNow ? 'COPIED' : AppTranslations.ui('COPY FORMAT'),
                   style: const TextStyle(fontSize: 10)),
               onPressed: () {
                 _copy(rendered, 'Prompt',
@@ -859,18 +861,18 @@ class _HybridEditorViewState extends State<HybridEditorView> {
       return;
     }
     Get.dialog(AlertDialog(
-      title: const Text('Delete tab?'),
+      title: Text(AppTranslations.ui('Delete tab?')),
       content: Text(
           '"${tab.title.isEmpty ? 'Tab ${active + 1}' : tab.title}" and its content will be removed.'),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           onPressed: () {
             Get.back();
             remove();
           },
-          child: const Text('Delete'),
+          child: Text(AppTranslations.ui('Delete')),
         ),
       ],
     ));
@@ -913,7 +915,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
             ),
             if (tabs.isNotEmpty && active < tabs.length)
               IconButton(
-                tooltip: 'Delete active tab',
+                tooltip: AppTranslations.ui('Delete active tab'),
                 icon: const Icon(LucideIcons.trash2, size: 15),
                 onPressed: () =>
                     _deleteTab(f, b, tabs, active),
@@ -927,8 +929,8 @@ class _HybridEditorViewState extends State<HybridEditorView> {
                 _textOf('${tabs[active].id}|title', tabs[active].title),
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 12, fontWeight: FontWeight.w700),
-            decoration: const InputDecoration(
-              hintText: 'Tab title…',
+            decoration: InputDecoration(
+              hintText: AppTranslations.ui('Tab title…'),
               border: InputBorder.none,
               isDense: true,
               contentPadding: EdgeInsets.zero,
@@ -941,7 +943,7 @@ class _HybridEditorViewState extends State<HybridEditorView> {
           _plainArea(
             cacheKey: '${tabs[active].id}|content',
             initial: tabs[active].content,
-            hint: 'Tab content…',
+            hint: AppTranslations.ui('Tab content…'),
             readOnly: false,
             onChanged: (v) {
               tabs[active].content = v;

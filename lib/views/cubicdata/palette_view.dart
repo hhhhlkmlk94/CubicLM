@@ -20,6 +20,8 @@ import 'doc_view.dart';
 import 'hybrid_view.dart';
 import 'sheet_view.dart';
 
+
+import '../../core/app_translations.dart';
 class DataSheetPaletteView extends StatefulWidget {
   const DataSheetPaletteView({super.key});
 
@@ -47,8 +49,8 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
         title: TextField(
           controller: _query,
           autofocus: true,
-          decoration: const InputDecoration(
-            hintText: 'Search or type > for commands…',
+          decoration: InputDecoration(
+            hintText: AppTranslations.ui('Search or type > for commands…'),
             border: InputBorder.none,
             isDense: true,
           ),
@@ -141,15 +143,15 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
   }
 
   Widget _hints() {
-    return ListView(children: const [
+    return ListView(children: [
       ListTile(
         leading: Icon(LucideIcons.search, size: 18),
-        title: Text('Type to search files, cells, docs',
+        title: Text(AppTranslations.ui('Type to search files, cells, docs'),
             style: TextStyle(fontSize: 14)),
       ),
       ListTile(
         leading: Icon(LucideIcons.terminalSquare, size: 18),
-        title: Text('Type > for commands (new, backup, purge…)',
+        title: Text(AppTranslations.ui('Type > for commands (new, backup, purge…)'),
             style: TextStyle(fontSize: 14)),
       ),
     ]);
@@ -158,7 +160,7 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
   Widget _commands(String q) {
     final all = <({String title, String desc, VoidCallback run})>[
       (
-        title: 'New spreadsheet',
+        title: AppTranslations.ui('New spreadsheet'),
         desc: 'Create and open',
         run: () {
           final f = _c.createFile(WorkspaceType.spreadsheet,
@@ -168,7 +170,7 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
         },
       ),
       (
-        title: 'New document',
+        title: AppTranslations.ui('New document'),
         desc: 'Create and open',
         run: () {
           final f = _c.createFile(
@@ -178,7 +180,7 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
         },
       ),
       (
-        title: 'New hybrid canvas',
+        title: AppTranslations.ui('New hybrid canvas'),
         desc: 'Create and open',
         run: () {
           final f = _c.createFile(WorkspaceType.hybrid,
@@ -188,7 +190,7 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
         },
       ),
       (
-        title: 'Backup vault',
+        title: AppTranslations.ui('Backup vault'),
         desc: 'Export all data as JSON',
         run: () {
           Get.back();
@@ -202,7 +204,7 @@ class _DataSheetPaletteViewState extends State<DataSheetPaletteView> {
         },
       ),
       (
-        title: 'Purge trash',
+        title: AppTranslations.ui('Purge trash'),
         desc: 'Delete trashed items forever',
         run: () {
           _c.purgeTrash();

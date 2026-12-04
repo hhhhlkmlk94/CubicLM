@@ -12,6 +12,8 @@ import 'settings_controller.dart';
 import '../services/cloud_service.dart';
 import '../services/inference_service.dart';
 
+
+import '../core/app_translations.dart';
 /// Supplies a fresh snapshot of the active browser tab. Installed by the
 /// browser view when CubicAi Helper is opened / the split pane is built.
 typedef CubicPageProvider = Future<Map<String, String>?> Function();
@@ -167,7 +169,7 @@ class CubicAiHelperController extends GetxController {
       buf.writeln('\n\n[CURRENT BROWSER TAB]');
       if (pageTitle.value.isNotEmpty) buf.writeln('Title: ${pageTitle.value}');
       if (pageUrl.value.isNotEmpty) buf.writeln('URL: ${pageUrl.value}');
-      buf.writeln('Page content:');
+      buf.writeln(AppTranslations.ui('Page content:'));
       // Keep local inference responsive on small context windows while
       // letting API models use as much of the page as we captured.
       final limit = isCloud ? 24000 : 9000;

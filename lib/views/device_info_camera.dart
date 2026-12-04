@@ -8,6 +8,8 @@ import 'device_info_camera_header.dart';
 import 'device_info_camera_list_item.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Camera tab: one card per camera id (Back/Front/External) + the full
 /// Camera2 characteristics of the selected one. Everything is measured
 /// live — no permission needed (characteristics are never opened).
@@ -79,7 +81,7 @@ class _CameraBodyState extends State<_CameraBody> {
         padding:
             const EdgeInsets.fromLTRB(16, 4, 16, 32),
         children: [
-          Text('No cameras reported on this device.',
+          Text(AppTranslations.ui('No cameras reported on this device.'),
               style: GoogleFonts.plusJakartaSans(
                   color: Theme.of(context).hintColor)),
         ],

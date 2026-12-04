@@ -13,6 +13,8 @@ import '../shared/constants/platform_links.dart';
 import '../theme/design_tokens.dart';
 import 'update_settings_view.dart';
 
+
+import '../core/app_translations.dart';
 /// Update center status page (App Settings → App info → View Update).
 ///
 /// Centered layout: app icon → "CubicLM" → status line → current version
@@ -48,7 +50,7 @@ class UpdateView extends StatelessWidget {
               title: Text('Feedback',
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 15, fontWeight: FontWeight.w600)),
-              subtitle: Text('Report a bug or suggest a feature',
+              subtitle: Text(AppTranslations.ui('Report a bug or suggest a feature'),
                   style: GoogleFonts.plusJakartaSans(fontSize: 12)),
               onTap: () {
                 Navigator.pop(context);
@@ -57,10 +59,10 @@ class UpdateView extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(LucideIcons.shieldCheck, size: 22),
-              title: Text('Privacy Policy',
+              title: Text(AppTranslations.ui('Privacy Policy'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 15, fontWeight: FontWeight.w600)),
-              subtitle: Text('How CubicLM handles your data',
+              subtitle: Text(AppTranslations.ui('How CubicLM handles your data'),
                   style: GoogleFonts.plusJakartaSans(fontSize: 12)),
               onTap: () {
                 Navigator.pop(context);
@@ -81,7 +83,7 @@ class UpdateView extends StatelessWidget {
         backgroundColor: isDark ? AppColors.surface : Colors.white,
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text('Privacy Policy',
+        title: Text(AppTranslations.ui('Privacy Policy'),
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: SingleChildScrollView(
           child: Text(
@@ -102,7 +104,7 @@ class UpdateView extends StatelessWidget {
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),
@@ -119,7 +121,7 @@ class UpdateView extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         actions: [
           PopupMenuButton<String>(
-            tooltip: 'More options',
+            tooltip: AppTranslations.ui('More options'),
             icon: Icon(LucideIcons.moreVertical,
                 color: isDark ? AppColors.textPrimary : Dt.iconDefault),
             onSelected: (v) {
@@ -137,7 +139,7 @@ class UpdateView extends StatelessWidget {
                 child: Row(children: [
                   const Icon(LucideIcons.settings, size: 16),
                   const SizedBox(width: 10),
-                  Text('Update Settings',
+                  Text(AppTranslations.ui('Update Settings'),
                       style: GoogleFonts.plusJakartaSans(fontSize: 14)),
                 ]),
               ),
@@ -146,7 +148,7 @@ class UpdateView extends StatelessWidget {
                 child: Row(children: [
                   const Icon(LucideIcons.sparkles, size: 16),
                   const SizedBox(width: 10),
-                  Text("What's New",
+                  Text(AppTranslations.ui("What's New"),
                       style: GoogleFonts.plusJakartaSans(fontSize: 14)),
                 ]),
               ),
@@ -293,7 +295,7 @@ class UpdateView extends StatelessWidget {
                 child: ListTile(
                   leading: const Icon(LucideIcons.sparkles,
                       size: 22, color: Dt.accent),
-                  title: Text('Feature Highlights',
+                  title: Text(AppTranslations.ui('Feature Highlights'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 15, fontWeight: FontWeight.w700)),
                   subtitle: Text('See what\'s new in the changelog',
@@ -337,7 +339,7 @@ class UpdateView extends StatelessWidget {
                         ),
                       )
                     : const Icon(LucideIcons.refreshCw, size: 18),
-                label: Text(checking ? 'Checking…' : 'Check for updates'),
+                label: Text(checking ? AppTranslations.ui('Checking…') : AppTranslations.ui('Check for updates')),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Dt.accent,
                   disabledForegroundColor:

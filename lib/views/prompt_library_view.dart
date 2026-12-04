@@ -8,6 +8,8 @@ import '../controllers/chat_controller.dart';
 import '../core/colors.dart';
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Full-screen prompt library / explorer with categories, search, and custom prompts.
 class PromptLibraryView extends StatefulWidget {
   const PromptLibraryView({super.key});
@@ -102,7 +104,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
           icon: const Icon(LucideIcons.arrowLeft, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text('Prompt Library',
+        title: Text(AppTranslations.ui('Prompt Library'),
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
       ),
@@ -121,7 +123,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
               onChanged: (v) => setState(() => _query = v.toLowerCase()),
               style: GoogleFonts.plusJakartaSans(fontSize: 14),
               decoration: InputDecoration(
-                hintText: 'Search prompts...',
+                hintText: AppTranslations.ui('Search prompts...'),
                 prefixIcon: const Icon(LucideIcons.search, size: 18),
                 suffixIcon: _query.isNotEmpty
                     ? IconButton(
@@ -201,7 +203,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
               final items = _filtered();
               if (items.isEmpty) {
                 return Center(
-                  child: Text('No prompts found',
+                  child: Text(AppTranslations.ui('No prompts found'),
                       style: GoogleFonts.plusJakartaSans(
                           color: Dt.textSecondary, fontSize: 14)),
                 );
@@ -376,7 +378,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
       context: context,
       builder: (ctx) => StatefulBuilder(builder: (ctx, setDialogState) {
         return AlertDialog(
-          title: Text('Create Custom Prompt',
+          title: Text(AppTranslations.ui('Create Custom Prompt'),
               style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
           content: SingleChildScrollView(
             child: Column(
@@ -386,7 +388,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
                   controller: nameCtrl,
                   decoration: InputDecoration(
                     labelText: 'Name',
-                    hintText: 'e.g. Debug React Error',
+                    hintText: AppTranslations.ui('e.g. Debug React Error'),
                     filled: true,
                     fillColor: isDark
                         ? Colors.white.withValues(alpha: 0.05)
@@ -402,7 +404,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
                   maxLines: 4,
                   decoration: InputDecoration(
                     labelText: 'Prompt body',
-                    hintText: 'Enter your prompt template...',
+                    hintText: AppTranslations.ui('Enter your prompt template...'),
                     filled: true,
                     fillColor: isDark
                         ? Colors.white.withValues(alpha: 0.05)
@@ -441,7 +443,7 @@ class _PromptLibraryViewState extends State<PromptLibraryView> {
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel')),
+                child: Text(AppTranslations.ui('Cancel'))),
             FilledButton(
               onPressed: () {
                 if (nameCtrl.text.trim().isNotEmpty &&

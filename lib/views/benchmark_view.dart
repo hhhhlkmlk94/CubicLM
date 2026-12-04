@@ -14,6 +14,8 @@ import '../services/inference_service.dart';
 import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Live local-AI benchmark page (CubicDevice Info → Category →
 /// Benchmark). Warm-up (discarded) + 3 measured reps on the
 /// production inference path, with a live gauge, streaming preview,
@@ -72,7 +74,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),
@@ -326,7 +328,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
                     children: [
                       Row(
                         children: [
-                          Text('LIVE INFERENCE',
+                          Text(AppTranslations.ui('LIVE INFERENCE'),
                               style: GoogleFonts
                                   .plusJakartaSans(
                                       fontSize: 11,
@@ -425,7 +427,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
                     ),
                     const SizedBox(height: 6),
                     if (c.history.isEmpty)
-                      Text('No runs yet.',
+                      Text(AppTranslations.ui('No runs yet.'),
                           style: GoogleFonts
                               .plusJakartaSans(
                                   fontSize: 12,
@@ -506,7 +508,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
                   onPressed: () => _export(e),
                 ),
                 IconButton(
-                  tooltip: 'Delete',
+                  tooltip: AppTranslations.ui('Delete'),
                   icon: const Icon(
                       LucideIcons.trash2,
                       size: 17),
@@ -579,7 +581,7 @@ class _BenchmarkViewState extends State<BenchmarkView> {
         actions: [
           TextButton(
             onPressed: () => Get.back(),
-            child: const Text('Close'),
+            child: Text(AppTranslations.ui('Close')),
           ),
         ],
       )),

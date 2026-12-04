@@ -36,7 +36,7 @@ extension ModelControllerDownloads on ModelController {
           filename: file,
           url: '',
           size: _formatModelSize(file),
-          description: 'Imported from local storage',
+          description: AppTranslations.ui('Imported from local storage'),
           template: isLiteRt ? 'litert' : 'chatml',
           runtime: runtime,
           isImported: true,
@@ -108,7 +108,7 @@ extension ModelControllerDownloads on ModelController {
     }
     final expectedBytes = _declaredModelBytes(model);
     if (expectedBytes <= 0) return false;
-    // Relax threshold to 85% to comfortably accommodate HuggingFace decimal-scaled catalog sizes 
+    // Relax threshold to 85% to comfortably accommodate HuggingFace decimal-scaled catalog sizes
     // and rounded metadata sizes (e.g. 770.3MB listed as 0.8GB) while still blocking failed downloads.
     return fileBytes < (expectedBytes * 0.85).round();
   }

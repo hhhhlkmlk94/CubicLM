@@ -11,6 +11,8 @@ import '../services/download_service.dart';
 import '../services/storage_info_service.dart';
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Storage details (opens from the StorageStatusBar tap).
 /// MIUI-style breakdown, but every number is measured on-device:
 /// StatFs free/total, real .gguf footprint, app data + cache from disk.
@@ -148,7 +150,7 @@ class _StorageDetailsViewState extends State<StorageDetailsView> {
           icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Get.back(),
         ),
-        title: Text('Storage space',
+        title: Text(AppTranslations.ui('Storage space'),
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
       ),
@@ -210,7 +212,7 @@ class _StorageDetailsViewState extends State<StorageDetailsView> {
                                     MaterialTapTargetSize
                                         .shrinkWrap,
                               ),
-                              child: const Text('Clear'),
+                              child: Text(AppTranslations.ui('Clear')),
                             )),
                         _row(context, 'Other',
                             'System + other apps', d.otherBytes,

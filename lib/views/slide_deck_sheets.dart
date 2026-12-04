@@ -23,10 +23,10 @@ extension _SlideDeckSheets on _SlideDeckViewState {
                 indicatorColor: Dt.accent,
                 labelStyle:
                     GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800),
-                tabs: const [
-                  Tab(text: 'Slide Style'),
-                  Tab(text: 'Target Audience'),
-                  Tab(text: 'Visual Style'),
+                tabs: [
+                  Tab(text: AppTranslations.ui('Slide Style')),
+                  Tab(text: AppTranslations.ui('Target Audience')),
+                  Tab(text: AppTranslations.ui('Visual Style')),
                 ],
               ),
               SizedBox(
@@ -135,11 +135,11 @@ extension _SlideDeckSheets on _SlideDeckViewState {
                       fontSize: 14, fontWeight: FontWeight.w600),
                 ),
                 subtitle: file != null
-                    ? const Text('.pptx imports instantly; others feed the AI')
+                    ? Text(AppTranslations.ui('.pptx imports instantly; others feed the AI'))
                     : null,
                 trailing: file != null
                     ? IconButton(
-                        tooltip: 'Remove source',
+                        tooltip: AppTranslations.ui('Remove source'),
                         icon: const Icon(LucideIcons.x,
                             size: 18, color: AppColors.error),
                         onPressed: () => c.setSourceFile(null),
@@ -154,11 +154,11 @@ extension _SlideDeckSheets on _SlideDeckViewState {
                       ? Dt.accent
                       : Dt.textSecondary,
                 ),
-                title: Text('AI Research',
+                title: Text(AppTranslations.ui('AI Research'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14, fontWeight: FontWeight.w600)),
                 subtitle:
-                    const Text('Fetch live sources before generating'),
+                    Text(AppTranslations.ui('Fetch live sources before generating')),
                 value: c.useResearch.value,
                 activeThumbColor: Dt.accent,
                 onChanged: (v) => c.useResearch.value = v,
@@ -180,11 +180,11 @@ extension _SlideDeckSheets on _SlideDeckViewState {
                           fontSize: 14, fontWeight: FontWeight.w600),
                     )),
                 subtitle: c.inputImage.value != null
-                    ? const Text('AI will use this as visual reference')
+                    ? Text(AppTranslations.ui('AI will use this as visual reference'))
                     : null,
                 trailing: c.inputImage.value != null
                     ? IconButton(
-                        tooltip: 'Remove sketch',
+                        tooltip: AppTranslations.ui('Remove sketch'),
                         icon: const Icon(LucideIcons.x,
                             size: 18, color: AppColors.error),
                         onPressed: () => c.inputImage.value = null,
@@ -318,11 +318,11 @@ extension _SlideDeckSheets on _SlideDeckViewState {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Slide Deck Theme',
+            Text(AppTranslations.ui('Slide Deck Theme'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 16, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
-            Text('Instant — no AI re-generate, content untouched.',
+            Text(AppTranslations.ui('Instant — no AI re-generate, content untouched.'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 11.5, color: Theme.of(context).hintColor)),
             const SizedBox(height: 12),
@@ -336,7 +336,7 @@ extension _SlideDeckSheets on _SlideDeckViewState {
                   ],
                 )),
             const Divider(height: 24),
-            Text('Brand Kit',
+            Text(AppTranslations.ui('Brand Kit'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 14, fontWeight: FontWeight.bold)),
             const SizedBox(height: 12),
@@ -360,7 +360,7 @@ extension _SlideDeckSheets on _SlideDeckViewState {
                 TextButton.icon(
                   onPressed: _pickLogo,
                   icon: const Icon(LucideIcons.upload, size: 16),
-                  label: const Text('Upload Logo'),
+                  label: Text(AppTranslations.ui('Upload Logo')),
                 ),
                 if (c.theme.value.logoBytes != null)
                   IconButton(
@@ -391,13 +391,13 @@ extension _SlideDeckSheets on _SlideDeckViewState {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Translate Deck'),
+        title: Text(AppTranslations.ui('Translate Deck')),
         content: TextField(
           controller: ctrl,
-          decoration: const InputDecoration(hintText: 'Target language (e.g. Spanish, Bengali)'),
+          decoration: InputDecoration(hintText: AppTranslations.ui('Target language (e.g. Spanish, Bengali)')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () {
               if (ctrl.text.isNotEmpty) {
@@ -417,13 +417,13 @@ extension _SlideDeckSheets on _SlideDeckViewState {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Inject Live Data'),
+        title: Text(AppTranslations.ui('Inject Live Data')),
         content: TextField(
           controller: ctrl,
-          decoration: const InputDecoration(hintText: 'What to find? (e.g. Apple stock price)'),
+          decoration: InputDecoration(hintText: AppTranslations.ui('What to find? (e.g. Apple stock price)')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () {
               if (ctrl.text.isNotEmpty) {
@@ -443,13 +443,13 @@ extension _SlideDeckSheets on _SlideDeckViewState {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Generate from URL'),
+        title: Text(AppTranslations.ui('Generate from URL')),
         content: TextField(
           controller: ctrl,
           decoration: const InputDecoration(hintText: 'https://example.com/article'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () {
               if (ctrl.text.isNotEmpty) {

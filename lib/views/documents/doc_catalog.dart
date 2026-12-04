@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
+
+import '../../core/app_translations.dart';
 /// Termux/ANSI-inspired dark ink used throughout the converter workspace.
 abstract final class DocInk {
   static const bg = Color(0xFF0D1117);
@@ -74,7 +76,7 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'merge_pdf',
     title: 'Merge PDF',
-    description: 'Combine multiple PDFs into one unified document.',
+    description: AppTranslations.ui('Combine multiple PDFs into one unified document.'),
     icon: LucideIcons.gitMerge,
     category: DocCategory.organize,
     extensions: pdfOnly,
@@ -83,15 +85,15 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'split_pdf',
     title: 'Split PDF',
-    description: 'Extract pages or split into separate files.',
+    description: AppTranslations.ui('Extract pages or split into separate files.'),
     icon: LucideIcons.scissors,
     category: DocCategory.organize,
     extensions: pdfOnly,
   ),
   DocToolSpec(
     id: 'delete_pages',
-    title: 'Delete Pages',
-    description: 'Remove unwanted pages from your PDF.',
+    title: AppTranslations.ui('Delete Pages'),
+    description: AppTranslations.ui('Remove unwanted pages from your PDF.'),
     icon: LucideIcons.trash2,
     category: DocCategory.organize,
     extensions: pdfOnly,
@@ -99,63 +101,63 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'rotate_pdf',
     title: 'Rotate PDF',
-    description: 'Rotate your PDF pages permanently.',
+    description: AppTranslations.ui('Rotate your PDF pages permanently.'),
     icon: LucideIcons.rotateCw,
     category: DocCategory.organize,
     extensions: pdfOnly,
   ),
   DocToolSpec(
     id: 'word_to_pdf',
-    title: 'Word to PDF',
-    description: 'Convert DOCX, RTF and ODT documents to PDF.',
+    title: AppTranslations.ui('Word to PDF'),
+    description: AppTranslations.ui('Convert DOCX, RTF and ODT documents to PDF.'),
     icon: LucideIcons.fileText,
     category: DocCategory.convert,
     extensions: officeTypes,
   ),
   DocToolSpec(
     id: 'pdf_to_word',
-    title: 'PDF to Word',
-    description: 'Convert PDF to editable Word documents.',
+    title: AppTranslations.ui('PDF to Word'),
+    description: AppTranslations.ui('Convert PDF to editable Word documents.'),
     icon: LucideIcons.fileOutput,
     category: DocCategory.convert,
     extensions: pdfOnly,
   ),
   DocToolSpec(
     id: 'excel_to_pdf',
-    title: 'Excel to PDF',
-    description: 'Convert XLSX, ODS and CSV spreadsheets to PDF.',
+    title: AppTranslations.ui('Excel to PDF'),
+    description: AppTranslations.ui('Convert XLSX, ODS and CSV spreadsheets to PDF.'),
     icon: LucideIcons.table2,
     category: DocCategory.convert,
     extensions: sheetTypes,
   ),
   DocToolSpec(
     id: 'pdf_to_excel',
-    title: 'PDF to Excel',
-    description: 'Extract PDF text into an editable Excel grid (position-based columns).',
+    title: AppTranslations.ui('PDF to Excel'),
+    description: AppTranslations.ui('Extract PDF text into an editable Excel grid (position-based columns).'),
     icon: LucideIcons.table,
     category: DocCategory.convert,
     extensions: pdfOnly,
   ),
   DocToolSpec(
     id: 'ppt_to_pdf',
-    title: 'PowerPoint to PDF',
-    description: 'Convert PPTX and ODP slideshows to PDF.',
+    title: AppTranslations.ui('PowerPoint to PDF'),
+    description: AppTranslations.ui('Convert PPTX and ODP slideshows to PDF.'),
     icon: LucideIcons.presentation,
     category: DocCategory.convert,
     extensions: slideTypes,
   ),
   DocToolSpec(
     id: 'pdf_to_ppt',
-    title: 'PDF to Powerpoint',
-    description: 'Turn PDF pages into editable bullet slides.',
+    title: AppTranslations.ui('PDF to Powerpoint'),
+    description: AppTranslations.ui('Turn PDF pages into editable bullet slides.'),
     icon: LucideIcons.fileType2,
     category: DocCategory.convert,
     extensions: pdfOnly,
   ),
   DocToolSpec(
     id: 'jpg_to_pdf',
-    title: 'JPG to PDF',
-    description: 'Convert JPG, PNG, BMP, TIFF images to PDF.',
+    title: AppTranslations.ui('JPG to PDF'),
+    description: AppTranslations.ui('Convert JPG, PNG, BMP, TIFF images to PDF.'),
     icon: LucideIcons.image,
     category: DocCategory.convert,
     extensions: imageTypes,
@@ -163,24 +165,24 @@ const docTools = <DocToolSpec>[
   ),
   DocToolSpec(
     id: 'pdf_to_jpg',
-    title: 'PDF to JPG',
-    description: 'Convert PDF pages to images.',
+    title: AppTranslations.ui('PDF to JPG'),
+    description: AppTranslations.ui('Convert PDF pages to images.'),
     icon: LucideIcons.fileDown,
     category: DocCategory.convert,
     extensions: pdfOnly,
   ),
   DocToolSpec(
     id: 'extract_images',
-    title: 'Extract PDF Images',
-    description: 'Scrape all images from a PDF file.',
+    title: AppTranslations.ui('Extract PDF Images'),
+    description: AppTranslations.ui('Scrape all images from a PDF file.'),
     icon: LucideIcons.copy,
     category: DocCategory.convert,
     extensions: pdfOnly,
   ),
   DocToolSpec(
     id: 'openoffice_to_pdf',
-    title: 'OpenOffice to PDF',
-    description: 'Convert ODT, ODS, ODP to PDF.',
+    title: AppTranslations.ui('OpenOffice to PDF'),
+    description: AppTranslations.ui('Convert ODT, ODS, ODP to PDF.'),
     icon: LucideIcons.fileUp,
     category: DocCategory.convert,
     extensions: ['odt', 'ods', 'odp'],
@@ -188,7 +190,7 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'edit_pdf',
     title: 'Edit PDF',
-    description: 'Add text, shapes, and annotations to PDF.',
+    description: AppTranslations.ui('Add text, shapes, and annotations to PDF.'),
     icon: LucideIcons.pencil,
     category: DocCategory.edit,
     extensions: pdfOnly,
@@ -197,7 +199,7 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'ocr_pdf',
     title: 'OCR PDF',
-    description: 'Make scanned PDFs searchable and selectable (Android / iOS).',
+    description: AppTranslations.ui('Make scanned PDFs searchable and selectable (Android / iOS).'),
     icon: LucideIcons.scan,
     category: DocCategory.edit,
     extensions: pdfOnly,
@@ -205,7 +207,7 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'compress_pdf',
     title: 'Compress PDF',
-    description: 'Reduce file size while maintaining quality.',
+    description: AppTranslations.ui('Reduce file size while maintaining quality.'),
     icon: LucideIcons.minimize2,
     category: DocCategory.edit,
     extensions: pdfOnly,
@@ -213,7 +215,7 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'protect_pdf',
     title: 'Protect PDF',
-    description: 'Encrypt your PDF with a password.',
+    description: AppTranslations.ui('Encrypt your PDF with a password.'),
     icon: LucideIcons.lock,
     category: DocCategory.security,
     extensions: pdfOnly,
@@ -221,7 +223,7 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'unlock_pdf',
     title: 'Unlock PDF',
-    description: 'Remove password security from PDF.',
+    description: AppTranslations.ui('Remove password security from PDF.'),
     icon: LucideIcons.unlock,
     category: DocCategory.security,
     extensions: pdfOnly,
@@ -229,7 +231,7 @@ const docTools = <DocToolSpec>[
   DocToolSpec(
     id: 'sign_pdf',
     title: 'Sign PDF',
-    description: 'Add your signature to documents (drawn or digital ID).',
+    description: AppTranslations.ui('Add your signature to documents (drawn or digital ID).'),
     icon: LucideIcons.penTool,
     category: DocCategory.security,
     extensions: pdfOnly,
@@ -237,16 +239,16 @@ const docTools = <DocToolSpec>[
   ),
   DocToolSpec(
     id: 'ai_summary',
-    title: 'AI Summary',
-    description: 'Get concise summaries using your configured AI model.',
+    title: AppTranslations.ui('AI Summary'),
+    description: AppTranslations.ui('Get concise summaries using your configured AI model.'),
     icon: LucideIcons.sparkles,
     category: DocCategory.ai,
     extensions: summaryTypes,
   ),
   DocToolSpec(
     id: 'automata_solver',
-    title: 'Automata Theory Solver',
-    description: 'DFA, NFA, Regex→NFA, NFA→DFA, DFA Minimize — all in one.',
+    title: AppTranslations.ui('Automata Theory Solver'),
+    description: AppTranslations.ui('DFA, NFA, Regex→NFA, NFA→DFA, DFA Minimize — all in one.'),
     icon: LucideIcons.network,
     category: DocCategory.automata,
     extensions: [],
@@ -266,7 +268,7 @@ const categoryNames = <DocCategory, ({String label, String sub, Color color})>{
     color: DocInk.blue
   ),
   DocCategory.edit: (
-    label: 'Edit',
+    label: AppTranslations.ui('Edit'),
     sub: 'change content',
     color: DocInk.purple
   ),
@@ -276,12 +278,12 @@ const categoryNames = <DocCategory, ({String label, String sub, Color color})>{
     color: DocInk.orange
   ),
   DocCategory.ai: (
-    label: 'AI Magic',
+    label: AppTranslations.ui('AI Magic'),
     sub: 'understand documents',
     color: DocInk.green
   ),
   DocCategory.automata: (
-    label: 'Automata Theory',
+    label: AppTranslations.ui('Automata Theory'),
     sub: 'formal language solver',
     color: DocInk.yellow
   ),

@@ -8,6 +8,8 @@ import 'device_info_category.dart';
 import 'device_info_category_widgets.dart';
 import 'device_info_soc_table.dart';
 
+
+import '../core/app_translations.dart';
 /// Full 11-tier chart with the device row highlighted. Fully static —
 /// [cat] is a plain value.
 class CategoryChart extends StatelessWidget {
@@ -21,7 +23,7 @@ class CategoryChart extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text('Complete category chart',
+            Text(AppTranslations.ui('Complete category chart'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15,
                     fontWeight: FontWeight.w800)),
@@ -33,7 +35,7 @@ class CategoryChart extends StatelessWidget {
                   Get.to(() => const SocAllTableView()),
               icon: const Icon(LucideIcons.layoutGrid,
                   size: 14),
-              label: Text('All processors',
+              label: Text(AppTranslations.ui('All processors'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700)),
@@ -125,7 +127,7 @@ class CategoryRow extends StatelessWidget {
                     borderRadius:
                         BorderRadius.circular(6),
                   ),
-                  child: Text('YOUR DEVICE',
+                  child: Text(AppTranslations.ui('YOUR DEVICE'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 9,
                           fontWeight: FontWeight.w800,

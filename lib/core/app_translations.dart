@@ -1,6 +1,14 @@
 import 'package:get/get.dart';
+import 'ui_translations.dart';
 
 class AppTranslations extends Translations {
+  /// Localizes fixed UI labels when Simplified Chinese is selected.
+  static String ui(String source) =>
+      uiForLocale(source, Get.locale?.languageCode ?? 'zh');
+
+  static String uiForLocale(String source, String languageCode) =>
+      languageCode == 'zh' ? hardcodedChineseUi[source] ?? source : source;
+
   @override
   Map<String, Map<String, String>> get keys => {
         'en': _english,

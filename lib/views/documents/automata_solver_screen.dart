@@ -14,6 +14,8 @@ import '../../utils/export_file.dart';
 import 'doc_catalog.dart';
 import 'documents_home_view.dart';
 
+
+import '../../core/app_translations.dart';
 enum _Mode { regex, nfaToDfa, minimize, test }
 
 class AutomataSolverScreen extends StatefulWidget {
@@ -127,11 +129,11 @@ class _AutomataSolverScreenState extends State<AutomataSolverScreen> {
 
   @override
   Widget build(BuildContext context) => DocShell(
-        title: 'Automata Theory Solver',
+        title: AppTranslations.ui('Automata Theory Solver'),
         actions: [
           if (_result != null)
             IconButton(
-              tooltip: 'Export graph PNG',
+              tooltip: AppTranslations.ui('Export graph PNG'),
               icon: const Icon(LucideIcons.download, size: 18),
               onPressed: _exportPng,
             ),
@@ -265,7 +267,7 @@ class _AutomataSolverScreenState extends State<AutomataSolverScreen> {
                         logHistory: false);
                   },
                   icon: const Icon(LucideIcons.copy, size: 13),
-                  label: const Text('Copy table'),
+                  label: Text(AppTranslations.ui('Copy table')),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),

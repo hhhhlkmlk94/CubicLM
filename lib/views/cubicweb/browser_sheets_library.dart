@@ -24,7 +24,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
               children: [
                 const Icon(LucideIcons.zap, color: Dt.accentGx, size: 20),
                 const SizedBox(width: 12),
-                Text('GX Resource Limiter',
+                Text(AppTranslations.ui('GX Resource Limiter'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 18, fontWeight: FontWeight.bold)),
               ],
@@ -32,7 +32,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             const SizedBox(height: 16),
             Obx(() => ListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Enable Limiter'),
+              title: Text(AppTranslations.ui('Enable Limiter')),
               trailing: Switch(
                 value: _settings.browserLimiterEnabled.value,
                 onChanged: (v) => _settings.setBrowserLimiterEnabled(v),
@@ -85,7 +85,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                     style: TextStyle(fontSize: 10, color: Theme.of(context).hintColor),
                   ),
                   const Divider(height: 32),
-                  Text('Performance Profile', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold)),
+                  Text(AppTranslations.ui('Performance Profile'), style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -130,7 +130,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
           mainAxisSize: MainAxisSize.min,
           children: [
             _sheetHandle(),
-            Text('News Categories', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
+            Text(AppTranslations.ui('News Categories'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             Wrap(
               spacing: 8,
@@ -167,7 +167,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             _sheetHandle(),
             Obx(() => ListTile(
                   leading: const Icon(LucideIcons.shieldCheck),
-                  title: const Text('Trackers blocked'),
+                  title: Text(AppTranslations.ui('Trackers blocked')),
                   subtitle: host.isEmpty
                       ? null
                       : Text('on $host · this page load'),
@@ -179,7 +179,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                 )),
             Obx(() => ListTile(
                   leading: const Icon(LucideIcons.eyeOff),
-                  title: const Text('Allow ads on this site'),
+                  title: Text(AppTranslations.ui('Allow ads on this site')),
                   subtitle: host.isEmpty ? null : Text(host),
                   trailing: Switch(
                     value: host.isNotEmpty &&
@@ -200,7 +200,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                 )),
             Obx(() => ListTile(
                   leading: const Icon(LucideIcons.shield),
-                  title: const Text('Ad-block everywhere'),
+                  title: Text(AppTranslations.ui('Ad-block everywhere')),
                   trailing: Switch(
                     value: _settings.adblockEnabled.value,
                     onChanged: (v) =>
@@ -209,8 +209,8 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                 )),
             ListTile(
               leading: const Icon(LucideIcons.mousePointer),
-              title: const Text('Block Element Manually'),
-              subtitle: const Text('Pick and hide parts of this page'),
+              title: Text(AppTranslations.ui('Block Element Manually')),
+              subtitle: Text(AppTranslations.ui('Pick and hide parts of this page')),
               onTap: () {
                 Get.back();
                 _startElementPicker(tab);
@@ -242,7 +242,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             ),
             ListTile(
               leading: const Icon(LucideIcons.plus),
-              title: const Text('Open in new tab'),
+              title: Text(AppTranslations.ui('Open in new tab')),
               onTap: () {
                 Get.back();
                 _openInNewTab(link);
@@ -250,7 +250,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             ),
             ListTile(
               leading: const Icon(LucideIcons.copy),
-              title: const Text('Copy link'),
+              title: Text(AppTranslations.ui('Copy link')),
               onTap: () {
                 Get.back();
                 _copyLink(link);
@@ -258,7 +258,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             ),
             ListTile(
               leading: const Icon(LucideIcons.share),
-              title: const Text('Share link'),
+              title: Text(AppTranslations.ui('Share link')),
               onTap: () {
                 Get.back();
                 _shareLink(link);
@@ -267,7 +267,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             if (isImage)
               ListTile(
                 leading: const Icon(LucideIcons.download),
-                title: const Text('Download image'),
+                title: Text(AppTranslations.ui('Download image')),
                 onTap: () {
                   Get.back();
                   _downloadFile(link);
@@ -292,12 +292,12 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18, fontWeight: FontWeight.bold)),
             Row(children: [
-              Text('session only',
+              Text(AppTranslations.ui('session only'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11, color: Theme.of(context).hintColor)),
               IconButton(
                 icon: const Icon(LucideIcons.trash2, size: 18),
-                tooltip: 'Clear history',
+                tooltip: AppTranslations.ui('Clear history'),
                 onPressed: () => _browser.clearVisits(),
               ),
             ]),
@@ -307,7 +307,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             child: Obx(() {
               if (_browser.visits.isEmpty) {
                 return Center(
-                    child: Text('No pages visited yet this session.',
+                    child: Text(AppTranslations.ui('No pages visited yet this session.'),
                         style: GoogleFonts.plusJakartaSans(
                             color: Theme.of(context).hintColor)));
               }
@@ -351,7 +351,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             Text('Bookmarks',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18, fontWeight: FontWeight.bold)),
-            Text('saved on this device',
+            Text(AppTranslations.ui('saved on this device'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     color: Theme.of(context).hintColor)),
@@ -412,10 +412,10 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
         child: Column(children: [
           _sheetHandle(),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('Saved Pages',
+            Text(AppTranslations.ui('Saved Pages'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18, fontWeight: FontWeight.bold)),
-            Text('offline reading',
+            Text(AppTranslations.ui('offline reading'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 11, color: Theme.of(context).hintColor)),
           ]),
@@ -424,7 +424,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
             child: Obx(() {
               if (_browser.offlinePages.isEmpty) {
                 return Center(
-                    child: Text('No saved pages yet.\nUse ⋮ → Save for Offline.',
+                    child: Text(AppTranslations.ui('No saved pages yet.\nUse ⋮ → Save for Offline.'),
                         textAlign: TextAlign.center,
                         style: GoogleFonts.plusJakartaSans(
                             color: Theme.of(context).hintColor)));
@@ -479,7 +479,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                     fontSize: 18, fontWeight: FontWeight.bold)),
             TextButton(
               onPressed: () => _dl.clearFinished(),
-              child: const Text('Clear finished'),
+              child: Text(AppTranslations.ui('Clear finished')),
             ),
           ]),
           const SizedBox(height: 8),
@@ -596,7 +596,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                   st == BrowserDownloadStatus.queued ||
                   st == BrowserDownloadStatus.paused)
                 IconButton(
-                  tooltip: 'Cancel',
+                  tooltip: AppTranslations.ui('Cancel'),
                   icon: const Icon(LucideIcons.x, size: 18),
                   onPressed: () => _dl.cancel(d.id),
                 ),
@@ -636,7 +636,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
           children: [
             _sheetHandle(),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('Privacy Dashboard',
+              Text(AppTranslations.ui('Privacy Dashboard'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 18, fontWeight: FontWeight.bold)),
               IconButton(
@@ -649,14 +649,14 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
                   leading:
                       const Icon(LucideIcons.shieldCheck, color: Colors.green),
                   title: Text('${tab.blockedCount.value} Trackers blocked'),
-                  subtitle: const Text('on this page'),
+                  subtitle: Text(AppTranslations.ui('on this page')),
                 )),
             const Divider(),
             Expanded(
               child: Obx(() {
                 if (tab.blockedHosts.isEmpty) {
                   return Center(
-                      child: Text('No trackers detected on this page.',
+                      child: Text(AppTranslations.ui('No trackers detected on this page.'),
                           style: GoogleFonts.plusJakartaSans(
                               color: Theme.of(context).hintColor)));
                 }
@@ -682,11 +682,11 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
     final ctrl = TextEditingController(text: tab.groupName.value);
     Get.dialog(
       AlertDialog(
-        title: const Text('Tab Grouping'),
+        title: Text(AppTranslations.ui('Tab Grouping')),
         content: TextField(
           controller: ctrl,
-          decoration: const InputDecoration(
-            hintText: 'Enter group name (e.g. Work)',
+          decoration: InputDecoration(
+            hintText: AppTranslations.ui('Enter group name (e.g. Work)'),
             labelText: 'Group Name',
           ),
         ),
@@ -696,14 +696,14 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
               _browser.setTabGroup(_browser.tabs.indexOf(tab), '');
               Get.back();
             },
-            child: const Text('Remove Group'),
+            child: Text(AppTranslations.ui('Remove Group')),
           ),
           TextButton(
             onPressed: () {
               _browser.setTabGroup(_browser.tabs.indexOf(tab), ctrl.text);
               Get.back();
             },
-            child: const Text('Save'),
+            child: Text(AppTranslations.ui('Save')),
           ),
         ],
       ),
@@ -719,7 +719,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
         child: Column(
           children: [
             _sheetHandle(),
-            Text('Videos Detected',
+            Text(AppTranslations.ui('Videos Detected'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
@@ -789,7 +789,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
           mainAxisSize: MainAxisSize.min,
           children: [
             _sheetHandle(),
-            Text('Custom Toolbar', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
+            Text(AppTranslations.ui('Custom Toolbar'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             Wrap(
               spacing: 8,
@@ -814,7 +814,7 @@ extension _BrowserSheetsLibrary on _BrowserViewState {
               }).toList(),
             ),
             const SizedBox(height: 16),
-            const Text('Max 5 tools recommended', style: TextStyle(fontSize: 10, color: Colors.grey)),
+            Text(AppTranslations.ui('Max 5 tools recommended'), style: TextStyle(fontSize: 10, color: Colors.grey)),
           ],
         ),
       ),

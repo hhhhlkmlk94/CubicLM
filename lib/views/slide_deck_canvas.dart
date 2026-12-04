@@ -185,7 +185,7 @@ extension _SlideDeckCanvas on _SlideDeckViewState {
           _chipButton(
             context,
             icon: LucideIcons.search,
-            label: 'Find Stock Photo',
+            label: AppTranslations.ui('Find Stock Photo'),
             busy: c.stockImageBusyIndex.value == index,
             onTap: c.stockImageBusyIndex.value == index
                 ? null
@@ -195,7 +195,7 @@ extension _SlideDeckCanvas on _SlideDeckViewState {
         _chipButton(
           context,
           icon: LucideIcons.imagePlus,
-          label: hasImage ? 'Replace photo' : 'Add photo',
+          label: hasImage ? AppTranslations.ui('Replace photo') : AppTranslations.ui('Add photo'),
           busy: false,
           onTap: () => _addManualImage(index, s),
         ),

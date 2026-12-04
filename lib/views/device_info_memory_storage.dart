@@ -7,6 +7,8 @@ import '../controllers/device_info_controller.dart';
 import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Memory tab: Internal Storage card with legend rows.
 /// Storage split from StatFs (system+vendor partitions measured).
 /// The ONLY live card on this tab: it wraps just itself in a tiny Obx
@@ -127,7 +129,7 @@ class InternalStorageCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text('Internal Storage',
+                    child: Text(AppTranslations.ui('Internal Storage'),
                         style: GoogleFonts
                             .plusJakartaSans(
                                 fontSize: 14,
@@ -152,7 +154,7 @@ class InternalStorageCard extends StatelessWidget {
               Wrap(
                 spacing: 6,
                 children: [
-                  Text('/data',
+                  Text(AppTranslations.ui('/data'),
                       style: GoogleFonts
                           .plusJakartaSans(
                               fontSize: 12,

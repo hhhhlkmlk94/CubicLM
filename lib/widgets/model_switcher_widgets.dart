@@ -22,6 +22,8 @@ import '../services/local_image_service.dart';
 import '../theme/design_tokens.dart';
 
 
+
+import '../core/app_translations.dart';
 class PinToChatRow extends StatelessWidget {
   final bool isDark;
 
@@ -101,13 +103,13 @@ class CompareRow extends StatelessWidget {
             ),
             if (label.isNotEmpty)
               IconButton(
-                tooltip: 'Clear challenger',
+                tooltip: AppTranslations.ui('Clear challenger'),
                 icon: const Icon(Icons.close, size: 18),
                 onPressed: () => chat.clearCompareChallenger(),
               )
             else
               IconButton(
-                tooltip: 'Pick challenger',
+                tooltip: AppTranslations.ui('Pick challenger'),
                 icon: const Icon(Icons.balance, size: 18),
                 onPressed: () => _pickChallenger(context),
               ),
@@ -139,7 +141,7 @@ class CompareRow extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dlgCtx) => AlertDialog(
-        title: const Text('Compare with'),
+        title: Text(AppTranslations.ui('Compare with')),
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
@@ -147,8 +149,8 @@ class CompareRow extends StatelessWidget {
             children: [
               TextField(
                 autofocus: true,
-                decoration: const InputDecoration(
-                    hintText: 'Search models…', isDense: true),
+                decoration: InputDecoration(
+                    hintText: AppTranslations.ui('Search models…'), isDense: true),
                 onChanged: (v) => query.value = v.trim().toLowerCase(),
               ),
               const SizedBox(height: 8),
@@ -168,9 +170,9 @@ class CompareRow extends StatelessWidget {
                                     .contains(q))
                             .toList();
                     if (filtered.isEmpty) {
-                      return const Padding(
+                      return Padding(
                         padding: EdgeInsets.all(16),
-                        child: Text('No models found'),
+                        child: Text(AppTranslations.ui('No models found')),
                       );
                     }
                     return ListView.builder(
@@ -207,7 +209,7 @@ class CompareRow extends StatelessWidget {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(dlgCtx),
-              child: const Text('Cancel')),
+              child: Text(AppTranslations.ui('Cancel'))),
         ],
       ),
     );

@@ -9,6 +9,8 @@ import '../controllers/settings_controller.dart';
 import '../services/memory_service.dart';
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Full-page memory management screen — ChatGPT-style.
 /// Lists all stored user facts with search, edit, delete, and toggle.
 class MemoryView extends StatefulWidget {
@@ -46,19 +48,19 @@ class _MemoryViewState extends State<MemoryView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Clear all memories?',
+        title: Text(AppTranslations.ui('Clear all memories?'),
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: const Text(
             'This will permanently delete all stored memories. This cannot be undone.'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               _mem.clearMemories();
             },
-            child: const Text('Clear All',
+            child: Text(AppTranslations.ui('Clear All'),
                 style: TextStyle(color: AppColors.error)),
           ),
         ],
@@ -79,7 +81,7 @@ class _MemoryViewState extends State<MemoryView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Edit Memory',
+        title: Text(AppTranslations.ui('Edit Memory'),
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         content: TextField(
           controller: ctrl,
@@ -87,7 +89,7 @@ class _MemoryViewState extends State<MemoryView> {
           autofocus: true,
           style: GoogleFonts.plusJakartaSans(fontSize: 14),
           decoration: InputDecoration(
-            hintText: 'Memory fact...',
+            hintText: AppTranslations.ui('Memory fact...'),
             filled: true,
             fillColor: isDark
                 ? Colors.white.withValues(alpha: 0.05)
@@ -100,7 +102,7 @@ class _MemoryViewState extends State<MemoryView> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () {
               if (ctrl.text.trim().isNotEmpty) {
@@ -108,7 +110,7 @@ class _MemoryViewState extends State<MemoryView> {
               }
               Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(AppTranslations.ui('Save')),
           ),
         ],
       ),
@@ -166,7 +168,7 @@ class _MemoryViewState extends State<MemoryView> {
               ? const SizedBox.shrink()
               : IconButton(
                   icon: const Icon(LucideIcons.trash2, size: 18),
-                  tooltip: 'Clear all memories',
+                  tooltip: AppTranslations.ui('Clear all memories'),
                   onPressed: () => _confirmClearAll(isDark),
                 )),
           const SizedBox(width: 4),
@@ -242,7 +244,7 @@ class _MemoryViewState extends State<MemoryView> {
               }
               return Row(
                 children: [
-                  Text('Recall:',
+                  Text(AppTranslations.ui('Recall:'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -266,7 +268,7 @@ class _MemoryViewState extends State<MemoryView> {
               onChanged: (v) => setState(() => _query = v.toLowerCase()),
               style: GoogleFonts.plusJakartaSans(fontSize: 14),
               decoration: InputDecoration(
-                hintText: 'Search memories...',
+                hintText: AppTranslations.ui('Search memories...'),
                 prefixIcon: const Icon(LucideIcons.search, size: 18),
                 suffixIcon: _query.isNotEmpty
                     ? IconButton(
@@ -350,7 +352,7 @@ class _MemoryViewState extends State<MemoryView> {
                   ? Colors.white.withValues(alpha: 0.15)
                   : Colors.black.withValues(alpha: 0.1)),
           const SizedBox(height: 16),
-          Text('No memories yet',
+          Text(AppTranslations.ui('No memories yet'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 18, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),

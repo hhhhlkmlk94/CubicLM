@@ -1,11 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:cubiclm/core/languages.dart';
 import 'package:cubiclm/core/app_translations.dart';
+import 'package:cubiclm/core/ui_translations.dart';
 import 'package:cubiclm/utils/semantic_vectors.dart';
 import 'package:cubiclm/models/chat_session.dart';
 
 void main() {
   group('i18n key parity', () {
+    test('hard-coded interface labels are localized for Chinese only', () {
+      expect(hardcodedChineseUi.length, greaterThan(1000));
+      for (final entry in hardcodedChineseUi.entries) {
+        expect(entry.key, isNotEmpty);
+        expect(entry.value.trim(), isNotEmpty, reason: 'Empty UI value: ${entry.key}');
+        expect(entry.value, contains(RegExp(r'[\u4e00-\u9fff]')),
+            reason: 'UI label lacks Chinese: ${entry.key}');
+      }
+      expect(AppTranslations.uiForLocale('Cancel', 'zh'), '取消');
+      expect(AppTranslations.uiForLocale('Deploy project', 'zh'), '部署项目');
+      expect(AppTranslations.uiForLocale('Unmapped label', 'zh'), 'Unmapped label');
+      expect(AppTranslations.uiForLocale('Cancel', 'en'), 'Cancel');
+    });
+
     test('Simplified Chinese is the first-run and unknown-code fallback', () {
       expect(AppLanguage.supported.first.code, 'zh');
       expect(AppLanguage.fromCode('unsupported').code, 'zh');

@@ -224,12 +224,12 @@ extension BrowserHome on _BrowserViewState {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('CUBICAI HELPER',
+                Text(AppTranslations.ui('CUBICAI HELPER'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.w900,
                         color: Dt.accentGx)),
-                Text('Chat with AI about the page you are viewing.',
+                Text(AppTranslations.ui('Chat with AI about the page you are viewing.'),
                     style: TextStyle(
                         fontSize: 11, color: Theme.of(context).hintColor)),
               ],
@@ -442,7 +442,7 @@ extension BrowserHome on _BrowserViewState {
     final urlCtrl = TextEditingController();
     Get.dialog(
       AlertDialog(
-        title: const Text('Add Shortcut'),
+        title: Text(AppTranslations.ui('Add Shortcut')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -457,7 +457,7 @@ extension BrowserHome on _BrowserViewState {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
           TextButton(
             onPressed: () {
               var url = urlCtrl.text.trim();

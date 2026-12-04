@@ -7,6 +7,8 @@ import '../core/colors.dart';
 import '../services/update_service.dart';
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Update-center preferences (Update page → ⋮ → Update Settings).
 ///
 /// DOWNLOADS controls when the auto path may fetch an APK (Android only);
@@ -37,7 +39,7 @@ class UpdateSettingsView extends StatelessWidget {
     final svc = _svc;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Update Settings',
+        title: Text(AppTranslations.ui('Update Settings'),
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       ),
       body: ListView(
@@ -49,7 +51,7 @@ class UpdateSettingsView extends StatelessWidget {
                   context,
                   isDark,
                   icon: LucideIcons.download,
-                  title: 'Download automatically',
+                  title: AppTranslations.ui('Download automatically'),
                   subtitle: svc.autoDownload.value
                       ? 'Fetch updates in the background'
                       : 'Only download when you tap',
@@ -60,8 +62,8 @@ class UpdateSettingsView extends StatelessWidget {
                   context,
                   isDark,
                   icon: LucideIcons.wifi,
-                  title: 'Download over Wi-Fi',
-                  subtitle: 'Required updates on Wi-Fi connections',
+                  title: AppTranslations.ui('Download over Wi-Fi'),
+                  subtitle: AppTranslations.ui('Required updates on Wi-Fi connections'),
                   value: svc.wifiOnly.value,
                   enabled: svc.autoDownload.value,
                   onChanged: (v) => svc.setWifiOnly(v),
@@ -70,7 +72,7 @@ class UpdateSettingsView extends StatelessWidget {
                   context,
                   isDark,
                   icon: LucideIcons.smartphone,
-                  title: 'Download using mobile data',
+                  title: AppTranslations.ui('Download using mobile data'),
                   subtitle: svc.allowMobileData.value
                       ? 'Mobile data may be used'
                       : 'Never use mobile data',
@@ -82,7 +84,7 @@ class UpdateSettingsView extends StatelessWidget {
                   context,
                   isDark,
                   icon: LucideIcons.clock,
-                  title: 'Download only during set hours',
+                  title: AppTranslations.ui('Download only during set hours'),
                   subtitle: svc.scheduledWindow.value
                       ? 'Inside ${UpdateService.formatMinutes(svc.windowStartMin.value)} – ${UpdateService.formatMinutes(svc.windowEndMin.value)}'
                       : 'Any time of day',
@@ -98,7 +100,7 @@ class UpdateSettingsView extends StatelessWidget {
                 _timeRow(
                   context,
                   isDark,
-                  title: 'Turn on automatic downloads',
+                  title: AppTranslations.ui('Turn on automatic downloads'),
                   value: UpdateService.formatMinutes(
                       svc.windowStartMin.value),
                   onTap: () => _pickTime(context, svc.windowStartMin.value,
@@ -107,7 +109,7 @@ class UpdateSettingsView extends StatelessWidget {
                 _timeRow(
                   context,
                   isDark,
-                  title: 'Turn off automatic downloads',
+                  title: AppTranslations.ui('Turn off automatic downloads'),
                   value: UpdateService.formatMinutes(
                       svc.windowEndMin.value),
                   showDivider: false,
@@ -124,7 +126,7 @@ class UpdateSettingsView extends StatelessWidget {
                   context,
                   isDark,
                   icon: LucideIcons.packageCheck,
-                  title: 'Install automatically',
+                  title: AppTranslations.ui('Install automatically'),
                   subtitle:
                       'Open the installer right after download (Android still asks once)',
                   value: svc.autoInstall.value,
@@ -134,7 +136,7 @@ class UpdateSettingsView extends StatelessWidget {
                   context,
                   isDark,
                   icon: LucideIcons.refreshCw,
-                  title: 'Check automatically',
+                  title: AppTranslations.ui('Check automatically'),
                   subtitle: svc.autoCheck.value
                       ? 'Daily check for new versions'
                       : 'Only check when you tap',

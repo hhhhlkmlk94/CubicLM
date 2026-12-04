@@ -13,6 +13,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../core/colors.dart';
 import '../../services/diff/lcs_diff.dart';
 
+
+import '../../core/app_translations.dart';
 /// One row of a side-by-side diff: the old (left) and new (right) line.
 class PairedDiffLine {
   final DiffLine? oldLine;
@@ -137,7 +139,7 @@ class _DiffViewerState extends State<DiffViewer> {
                         color: AppColors.error,
                         fontWeight: FontWeight.w600)),
               IconButton(
-                tooltip: _sideBySide ? 'Unified diff' : 'Side-by-side diff',
+                tooltip: _sideBySide ? AppTranslations.ui('Unified diff') : AppTranslations.ui('Side-by-side diff'),
                 icon: Icon(
                   _sideBySide
                       ? Icons.view_agenda_outlined
@@ -384,7 +386,7 @@ Future<void> showDiffDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(),
-          child: const Text('Close'),
+          child: Text(AppTranslations.ui('Close')),
         ),
       ],
     ),

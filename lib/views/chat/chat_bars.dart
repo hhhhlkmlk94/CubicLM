@@ -14,6 +14,8 @@ import '../context_window_view.dart';
 import '../notification_history_view.dart';
 import 'chat_format.dart';
 
+
+import '../../core/app_translations.dart';
 /// Top bars (find, bell, loading, context).
 /// Extracted from views/chat_view.dart.
 
@@ -67,7 +69,7 @@ class ContextWindowData {
       used: u,
       total: t,
       progress: pct,
-      label: 'Local Context Window',
+      label: AppTranslations.ui('Local Context Window'),
       value: '${fmtK(u)} / ${fmtK(t)} tokens',
       warn: pct >= 0.8,
     );
@@ -158,7 +160,7 @@ Widget findBar(BuildContext context, bool isDark) {
             onSubmitted: (_) => _c.stepFind(1),
             style: GoogleFonts.plusJakartaSans(fontSize: 14),
             decoration: InputDecoration(
-              hintText: 'Find in this chat…',
+              hintText: AppTranslations.ui('Find in this chat…'),
               hintStyle: GoogleFonts.plusJakartaSans(
                   fontSize: 14, color: Theme.of(context).hintColor),
               border: InputBorder.none,
@@ -196,7 +198,7 @@ Widget findBar(BuildContext context, bool isDark) {
           onPressed: () => _c.stepFind(1),
         ),
         IconButton(
-          tooltip: 'Close find',
+          tooltip: AppTranslations.ui('Close find'),
           icon: const Icon(LucideIcons.x, size: 20),
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(minWidth: 36, minHeight: 36),

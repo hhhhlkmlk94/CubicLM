@@ -3,6 +3,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Shows a bottom sheet matching the reference design: rounded-top card,
 /// drag handle, 45% scrim, easeOutCubic open / easeInCubic close.
 Future<T?> showAppBottomSheet<T>(
@@ -107,7 +109,7 @@ class AppSheetHeader extends StatelessWidget {
               tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
               icon: Semantics(
                 button: true,
-                label: showBack ? 'Back' : 'Close',
+                label: showBack ? 'Back' : AppTranslations.ui('Close'),
                 child: Icon(
                   showBack ? LucideIcons.arrowLeft : LucideIcons.x,
                   size: Dt.iconSize - 2,

@@ -6,6 +6,8 @@ import '../../services/memory_service.dart';
 import '../../core/colors.dart';
 import '../../theme/design_tokens.dart';
 
+
+import '../../core/app_translations.dart';
 class MemoryManagementView extends StatelessWidget {
   const MemoryManagementView({super.key});
 
@@ -14,11 +16,11 @@ class MemoryManagementView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Scaffold(
       backgroundColor: isDark ? AppColors.bg : Colors.white,
       appBar: AppBar(
-        title: Text('AI Memory', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
+        title: Text(AppTranslations.ui('AI Memory'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
         backgroundColor: Colors.transparent,
         elevation: 0,
         surfaceTintColor: Colors.transparent,
@@ -35,8 +37,8 @@ class MemoryManagementView extends StatelessWidget {
                 border: Border.all(color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.05)),
               ),
               child: Obx(() => SwitchListTile(
-                title: Text('Enable Long-term Memory', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 15)),
-                subtitle: Text('Allows the AI to store and recall personal facts, preferences, and context from previous chats.', 
+                title: Text(AppTranslations.ui('Enable Long-term Memory'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 15)),
+                subtitle: Text(AppTranslations.ui('Allows the AI to store and recall personal facts, preferences, and context from previous chats.'),
                   style: GoogleFonts.plusJakartaSans(fontSize: 12)),
                 value: _svc.isEnabled.value,
                 activeThumbColor: AppColors.primary,
@@ -45,13 +47,13 @@ class MemoryManagementView extends StatelessWidget {
               )),
             ),
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 16, 16, 8),
             child: Row(
               children: [
                 Icon(LucideIcons.list, size: 14, color: AppColors.textMuted),
                 SizedBox(width: 8),
-                Text('STORED FACTS', 
+                Text(AppTranslations.ui('STORED FACTS'),
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.textMuted, letterSpacing: 0.8)),
               ],
             ),
@@ -66,12 +68,12 @@ class MemoryManagementView extends StatelessWidget {
                     children: [
                       Icon(LucideIcons.brain, size: 64, color: Theme.of(context).hintColor.withValues(alpha: 0.2)),
                       const SizedBox(height: 16),
-                      Text('No facts remembered yet.', 
+                      Text(AppTranslations.ui('No facts remembered yet.'),
                         style: GoogleFonts.plusJakartaSans(color: Theme.of(context).hintColor, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 8),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 40),
-                        child: Text('AI automatically extracts key info from your conversations when this feature is enabled.', 
+                        child: Text(AppTranslations.ui('AI automatically extracts key info from your conversations when this feature is enabled.'),
                           textAlign: TextAlign.center,
                           style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Theme.of(context).hintColor)),
                       ),
@@ -101,13 +103,13 @@ class MemoryManagementView extends StatelessWidget {
                           IconButton(
                             icon: const Icon(LucideIcons.pencil,
                                 size: 16, color: Dt.textSecondary),
-                            tooltip: 'Edit fact',
+                            tooltip: AppTranslations.ui('Edit fact'),
                             onPressed: () => _editFact(context, m.key, m.fact),
                           ),
                           IconButton(
                             icon: const Icon(LucideIcons.trash2,
                                 size: 16, color: AppColors.error),
-                            tooltip: 'Delete fact',
+                            tooltip: AppTranslations.ui('Delete fact'),
                             onPressed: () => _svc.deleteMemory(m.key),
                           ),
                         ],
@@ -124,7 +126,7 @@ class MemoryManagementView extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: () => _showClearConfirmation(context),
                 icon: const Icon(LucideIcons.eraser, size: 16, color: AppColors.error),
-                label: const Text('Clear all memory', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w700)),
+                label: Text(AppTranslations.ui('Clear all memory'), style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w700)),
               ),
             ),
         ],
@@ -137,7 +139,7 @@ class MemoryManagementView extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Edit fact'),
+        title: Text(AppTranslations.ui('Edit fact')),
         content: TextField(
           controller: ctrl,
           autofocus: true,
@@ -151,14 +153,14 @@ class MemoryManagementView extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           FilledButton(
             onPressed: () {
               Navigator.pop(ctx);
               _svc.updateMemory(key, ctrl.text);
             },
-            child: const Text('Save'),
+            child: Text(AppTranslations.ui('Save')),
           ),
         ],
       ),
@@ -169,16 +171,16 @@ class MemoryManagementView extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Clear all memory?'),
-        content: const Text('This will permanently delete everything the AI has learned about you. This cannot be undone.'),
+        title: Text(AppTranslations.ui('Clear all memory?')),
+        content: Text(AppTranslations.ui('This will permanently delete everything the AI has learned about you. This cannot be undone.')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppTranslations.ui('Cancel'))),
           TextButton(
             onPressed: () {
               _svc.clearMemories();
               Navigator.pop(ctx);
-            }, 
-            child: const Text('Clear All', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w800))
+            },
+            child: Text(AppTranslations.ui('Clear All'), style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w800))
           ),
         ],
       ),

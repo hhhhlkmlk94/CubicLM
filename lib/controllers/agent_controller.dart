@@ -33,6 +33,8 @@ import '../utils/app_snackbar.dart';
 import '../utils/export_file.dart';
 import '../utils/web_project.dart';
 import '../models/preview_step.dart';
+
+import '../core/app_translations.dart';
 part 'agent_controller_workspace.dart';
 part 'agent_controller_chat.dart';
 part 'agent_controller_streaming.dart';
@@ -55,13 +57,13 @@ class AgentController extends GetxController {
   final planMode = false.obs;
   final extendedThinking = false.obs;
   final webSearch = false.obs;
-  
+
   /// New Builder Settings
   final liveFlushThrottle = 1500.obs; // ms
   final enableLivePreview = true.obs;
   final selectedLibrary = 'Auto'.obs; // Auto | shadcn | Tailwind | Lucide
   final selectedDesignSystem = 'Modern'.obs; // Modern | Retro | Enterprise
-  
+
   /// Stats for the current change
   final lastInsertions = 0.obs;
   final lastDeletions = 0.obs;
@@ -279,15 +281,15 @@ class AgentController extends GetxController {
           onToken: bump,
         );
       }
-      
+
       final out = buf.toString().trim();
       if (out.isEmpty) throw Exception('The model returned nothing.');
-      
+
       // Update token tracking (heuristic: 4 chars = 1 token)
       final tokens = (out.length / 4).round();
       lastRequestTokens.value = tokens;
       totalTokensUsed.value += tokens;
-      
+
       return out;
     } finally {
       // Any cleanup if needed
@@ -298,12 +300,12 @@ class AgentController extends GetxController {
   Future<void> autoPolish() async {
     final p = project.value;
     if (p == null || generating.value || fixing.value) return;
-    
+
     generating.value = true;
     _cancelled = false;
     lastError.value = null;
     currentTraceId = newTraceId();
-    
+
     _say('user', '🪄 Auto-Polish: Refine UI styles and alignment');
     _say('activity', '');
     buildStatus.value = 'Polishing UI…';
@@ -312,9 +314,9 @@ class AgentController extends GetxController {
     step('thinking', 'Analyzing UI for refinements…');
 
     try {
-      final beforeCp = await _ws.saveCheckpoint(p.id, label: 'Before auto-polish');
+      final beforeCp = await _ws.saveCheckpoint(p.id, label: AppTranslations.ui('Before auto-polish'));
       final projContext = await _projectContext(p.id);
-      
+
       final raw = await _ask(
         prompt: 'Refine and polish the UI of the "${p.name}" ${p.framework} project. '
             'Focus on: fixing inconsistent spacing/padding, improving color contrast, '
@@ -323,7 +325,7 @@ class AgentController extends GetxController {
             'CURRENT FILES:\n$projContext\n\n'
             'Return a files-JSON object with ONLY the polished files (complete new contents).',
         system: '${webSystemPrompt(
-          framework: p.framework, 
+          framework: p.framework,
           brandIdentity: brandIdentity,
           library: selectedLibrary.value,
           designSystem: selectedDesignSystem.value,
@@ -344,14 +346,14 @@ class AgentController extends GetxController {
 
       final truncated = <String>[];
       final parsed = _parseChecked(raw, truncated);
-      
+
       pendingChanges.clear();
       final currentFiles = await _projectContents(p.id);
       for (final f in parsed) {
         final old = currentFiles[f.path] ?? '';
         pendingChanges[f.path] = {'old': old, 'new': f.content};
       }
-      
+
       if (pendingChanges.isNotEmpty) {
         reviewingChanges.value = true;
         term('✓ UI polished — review the refinements');
@@ -360,7 +362,7 @@ class AgentController extends GetxController {
         term('! no refinements needed');
         step('done', 'No refinements needed.');
       }
-      
+
       _snapshotActivity();
       _say('assistant', 'I\'ve polished the UI. Review the refinements in the diff view.');
       _markLastAssistantWithBuild();

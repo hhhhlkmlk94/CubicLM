@@ -187,7 +187,7 @@ extension ChatControllerSessions on ChatController {
 
   void createNewChat() {
     final id = _uuid.v4();
-    final session = ChatSession(id: id, title: 'New Chat');
+    final session = ChatSession(id: id, title: AppTranslations.ui('New Chat'));
     _hive.saveSession(id, session.toMap());
     sessions.add(session);
     sessions.sort(_sessionSort);

@@ -16,6 +16,8 @@ import '../../widgets/typing_text.dart';
 import 'slide_charts.dart';
 import 'slide_painters.dart';
 
+
+import '../../core/app_translations.dart';
 class SlideCanvas extends StatelessWidget {
   final Slide slide;
   final int index;
@@ -40,7 +42,7 @@ class SlideCanvas extends StatelessWidget {
     final hasImage = s.imageBytes != null && s.imageBytes!.isNotEmpty;
     final hasUrl = s.imageUrl != null && s.imageUrl!.isNotEmpty;
     final hasBanner = hasImage || hasUrl || s.wantsImage || (s.embedUrl != null && s.embedUrl!.isNotEmpty);
-    
+
     // Adaptive content: show more points if no banner
     final maxPoints = hasBanner ? 4 : 8;
     final showPoints = s.points.take(maxPoints).toList();
@@ -324,7 +326,7 @@ class SlideCanvas extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             TypingText(
-              text: s.title.isEmpty ? 'Key Statistics' : s.title,
+              text: s.title.isEmpty ? AppTranslations.ui('Key Statistics') : s.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: _st(pal, true,

@@ -13,6 +13,8 @@ import '../theme/design_tokens.dart';
 import 'data_usage_view.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Wi-Fi header card for the Network tab: status icon + IP/generation
 /// texts (live) alongside static Usage / Public IP buttons.
 class NetworkWifiHeaderCard extends StatelessWidget {
@@ -98,7 +100,7 @@ class NetworkWifiHeaderCard extends StatelessWidget {
                 children: [
                   const Icon(LucideIcons.globe, size: 18),
                   const SizedBox(width: 8),
-                  Text('Public IP',
+                  Text(AppTranslations.ui('Public IP'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 15,
                           fontWeight: FontWeight.w800)),
@@ -304,7 +306,7 @@ class NetworkWifiHeaderCard extends StatelessWidget {
                   icon: const Icon(
                       LucideIcons.globe,
                       size: 13),
-                  label: const Text('Public IP'),
+                  label: Text(AppTranslations.ui('Public IP')),
                   style:
                       OutlinedButton.styleFrom(
                     padding: const EdgeInsets

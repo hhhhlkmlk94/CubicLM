@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Connectivity tab: Ultra Wide Band section (plain title + card,
 /// matching the original layout which has no icon header here).
 /// Static snapshot — plain params only, no rebuilds on the timer.
@@ -21,7 +23,7 @@ class UwbSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Ultra Wide Band',
+        Text(AppTranslations.ui('Ultra Wide Band'),
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 20,
                 fontWeight: FontWeight.w800)),

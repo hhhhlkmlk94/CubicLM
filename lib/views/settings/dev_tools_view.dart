@@ -10,6 +10,8 @@ import '../../theme/design_tokens.dart';
 import 'apple_widgets.dart';
 import 'runtime_sections.dart';
 
+
+import '../../core/app_translations.dart';
 /// Dev Tools tab: Strict RAM guard + Developer tools + Linux runtime.
 /// Previously scattered across Config and General — now one place.
 class DevToolsView extends GetView<SettingsController> {
@@ -30,7 +32,7 @@ class DevToolsView extends GetView<SettingsController> {
                   isDark,
                   leading: const Icon(LucideIcons.shieldCheck,
                       size: 20, color: Dt.accent),
-                  title: 'Strict RAM guard',
+                  title: AppTranslations.ui('Strict RAM guard'),
                   subtitle: controller.strictRamGuard.value
                       ? 'On — risky loads are blocked'
                       : 'Off — blocked loads ask first (crash risk)',
@@ -38,7 +40,7 @@ class DevToolsView extends GetView<SettingsController> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        tooltip: 'How this works',
+                        tooltip: AppTranslations.ui('How this works'),
                         icon: const Icon(LucideIcons.info, size: 19),
                         onPressed: () => _showRamGuardInfo(context),
                       ),
@@ -79,7 +81,7 @@ class DevToolsView extends GetView<SettingsController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Strict RAM guard'),
+        title: Text(AppTranslations.ui('Strict RAM guard')),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -100,7 +102,7 @@ class DevToolsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),
@@ -136,7 +138,7 @@ class DevToolsView extends GetView<SettingsController> {
     final accepted = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Turn off Strict RAM guard?'),
+        title: Text(AppTranslations.ui('Turn off Strict RAM guard?')),
         content: const Text(
           'Blocked model loads will ask to proceed anyway instead of '
           'being refused. Android may close CubicLM mid-load if memory '
@@ -146,12 +148,12 @@ class DevToolsView extends GetView<SettingsController> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep it on'),
+            child: Text(AppTranslations.ui('Keep it on')),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.orange),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('I accept the risk'),
+            child: Text(AppTranslations.ui('I accept the risk')),
           ),
         ],
       ),

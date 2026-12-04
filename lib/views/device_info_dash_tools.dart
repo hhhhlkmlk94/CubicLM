@@ -16,6 +16,8 @@ import '../services/soc_family.dart';
 import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Card 3: Interactive Hardware Diagnostics & Tools Card.
 class DashToolsCard extends StatelessWidget {
   const DashToolsCard({super.key});
@@ -32,7 +34,7 @@ class DashToolsCard extends StatelessWidget {
               children: [
                 const Icon(LucideIcons.wrench, size: 20, color: Dt.accent),
                 const SizedBox(width: 8),
-                Text('Hardware Diagnostics & Tools',
+                Text(AppTranslations.ui('Hardware Diagnostics & Tools'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14, fontWeight: FontWeight.w800)),
               ],
@@ -44,7 +46,7 @@ class DashToolsCard extends StatelessWidget {
                   child: _toolBtn(
                     context,
                     icon: LucideIcons.flame,
-                    label: 'CPU Stress Test',
+                    label: AppTranslations.ui('CPU Stress Test'),
                     onTap: () => _showCpuStressModal(context),
                   ),
                 ),
@@ -53,7 +55,7 @@ class DashToolsCard extends StatelessWidget {
                   child: _toolBtn(
                     context,
                     icon: LucideIcons.hardDrive,
-                    label: 'Storage Benchmark',
+                    label: AppTranslations.ui('Storage Benchmark'),
                     onTap: () => _showStorageBenchmarkModal(context),
                   ),
                 ),
@@ -66,7 +68,7 @@ class DashToolsCard extends StatelessWidget {
                   child: _toolBtn(
                     context,
                     icon: LucideIcons.monitor,
-                    label: 'Display & Touch Test',
+                    label: AppTranslations.ui('Display & Touch Test'),
                     onTap: () => _showDisplayTestModal(context),
                   ),
                 ),
@@ -75,7 +77,7 @@ class DashToolsCard extends StatelessWidget {
                   child: _toolBtn(
                     context,
                     icon: LucideIcons.share2,
-                    label: 'Export Diagnostic',
+                    label: AppTranslations.ui('Export Diagnostic'),
                     onTap: () => _exportReport(context),
                   ),
                 ),
@@ -88,7 +90,7 @@ class DashToolsCard extends StatelessWidget {
                   child: _toolBtn(
                     context,
                     icon: LucideIcons.zap,
-                    label: 'AI Inference Benchmark (TPS)',
+                    label: AppTranslations.ui('AI Inference Benchmark (TPS)'),
                     onTap: () => _showAiBenchmarkModal(context),
                   ),
                 ),
@@ -335,7 +337,7 @@ class _AiBenchmarkSheetState extends State<_AiBenchmarkSheet> {
                 child: const Icon(LucideIcons.zap, size: 20, color: Dt.accent),
               ),
               const SizedBox(width: 10),
-              Text('AI Inference & TPS Benchmark',
+              Text(AppTranslations.ui('AI Inference & TPS Benchmark'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const Spacer(),
@@ -364,7 +366,7 @@ class _AiBenchmarkSheetState extends State<_AiBenchmarkSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Est. Generation Speed',
+                      Text(AppTranslations.ui('Est. Generation Speed'),
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 11, color: Theme.of(context).hintColor)),
                       const SizedBox(height: 4),
@@ -390,7 +392,7 @@ class _AiBenchmarkSheetState extends State<_AiBenchmarkSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('AI Hardware Tier',
+                      Text(AppTranslations.ui('AI Hardware Tier'),
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 11, color: Theme.of(context).hintColor)),
                       const SizedBox(height: 4),
@@ -422,7 +424,7 @@ class _AiBenchmarkSheetState extends State<_AiBenchmarkSheet> {
                 _running ? LucideIcons.loader2 : LucideIcons.play,
                 size: 16,
               ),
-              label: Text(_running ? 'Testing Neural Pipeline...' : 'Run AI Benchmark'),
+              label: Text(_running ? AppTranslations.ui('Testing Neural Pipeline...') : AppTranslations.ui('Run AI Benchmark')),
               onPressed: _running ? null : _runBenchmark,
             ),
           ),
@@ -487,7 +489,7 @@ class _CpuStressSheetState extends State<_CpuStressSheet> {
             children: [
               const Icon(LucideIcons.flame, size: 22, color: AppColors.warning),
               const SizedBox(width: 10),
-              Text('CPU Stress & Throttling Test',
+              Text(AppTranslations.ui('CPU Stress & Throttling Test'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const Spacer(),
@@ -525,7 +527,7 @@ class _CpuStressSheetState extends State<_CpuStressSheet> {
                   ),
                   icon: Icon(_running ? LucideIcons.square : LucideIcons.play,
                       size: 16),
-                  label: Text(_running ? 'Stop' : 'Start Test'),
+                  label: Text(_running ? 'Stop' : AppTranslations.ui('Start Test')),
                   onPressed: _running ? _stopTest : _startTest,
                 ),
               ],
@@ -605,7 +607,7 @@ class _StorageBenchmarkSheetState extends State<_StorageBenchmarkSheet> {
             children: [
               const Icon(LucideIcons.hardDrive, size: 22, color: Dt.accent),
               const SizedBox(width: 10),
-              Text('Storage Speed Benchmark',
+              Text(AppTranslations.ui('Storage Speed Benchmark'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 16, fontWeight: FontWeight.w800)),
               const Spacer(),
@@ -616,7 +618,7 @@ class _StorageBenchmarkSheetState extends State<_StorageBenchmarkSheet> {
             ],
           ),
           const SizedBox(height: 12),
-          Text('Measures internal storage Sequential Read/Write speed.',
+          Text(AppTranslations.ui('Measures internal storage Sequential Read/Write speed.'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 12, color: Theme.of(context).hintColor)),
           const SizedBox(height: 16),
@@ -643,7 +645,7 @@ class _StorageBenchmarkSheetState extends State<_StorageBenchmarkSheet> {
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
               onPressed: _testing ? null : _runBenchmark,
-              child: Text(_testing ? 'Benchmarking...' : 'Run Speed Test'),
+              child: Text(_testing ? 'Benchmarking...' : AppTranslations.ui('Run Speed Test')),
             ),
           ),
           const SizedBox(height: 20),

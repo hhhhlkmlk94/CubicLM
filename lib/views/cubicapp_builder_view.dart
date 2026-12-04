@@ -28,6 +28,8 @@ import '../utils/app_snackbar.dart';
 import '../utils/export_file.dart';
 import 'agent/live_preview.dart';
 
+
+import '../core/app_translations.dart';
 class CubicAppBuilderView extends StatefulWidget {
   const CubicAppBuilderView({super.key});
 
@@ -161,7 +163,7 @@ USER REQUEST: $userPrompt
 
 RULES:
 1. Generate ALL project files in JSON format:
-{"files":[{"path":"relative/path","content":"file content"}]}
+{"files":[{"path":AppTranslations.ui("relative/path"),"content":"file content"}]}
 
 2. Include complete, buildable Kotlin/Android code.
 3. Files MUST include at least:
@@ -338,7 +340,7 @@ Output ONLY the JSON block. No explanation needed.''';
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(backgroundColor: Dt.accent),
                       icon: const Icon(Icons.install_mobile_rounded, size: 18),
-                      label: const Text('Install on this device'),
+                      label: Text(AppTranslations.ui('Install on this device')),
                       onPressed: _installBuiltApk,
                     ),
                   ),
@@ -352,7 +354,7 @@ Output ONLY the JSON block. No explanation needed.''';
                   Expanded(
                     child: FilledButton.icon(
                       icon: const Icon(LucideIcons.refreshCw, size: 16),
-                      label: const Text('Retry build'),
+                      label: Text(AppTranslations.ui('Retry build')),
                       onPressed: _buildOnDevice,
                     ),
                   ),
@@ -424,12 +426,12 @@ Output ONLY the JSON block. No explanation needed.''';
           if (_generatedFiles.isNotEmpty) ...[
             IconButton(
               icon: const Icon(LucideIcons.hammer, size: 18),
-              tooltip: 'Build APK on this device',
+              tooltip: AppTranslations.ui('Build APK on this device'),
               onPressed: _building ? null : _buildOnDevice,
             ),
             IconButton(
               icon: const Icon(LucideIcons.download, size: 18),
-              tooltip: 'Export ZIP',
+              tooltip: AppTranslations.ui('Export ZIP'),
               onPressed: _exportZip,
             ),
           ],
@@ -725,7 +727,7 @@ Output ONLY the JSON block. No explanation needed.''';
           if (Platform.isAndroid)
             OutlinedButton.icon(
               icon: const Icon(LucideIcons.packageOpen, size: 14),
-              label: const Text('Install APK from device'),
+              label: Text(AppTranslations.ui('Install APK from device')),
               onPressed: _installApk,
             ),
         ],
@@ -795,7 +797,7 @@ Output ONLY the JSON block. No explanation needed.''';
       clipBehavior: Clip.antiAlias,
       child: LivePreview(
         htmlContent: _composePreviewHtml(),
-        title: 'Live Preview',
+        title: AppTranslations.ui('Live Preview'),
       ),
     );
   }
@@ -862,7 +864,7 @@ Output ONLY the JSON block. No explanation needed.''';
               TextButton.icon(
                 onPressed: _exportZip,
                 icon: const Icon(LucideIcons.download, size: 14),
-                label: const Text('Export ZIP'),
+                label: Text(AppTranslations.ui('Export ZIP')),
               ),
             ],
           ),
@@ -893,7 +895,7 @@ Output ONLY the JSON block. No explanation needed.''';
   Widget _filesPane(BuildContext context, bool isDark) {
     if (_generatedFiles.isEmpty) {
       return Center(
-        child: Text('Generate a project to see files here.',
+        child: Text(AppTranslations.ui('Generate a project to see files here.'),
             style: GoogleFonts.plusJakartaSans(
                 fontSize: 13, color: Theme.of(context).hintColor)),
       );

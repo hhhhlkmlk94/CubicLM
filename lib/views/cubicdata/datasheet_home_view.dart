@@ -23,6 +23,8 @@ import 'hybrid_view.dart';
 import 'palette_view.dart';
 import 'sheet_view.dart';
 
+
+import '../../core/app_translations.dart';
 CubicDataController datasheetController() {
   try {
     return Get.find<CubicDataController>();
@@ -65,7 +67,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                 fontWeight: FontWeight.w800, fontSize: 19)),
         actions: [
           IconButton(
-            tooltip: 'Search & commands',
+            tooltip: AppTranslations.ui('Search & commands'),
             icon: const Icon(LucideIcons.search, size: 20),
             onPressed: () =>
                 Get.to(() => const DataSheetPaletteView()),
@@ -77,17 +79,17 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                 Get.to(() => const DataSheetDashboardView()),
           ),
           IconButton(
-            tooltip: 'Import vault JSON',
+            tooltip: AppTranslations.ui('Import vault JSON'),
             icon: const Icon(LucideIcons.upload, size: 20),
             onPressed: () => _importVault(),
           ),
           IconButton(
-            tooltip: 'New folder',
+            tooltip: AppTranslations.ui('New folder'),
             icon: const Icon(LucideIcons.folderPlus, size: 20),
             onPressed: () => _newFolder(),
           ),
           IconButton(
-            tooltip: 'About CubicDataSheet',
+            tooltip: AppTranslations.ui('About CubicDataSheet'),
             icon: const Icon(LucideIcons.info, size: 20),
             onPressed: () => _showAbout(context),
           ),
@@ -148,7 +150,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                   const Icon(LucideIcons.tableProperties, size: 44),
             ),
             const SizedBox(height: 16),
-            Text('Your personal sheets',
+            Text(AppTranslations.ui('Your personal sheets'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
@@ -164,7 +166,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
             FilledButton.icon(
               onPressed: () => _newSheet(context),
               icon: const Icon(LucideIcons.plus, size: 18),
-              label: const Text('New spreadsheet'),
+              label: Text(AppTranslations.ui('New spreadsheet')),
             ),
           ],
         ),
@@ -433,7 +435,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
         actions: [
           TextButton(
             onPressed: () => Get.back(),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),
@@ -495,9 +497,9 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
               const BorderRadius.vertical(top: Radius.circular(16)),
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(12),
-            child: Text('New file',
+            child: Text(AppTranslations.ui('New file'),
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -549,18 +551,18 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       BuildContext context, String kind, String seed, String? folderId) {
     final nameCtrl = TextEditingController();
     Get.dialog(AlertDialog(
-      title: const Text('Name your file'),
+      title: Text(AppTranslations.ui('Name your file')),
       content: TextField(
         controller: nameCtrl,
         autofocus: true,
-        decoration: const InputDecoration(
-            hintText: 'Budget 2026', isDense: true),
+        decoration: InputDecoration(
+            hintText: AppTranslations.ui('Budget 2026'), isDense: true),
         onSubmitted: (_) =>
             _createAndOpen(nameCtrl.text, kind, seed, folderId),
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           onPressed: () =>
               _createAndOpen(nameCtrl.text, kind, seed, folderId),
@@ -593,7 +595,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
   void _newFolder() {
     final nameCtrl = TextEditingController();
     Get.dialog(AlertDialog(
-      title: const Text('New folder'),
+      title: Text(AppTranslations.ui('New folder')),
       content: TextField(
         controller: nameCtrl,
         autofocus: true,
@@ -606,7 +608,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           onPressed: () {
             datasheetController().createFolder(nameCtrl.text);
@@ -677,7 +679,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
     final confirmCtrl = TextEditingController();
     var copied = false;
     Get.dialog(AlertDialog(
-      title: const Text('Delete file?',
+      title: Text(AppTranslations.ui('Delete file?'),
           style: TextStyle(color: Colors.red)),
       content: StatefulBuilder(
         builder: (ctx, setState) => Column(
@@ -690,7 +692,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                     style: const TextStyle(fontSize: 13)),
               ),
               IconButton(
-                tooltip: 'Copy name',
+                tooltip: AppTranslations.ui('Copy name'),
                 icon: Icon(
                     copied ? LucideIcons.check : LucideIcons.copy,
                     size: 15,
@@ -717,7 +719,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: confirmCtrl.text.trim() == file.name.trim()
@@ -725,7 +727,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                 : Colors.grey,
           ),
           onPressed: () => _tryDeleteFile(file, confirmCtrl.text),
-          child: const Text('Delete'),
+          child: Text(AppTranslations.ui('Delete')),
         ),
       ],
     ));
@@ -759,13 +761,13 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           onPressed: () {
             datasheetController().renameFile(file.id, nameCtrl.text);
             Get.back();
           },
-          child: const Text('Save'),
+          child: Text(AppTranslations.ui('Save')),
         ),
       ],
     ));
@@ -800,12 +802,12 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
   void _editTags(SmartFile file) {
     final tagCtrl = TextEditingController(text: file.tags.join(', '));
     Get.dialog(AlertDialog(
-      title: const Text('Tags (comma separated)'),
+      title: Text(AppTranslations.ui('Tags (comma separated)')),
       content: TextField(
         controller: tagCtrl,
         autofocus: true,
-        decoration: const InputDecoration(
-            hintText: 'finance, 2026', isDense: true),
+        decoration: InputDecoration(
+            hintText: AppTranslations.ui('finance, 2026'), isDense: true),
         onSubmitted: (_) {
           datasheetController().setTags(
               file.id, tagCtrl.text.split(','));
@@ -814,14 +816,14 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Get.back(), child: const Text('Cancel')),
+            onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
         FilledButton(
           onPressed: () {
             datasheetController()
                 .setTags(file.id, tagCtrl.text.split(','));
             Get.back();
           },
-          child: const Text('Save'),
+          child: Text(AppTranslations.ui('Save')),
         ),
       ],
     ));
@@ -840,7 +842,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
             Get.back();
             final nameCtrl = TextEditingController(text: folder.name);
             Get.dialog(AlertDialog(
-              title: const Text('Rename folder'),
+              title: Text(AppTranslations.ui('Rename folder')),
               content: TextField(
                 controller: nameCtrl,
                 autofocus: true,
@@ -857,7 +859,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
                     c.renameFolder(folder.id, nameCtrl.text);
                     Get.back();
                   },
-                  child: const Text('Save'),
+                  child: Text(AppTranslations.ui('Save')),
                 ),
               ],
             ));
@@ -866,7 +868,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
         ListTile(
           dense: true,
           leading: const Icon(LucideIcons.filePlus, size: 18),
-          title: const Text('New spreadsheet here'),
+          title: Text(AppTranslations.ui('New spreadsheet here')),
           onTap: () {
             final file = c.createFile(
                 WorkspaceType.spreadsheet, 'Untitled sheet',
@@ -878,12 +880,12 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
         ListTile(
           dense: true,
           leading: const Icon(LucideIcons.folderPlus, size: 18),
-          title: const Text('New subfolder'),
+          title: Text(AppTranslations.ui('New subfolder')),
           onTap: () {
             Get.back();
             final nameCtrl = TextEditingController();
             Get.dialog(AlertDialog(
-              title: const Text('New subfolder'),
+              title: Text(AppTranslations.ui('New subfolder')),
               content: TextField(
                 controller: nameCtrl,
                 autofocus: true,
@@ -912,7 +914,7 @@ class _DataSheetHomeViewState extends State<DataSheetHomeView> {
           dense: true,
           leading:
               const Icon(LucideIcons.trash2, size: 18, color: Colors.red),
-          title: const Text('Delete folder',
+          title: Text(AppTranslations.ui('Delete folder'),
               style: TextStyle(color: Colors.red)),
           onTap: () {
             c.deleteFolder(folder.id);
@@ -947,13 +949,13 @@ class DataSheetTrashView extends StatelessWidget {
               ? const SizedBox.shrink()
               : TextButton(
                   onPressed: () => Get.dialog(AlertDialog(
-                    title: const Text('Empty trash?'),
+                    title: Text(AppTranslations.ui('Empty trash?')),
                     content: const Text(
                         'Everything in trash is deleted forever.'),
                     actions: [
                       TextButton(
                           onPressed: () => Get.back(),
-                          child: const Text('Cancel')),
+                          child: Text(AppTranslations.ui('Cancel'))),
                       FilledButton(
                         onPressed: () {
                           c.purgeTrash();
@@ -963,13 +965,13 @@ class DataSheetTrashView extends StatelessWidget {
                       ),
                     ],
                   )),
-                  child: const Text('Empty all'),
+                  child: Text(AppTranslations.ui('Empty all')),
                 )),
         ],
       ),
       body: Obx(() {
         if (c.trash.isEmpty) {
-          return const Center(child: Text('Trash is empty.'));
+          return Center(child: Text(AppTranslations.ui('Trash is empty.')));
         }
         return ListView.builder(
           padding: const EdgeInsets.all(16),
@@ -1001,7 +1003,7 @@ class DataSheetTrashView extends StatelessWidget {
                   },
                 ),
                 IconButton(
-                  tooltip: 'Delete forever',
+                  tooltip: AppTranslations.ui('Delete forever'),
                   icon: const Icon(LucideIcons.trash2,
                       size: 18, color: Colors.red),
                   onPressed: () => c.purgeTrashItem(t.id),

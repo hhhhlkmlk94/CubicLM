@@ -177,7 +177,7 @@ extension SlideDeckControllerEdit on SlideDeckController {
     if (slides.isEmpty) return;
     final tocPoints = slides.skip(1).take(10).map((s) => s.title).toList();
     final tocSlide = Slide(
-      title: 'Table of Contents',
+      title: AppTranslations.ui('Table of Contents'),
       points: tocPoints,
       layout: 'bullets',
       notes: 'Overview of the presentation topics.',
@@ -192,7 +192,7 @@ extension SlideDeckControllerEdit on SlideDeckController {
     if (index < 0 || index >= slides.length || generating.value) return;
     final s = slides[index];
     final q = s.imagePrompt.isNotEmpty ? s.imagePrompt : '${topic.value}: ${s.title}';
-    
+
     stockImageBusyIndex.value = index;
     try {
       // We'll use WebFetchService to "search" for image URLs.
@@ -407,7 +407,7 @@ extension SlideDeckControllerEdit on SlideDeckController {
   }
 
   void addBlank() {
-    slides.add(Slide(title: 'New slide', points: []));
+    slides.add(Slide(title: AppTranslations.ui('New slide'), points: []));
   }
 
   void deleteSlide(int index) {

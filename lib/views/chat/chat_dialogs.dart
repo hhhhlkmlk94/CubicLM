@@ -17,6 +17,8 @@ import '../../utils/prompt_export.dart';
 import '../../utils/web_download.dart';
 import '../../widgets/app_ui.dart';
 
+
+import '../../core/app_translations.dart';
 /// Chat dialogs + session export helpers.
 /// Extracted from views/chat_view.dart.
 
@@ -141,13 +143,13 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppSheetHeader(
-                title: 'Export chat',
+                title: AppTranslations.ui('Export chat'),
                 onClose: () => Navigator.pop(sheetCtx)),
             const SizedBox(height: 8),
             ListTile(
               leading: const Icon(Icons.picture_as_pdf_rounded, color: AppColors.error),
-              title: const Text('Export as PDF'),
-              subtitle: const Text('Professional paginated document'),
+              title: Text(AppTranslations.ui('Export as PDF')),
+              subtitle: Text(AppTranslations.ui('Professional paginated document')),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session, asPdf: true);
@@ -155,8 +157,8 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
             ),
             ListTile(
               leading: const Icon(Icons.image_rounded, color: AppColors.success),
-              title: const Text('Export as Image'),
-              subtitle: const Text('High-resolution screenshot'),
+              title: Text(AppTranslations.ui('Export as Image')),
+              subtitle: Text(AppTranslations.ui('High-resolution screenshot')),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session, asImage: true);
@@ -164,8 +166,8 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
             ),
             ListTile(
               leading: const Icon(Icons.description_outlined, color: AppColors.primary),
-              title: const Text('Export as Markdown'),
-              subtitle: const Text('Perfect for documentation'),
+              title: Text(AppTranslations.ui('Export as Markdown')),
+              subtitle: Text(AppTranslations.ui('Perfect for documentation')),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session);
@@ -173,8 +175,8 @@ Future<void> exportSession(BuildContext context, ChatSession session) async {
             ),
             ListTile(
               leading: const Icon(Icons.text_fields_rounded, color: Dt.textSecondary),
-              title: const Text('Export as Plain Text'),
-              subtitle: const Text('Simple and lightweight'),
+              title: Text(AppTranslations.ui('Export as Plain Text')),
+              subtitle: Text(AppTranslations.ui('Simple and lightweight')),
               onTap: () {
                 Navigator.pop(sheetCtx);
                 _doExport(context, session, asTxt: true);
@@ -334,7 +336,7 @@ void showChatActionsSheet(
             leading: Icon(LucideIcons.share2,
                 size: 22,
                 color: isDark ? AppColors.textPrimary : Dt.textPrimary),
-            title: Text('Export as Markdown',
+            title: Text(AppTranslations.ui('Export as Markdown'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w600)),
             onTap: () {
@@ -348,7 +350,7 @@ void showChatActionsSheet(
             leading: Icon(LucideIcons.fileText,
                 size: 22,
                 color: isDark ? AppColors.textPrimary : Dt.textPrimary),
-            title: Text('Export as Text (.txt)',
+            title: Text(AppTranslations.ui('Export as Text (.txt)'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w600)),
             onTap: () {
@@ -362,7 +364,7 @@ void showChatActionsSheet(
             leading: Icon(LucideIcons.fileDown,
                 size: 22,
                 color: isDark ? AppColors.textPrimary : Dt.textPrimary),
-            title: Text('Export as PDF',
+            title: Text(AppTranslations.ui('Export as PDF'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w600)),
             onTap: () {
@@ -380,7 +382,7 @@ void showChatActionsSheet(
                   ? AppColors.primary
                   : (isDark ? AppColors.textPrimary : Dt.textPrimary),
             ),
-            title: Text(session.pinned ? 'Unpin chat' : 'Pin to top',
+            title: Text(session.pinned ? AppTranslations.ui('Unpin chat') : AppTranslations.ui('Pin to top'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w600)),
             onTap: () {
@@ -422,7 +424,7 @@ void showChatActionsSheet(
               size: 22,
               color: isDark ? AppColors.textPrimary : Dt.textPrimary,
             ),
-            title: Text(session.archived ? 'Unarchive chat' : 'Archive chat',
+            title: Text(session.archived ? AppTranslations.ui('Unarchive chat') : AppTranslations.ui('Archive chat'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w600)),
             onTap: () {
@@ -436,7 +438,7 @@ void showChatActionsSheet(
             leading: Icon(Icons.delete_outline_rounded,
                 size: 22,
                 color: isDark ? AppColors.textPrimary : Dt.textPrimary),
-            title: Text('Delete chat',
+            title: Text(AppTranslations.ui('Delete chat'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w600)),
             onTap: () {
@@ -462,7 +464,7 @@ void showLabelDialog(BuildContext context, ChatSession session, bool isDark) {
     builder: (ctx) => AlertDialog(
       backgroundColor: Theme.of(context).cardColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Text('Chat label',
+      title: Text(AppTranslations.ui('Chat label'),
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -474,7 +476,7 @@ void showLabelDialog(BuildContext context, ChatSession session, bool isDark) {
             textCapitalization: TextCapitalization.words,
             style: GoogleFonts.plusJakartaSans(fontSize: 14),
             decoration: InputDecoration(
-              hintText: 'e.g. work, study…',
+              hintText: AppTranslations.ui('e.g. work, study…'),
               hintStyle: GoogleFonts.plusJakartaSans(
                   fontSize: 13, color: AppColors.textMuted),
               border:
@@ -508,7 +510,7 @@ void showLabelDialog(BuildContext context, ChatSession session, bool isDark) {
             _c.setLabel(session.id, '');
             Navigator.pop(ctx);
           },
-          child: Text('Clear',
+          child: Text(AppTranslations.ui('Clear'),
               style: GoogleFonts.plusJakartaSans(color: AppColors.textMuted)),
         ),
         FilledButton(
@@ -516,7 +518,7 @@ void showLabelDialog(BuildContext context, ChatSession session, bool isDark) {
             _c.setLabel(session.id, c.text);
             Navigator.pop(ctx);
           },
-          child: const Text('Save'),
+          child: Text(AppTranslations.ui('Save')),
         ),
       ],
     ),
@@ -530,7 +532,7 @@ void showPersonaDialog(BuildContext context, ChatSession session, bool isDark) {
     builder: (ctx) => AlertDialog(
       backgroundColor: Theme.of(context).cardColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Text('Chat persona',
+      title: Text(AppTranslations.ui('Chat persona'),
           style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -549,7 +551,7 @@ void showPersonaDialog(BuildContext context, ChatSession session, bool isDark) {
             minLines: 2,
             style: GoogleFonts.plusJakartaSans(fontSize: 14),
             decoration: InputDecoration(
-              hintText: 'e.g. Reply like a strict Bengali teacher…',
+              hintText: AppTranslations.ui('e.g. Reply like a strict Bengali teacher…'),
               hintStyle: GoogleFonts.plusJakartaSans(
                   fontSize: 13, color: AppColors.textMuted),
               border:
@@ -565,7 +567,7 @@ void showPersonaDialog(BuildContext context, ChatSession session, bool isDark) {
             _c.setPersona(session.id, '');
             Navigator.pop(ctx);
           },
-          child: Text('Clear',
+          child: Text(AppTranslations.ui('Clear'),
               style: GoogleFonts.plusJakartaSans(color: AppColors.textMuted)),
         ),
         FilledButton(
@@ -573,7 +575,7 @@ void showPersonaDialog(BuildContext context, ChatSession session, bool isDark) {
             _c.setPersona(session.id, c.text);
             Navigator.pop(ctx);
           },
-          child: const Text('Save'),
+          child: Text(AppTranslations.ui('Save')),
         ),
       ],
     ),

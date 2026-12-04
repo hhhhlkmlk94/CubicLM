@@ -18,6 +18,8 @@ import 'gallery_view.dart';
 import 'storage_status_bar.dart';
 import '../widgets/app_ui.dart';
 
+
+import '../core/app_translations.dart';
 class ModelView extends GetView<ModelController> {
   const ModelView({super.key});
 
@@ -25,7 +27,7 @@ class ModelView extends GetView<ModelController> {
   Widget build(BuildContext context) {
     final bg = Theme.of(context).scaffoldBackgroundColor;
     final isBold = Get.isRegistered<SettingsController>() && Get.find<SettingsController>().isBoldTheme.value;
-    
+
     return Scaffold(
       backgroundColor: bg,
       appBar: AppBar(
@@ -57,7 +59,7 @@ class ModelView extends GetView<ModelController> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.file_upload_outlined),
-                  tooltip: 'Import from Storage',
+                  tooltip: AppTranslations.ui('Import from Storage'),
                   onPressed: () => controller.importModelFromStorage(),
                 ),
               ],
@@ -194,7 +196,7 @@ class ModelView extends GetView<ModelController> {
             ),
           ),
           PopupMenuButton<String>(
-            tooltip: 'Sort models',
+            tooltip: AppTranslations.ui('Sort models'),
             onSelected: (v) =>
                 controller.sortSmallestFirst.value = (v == 'size'),
             itemBuilder: (_) => [
@@ -489,7 +491,7 @@ class ModelView extends GetView<ModelController> {
             Icon(LucideIcons.gauge, size: 16, color: Theme.of(context).primaryColor),
             const SizedBox(width: 8),
             Expanded(
-              child: Text('Usage (estimate)',
+              child: Text(AppTranslations.ui('Usage (estimate)'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 13, fontWeight: FontWeight.w800)),
             ),
@@ -690,7 +692,7 @@ class ModelView extends GetView<ModelController> {
                     : Colors.black.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Text('Sync now',
+              child: Text(AppTranslations.ui('Sync now'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -706,7 +708,7 @@ class ModelView extends GetView<ModelController> {
       BuildContext context, CloudModelController cloudModels) {
     const options = [6, 12, 24, 48, 168];
     Get.dialog(AlertDialog(
-      title: const Text('Model sync interval'),
+      title: Text(AppTranslations.ui('Model sync interval')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -732,7 +734,7 @@ class ModelView extends GetView<ModelController> {
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Get.back(), child: const Text('Close')),
+        TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Close'))),
       ],
     ));
   }
@@ -830,7 +832,7 @@ class _LocalSearchBoxState extends State<_LocalSearchBox> {
       onChanged: (_) => setState(() {}),
       style: GoogleFonts.plusJakartaSans(fontSize: 13),
       decoration: InputDecoration(
-        hintText: 'Search local models…',
+        hintText: AppTranslations.ui('Search local models…'),
         hintStyle: GoogleFonts.plusJakartaSans(fontSize: 13),
         prefixIcon: const Icon(LucideIcons.search, size: 17),
         suffixIcon: _ctrl.text.isEmpty
@@ -889,7 +891,7 @@ class _ProviderSearchBoxState extends State<_ProviderSearchBox> {
         onChanged: (_) => setState(() {}),
         style: GoogleFonts.plusJakartaSans(fontSize: 12),
         decoration: InputDecoration(
-          hintText: 'Search providers',
+          hintText: AppTranslations.ui('Search providers'),
           hintStyle: GoogleFonts.plusJakartaSans(fontSize: 12),
           prefixIcon: const Icon(LucideIcons.search, size: 15),
           suffixIcon: _ctrl.text.isEmpty

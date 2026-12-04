@@ -24,6 +24,8 @@ import 'device_info_tab_sensors.dart';
 import 'device_info_tab_system.dart';
 import 'device_info_thermal.dart';
 
+
+import '../core/app_translations.dart';
 /// CubicDevice Info — on-device hardware dashboard (Toolkit feature).
 /// Thin shell: one tab widget per file under
 /// views/device_info_tab_*.dart.
@@ -227,12 +229,12 @@ class _DeviceInfoViewState extends State<DeviceInfoView> {
           icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () => Get.back(),
         ),
-        title: Text('CubicDevice Info',
+        title: Text(AppTranslations.ui('CubicDevice Info'),
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
         actions: [
           IconButton(
-            tooltip: 'Search',
+            tooltip: AppTranslations.ui('Search'),
             icon: const Icon(LucideIcons.search, size: 18),
             onPressed: () async {
               final tab = await showSearch<int?>(
@@ -243,12 +245,12 @@ class _DeviceInfoViewState extends State<DeviceInfoView> {
             },
           ),
           IconButton(
-            tooltip: 'Share report',
+            tooltip: AppTranslations.ui('Share report'),
             icon: const Icon(LucideIcons.share2, size: 18),
             onPressed: () => shareDeviceReport(),
           ),
           IconButton(
-            tooltip: 'Quick Tab Jump',
+            tooltip: AppTranslations.ui('Quick Tab Jump'),
             icon: const Icon(LucideIcons.layoutGrid, size: 18),
             onPressed: () => _showTabGridModal(context),
           ),

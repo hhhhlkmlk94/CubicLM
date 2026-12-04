@@ -25,7 +25,7 @@ extension AgentControllerGeneration on AgentController {
     step('thinking', 'Planning the change…');
     String? beforeCp;
     try {
-      beforeCp = await _ws.saveCheckpoint(p.id, label: 'Before modify');
+      beforeCp = await _ws.saveCheckpoint(p.id, label: AppTranslations.ui('Before modify'));
       // Snapshot pre-modify contents for the diff view. Live partial
       // writes land on disk mid-stream, so "old" must come from BEFORE
       // generation — never from post-stream disk reads.
@@ -53,7 +53,7 @@ extension AgentControllerGeneration on AgentController {
             'Return a files-JSON object with ONLY new or fully-rewritten changed files.',
         system:
             '${webSystemPrompt(
-              framework: p.framework, 
+              framework: p.framework,
               brandIdentity: brandIdentity,
               library: selectedLibrary.value,
               designSystem: selectedDesignSystem.value,
@@ -76,14 +76,14 @@ extension AgentControllerGeneration on AgentController {
       lastDeletions.value = 0;
       final truncated = <String>[];
       final parsed = _parseChecked(raw, truncated);
-      
+
       pendingChanges.clear();
       for (final f in parsed) {
         final old = before[f.path] ?? await _ws.readFile(p.id, f.path);
         _calculateDiffStats(old ?? '', f.content);
         pendingChanges[f.path] = {'old': old ?? '', 'new': f.content};
       }
-      
+
       if (pendingChanges.isNotEmpty) {
         reviewingChanges.value = true;
         term('✓ change ready for review');
@@ -92,7 +92,7 @@ extension AgentControllerGeneration on AgentController {
         term('! no changes generated');
         step('error', 'No changes generated.');
       }
-      
+
       _snapshotActivity();
       _say('assistant', 'I\'ve generated the changes. Please review them in the diff view.');
       _markLastAssistantWithBuild();
@@ -212,7 +212,7 @@ extension AgentControllerGeneration on AgentController {
             'Every file listed in the plan MUST be included with complete, '
             'working code. No placeholders.',
         system: webSystemPrompt(
-          framework: framework.value, 
+          framework: framework.value,
           brandIdentity: brandIdentity,
           library: selectedLibrary.value,
           designSystem: selectedDesignSystem.value,
@@ -367,7 +367,7 @@ extension AgentControllerGeneration on AgentController {
     buildStatus.value = 'Fixing error…';
     term('⚙ auto-fix round $_autoRounds/${AgentController.maxRepairRounds}…');
     try {
-      await _ws.saveCheckpoint(p.id, label: 'Before auto-fix');
+      await _ws.saveCheckpoint(p.id, label: AppTranslations.ui('Before auto-fix'));
       final projContext = await _projectContext(p.id, err);
       final raw = await _ask(
         prompt: 'Fix this runtime error in the "${p.name}" '
@@ -381,7 +381,7 @@ extension AgentControllerGeneration on AgentController {
             '(complete new contents).',
         system:
             '${webSystemPrompt(
-              framework: p.framework, 
+              framework: p.framework,
               brandIdentity: brandIdentity,
               library: selectedLibrary.value,
               designSystem: selectedDesignSystem.value,
@@ -391,7 +391,7 @@ extension AgentControllerGeneration on AgentController {
       final truncated = <String>[];
       final parsed = _parseChecked(raw, truncated);
       if (_cancelled) return;
-      
+
       pendingChanges.clear();
       final currentFiles = await _projectContents(p.id);
       for (final f in parsed) {
@@ -411,7 +411,7 @@ extension AgentControllerGeneration on AgentController {
       _snapshotActivity();
       _say('assistant', 'I\'ve diagnosed the error and prepared a fix. Please review it in the diff view.');
       _markLastAssistantWithBuild();
-      
+
       AppSnackbar.showTop(
         'Auto-fix ready',
         'Review the suggested fixes.',
@@ -483,7 +483,7 @@ extension AgentControllerGeneration on AgentController {
       } else {
         final truncated = <String>[];
         final parsed = _parseChecked(raw, truncated);
-        await _ws.saveCheckpoint(p.id, label: 'Before auto-test fix');
+        await _ws.saveCheckpoint(p.id, label: AppTranslations.ui('Before auto-test fix'));
         var applied = 0;
         for (final f in parsed) {
           final werr = await _ws.writeFile(p.id, f.path, f.content);
@@ -539,10 +539,10 @@ extension AgentControllerGeneration on AgentController {
     // Prioritization logic
     if (userPrompt != null && userPrompt.isNotEmpty) {
       final promptLower = userPrompt.toLowerCase();
-      
+
       // 1. Check for explicit file mentions
       final mentioned = sortedFiles.where((f) => promptLower.contains(f.toLowerCase())).toList();
-      
+
       // 2. Check for symbol mentions (functions, components)
       final symbols = await scanProjectSymbols();
       final mentionedBySymbol = <String>{};
@@ -566,7 +566,7 @@ extension AgentControllerGeneration on AgentController {
     var used = 0;
     for (final path in sortedFiles) {
       final content = await _ws.readFile(projectId, path) ?? '';
-      
+
       // If we're getting close to the limit, start truncating less relevant files
       int maxFileChars = 8000;
       if (used > AgentController.maxContextChars * 0.7) maxFileChars = 2000;
@@ -631,7 +631,7 @@ extension AgentControllerGeneration on AgentController {
 
     list.add('Polish the typography');
     list.add('Add glassmorphism styles');
-    
+
     suggestions.assignAll(list.take(5).toList());
   }
 }

@@ -15,6 +15,8 @@ import '../theme/design_tokens.dart';
 import '../utils/app_snackbar.dart';
 import '../utils/export_file.dart';
 
+
+import '../core/app_translations.dart';
 /// Live count of saved files (consumed by the LogView tab label).
 final ValueNotifier<int> savedFilesCount = ValueNotifier<int>(0);
 
@@ -142,11 +144,11 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+              child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: Text(AppTranslations.ui('Delete')),
           ),
         ],
       ),
@@ -316,7 +318,7 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
                 size: 40,
                 color: Theme.of(context).hintColor.withValues(alpha: 0.4)),
             const SizedBox(height: 12),
-            Text('No saved files yet',
+            Text(AppTranslations.ui('No saved files yet'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -391,7 +393,7 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
                         : Theme.of(context).hintColor,
                   ),
                   const SizedBox(width: 6),
-                  Text('Mark all',
+                  Text(AppTranslations.ui('Mark all'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12, fontWeight: FontWeight.w700)),
                 ],
@@ -407,13 +409,13 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
                     color: Dt.accent)),
             const SizedBox(width: 6),
             IconButton(
-              tooltip: 'Share selected',
+              tooltip: AppTranslations.ui('Share selected'),
               icon: Icon(LucideIcons.share2,
                   size: 18, color: Theme.of(context).hintColor),
               onPressed: () => _shareFiles(_selectedFiles),
             ),
             IconButton(
-              tooltip: 'Delete selected',
+              tooltip: AppTranslations.ui('Delete selected'),
               icon: const Icon(LucideIcons.trash2,
                   size: 18, color: AppColors.error),
               onPressed: () => _deleteFiles(_selectedFiles),
@@ -477,7 +479,7 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(folder.isEmpty ? 'CubicLM (root)' : folder,
+                          Text(folder.isEmpty ? AppTranslations.ui('CubicLM (root)') : folder,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: GoogleFonts.plusJakartaSans(
@@ -620,7 +622,7 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
                 onPressed: () => _viewFile(f),
               ),
               IconButton(
-                tooltip: 'Share',
+                tooltip: AppTranslations.ui('Share'),
                 visualDensity: VisualDensity.compact,
                 icon: Icon(LucideIcons.share2,
                     size: 15, color: Theme.of(context).hintColor),
@@ -675,7 +677,7 @@ class LogSavedFilesTabState extends State<LogSavedFilesTab> {
         'docs' => 'Documents',
         'data' => 'Data',
         'code' => 'Code',
-        'text' => 'Text & Logs',
+        'text' => AppTranslations.ui('Text & Logs'),
         _ => 'Other',
       };
 

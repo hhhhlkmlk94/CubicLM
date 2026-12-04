@@ -19,6 +19,8 @@ import '../theme/design_tokens.dart';
 import '../utils/app_snackbar.dart';
 import 'app_ui.dart';
 
+
+import '../core/app_translations.dart';
 Color _statusColor(CliStatus s) {
   switch (s) {
     case CliStatus.ready:
@@ -58,7 +60,7 @@ void showCliManagerSheet(BuildContext context) {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           AppSheetHeader(
-              title: 'Installed CLI Tools',
+              title: AppTranslations.ui('Installed CLI Tools'),
               onClose: () => Navigator.pop(sheetCtx)),
           Flexible(
             child: Obx(() {
@@ -87,7 +89,7 @@ void showCliManagerSheet(BuildContext context) {
             child: FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: Dt.accent),
               icon: const Icon(LucideIcons.plus, size: 18),
-              label: const Text('Install CLI'),
+              label: Text(AppTranslations.ui('Install CLI')),
               onPressed: () {
                 Navigator.pop(sheetCtx);
                 showCliCatalogSheet(context);
@@ -145,7 +147,7 @@ Widget _cliRow(BuildContext context, BuildContext sheetCtx,
             Navigator.pop(sheetCtx);
             c.openCli(m.id);
           },
-          child: const Text('Open'),
+          child: Text(AppTranslations.ui('Open')),
         ),
       // Unhealthy states get an inline Fix shortcut (§13) — full
       // actions stay in the detail sheet to keep cards clean (§5).
@@ -164,7 +166,7 @@ Widget _cliRow(BuildContext context, BuildContext sheetCtx,
                   fontWeight: FontWeight.w700, color: AppColors.error)),
         ),
       IconButton(
-        tooltip: 'More actions',
+        tooltip: AppTranslations.ui('More actions'),
         icon: const Icon(LucideIcons.moreVertical, size: 18),
         onPressed: () {
           Navigator.pop(sheetCtx);
@@ -193,16 +195,16 @@ Widget _storageFooter(BuildContext sheetCtx, CliManagerService mgr) {
         TextButton(
           onPressed: () async {
             final ok = await Get.dialog<bool>(AlertDialog(
-              title: const Text('Clear npm cache?'),
+              title: Text(AppTranslations.ui('Clear npm cache?')),
               content: const Text(
                   'Only the download cache is removed. Installed CLIs and runtimes stay.'),
               actions: [
                 TextButton(
                     onPressed: () => Get.back(result: false),
-                    child: const Text('Cancel')),
+                    child: Text(AppTranslations.ui('Cancel'))),
                 FilledButton(
                     onPressed: () => Get.back(result: true),
-                    child: const Text('Clear')),
+                    child: Text(AppTranslations.ui('Clear'))),
               ],
             ));
             if (ok != true) return;
@@ -214,7 +216,7 @@ Widget _storageFooter(BuildContext sheetCtx, CliManagerService mgr) {
                   logHistory: false);
             }
           },
-          child: const Text('Clear cache'),
+          child: Text(AppTranslations.ui('Clear cache')),
         ),
       ]);
     },
@@ -239,7 +241,7 @@ void showCliCatalogSheet(BuildContext context) {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           AppSheetHeader(
-              title: 'Install CLI',
+              title: AppTranslations.ui('Install CLI'),
               onClose: () => Navigator.pop(sheetCtx)),
           Flexible(
             child: Obx(() {
@@ -539,7 +541,7 @@ class _CliOpSheetState extends State<_CliOpSheet> {
               width: double.infinity,
               child: OutlinedButton(
                 onPressed: () => setState(() => _cancelled = true),
-                child: const Text('Cancel'),
+                child: Text(AppTranslations.ui('Cancel')),
               ),
             )
           else if (_done)
@@ -569,7 +571,7 @@ class _CliOpSheetState extends State<_CliOpSheet> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Close'),
+                  child: Text(AppTranslations.ui('Close')),
                 ),
               ),
               const SizedBox(width: 8),
@@ -660,13 +662,13 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                         Navigator.pop(sheetCtx);
                         c.openCli(m.id);
                       },
-                      child: const Text('Open'),
+                      child: Text(AppTranslations.ui('Open')),
                     ),
                   ),
                 const SizedBox(height: 8),
                 _detailAction(
                   icon: LucideIcons.checkCircle2,
-                  label: 'Verify installation',
+                  label: AppTranslations.ui('Verify installation'),
                   busy: mgr.busyIds.contains(m.id),
                   onTap: () async {
                     final s = await mgr.verify(m);
@@ -679,7 +681,7 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                     mgr.isRegistered(m.id)) ...[
                   _detailAction(
                     icon: LucideIcons.arrowUpCircle,
-                    label: 'Update to latest',
+                    label: AppTranslations.ui('Update to latest'),
                     busy: mgr.busyIds.contains(m.id),
                     onTap: () {
                       Navigator.pop(sheetCtx);
@@ -696,7 +698,7 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                   ),
                   _detailAction(
                     icon: LucideIcons.wrench,
-                    label: 'Repair installation',
+                    label: AppTranslations.ui('Repair installation'),
                     busy: mgr.busyIds.contains(m.id),
                     onTap: () {
                       Navigator.pop(sheetCtx);
@@ -725,7 +727,7 @@ void showCliDetailSheet(BuildContext context, CliManifest m) {
                           TextButton(
                               onPressed: () =>
                                   Get.back(result: false),
-                              child: const Text('Cancel')),
+                              child: Text(AppTranslations.ui('Cancel'))),
                           FilledButton(
                             style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.error),
@@ -840,13 +842,13 @@ void showRecentCommandsSheet(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           AppSheetHeader(
-              title: 'Recent commands',
+              title: AppTranslations.ui('Recent commands'),
               onClose: () => Navigator.pop(sheetCtx)),
           Flexible(
             child: Obx(() => mgr.recentCommands.isEmpty
                 ? Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Text('No commands yet.',
+                    child: Text(AppTranslations.ui('No commands yet.'),
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             color:
@@ -891,7 +893,7 @@ void showRecentCommandsSheet(
 void showCliDetectedDialog(CliManifest m, String version) {
   final mgr = Get.find<CliManagerService>();
   Get.dialog(AlertDialog(
-    title: const Text('New CLI detected'),
+    title: Text(AppTranslations.ui('New CLI detected')),
     content: Text(
         '${m.displayName}${version.isNotEmpty ? ' $version' : ''} is now available from the terminal.\n\nAdd to Installed CLI Tools?'),
     actions: [

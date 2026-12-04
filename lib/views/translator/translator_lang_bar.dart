@@ -6,6 +6,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import '../../controllers/translator_controller.dart';
 import '../../theme/design_tokens.dart';
 
+
+import '../../core/app_translations.dart';
 /// Source | swap | target language pickers.
 class TranslatorLangBar extends StatelessWidget {
   final TranslatorController c;
@@ -67,7 +69,7 @@ class TranslatorLangBar extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: 'Swap languages',
+              tooltip: AppTranslations.ui('Swap languages'),
               onPressed: src == 'auto' ? null : c.swap,
               icon: const Icon(LucideIcons.arrowLeftRight, size: 18),
               color: Dt.accent,

@@ -18,6 +18,8 @@ import '../services/cubicweb/cubicweb_logger.dart';
 import '../theme/design_tokens.dart';
 import '../utils/app_snackbar.dart';
 
+
+import '../core/app_translations.dart';
 class SystemLogsView extends StatefulWidget {
   const SystemLogsView({super.key});
 
@@ -65,8 +67,8 @@ class _SystemLogsViewState extends State<SystemLogsView> {
       logger = Get.find<CubicWebLogger>();
     } catch (_) {
       return Scaffold(
-        appBar: AppBar(title: const Text('CubicWeb System Logs')),
-        body: const Center(child: Text('Logger unavailable.')),
+        appBar: AppBar(title: Text(AppTranslations.ui('CubicWeb System Logs'))),
+        body: Center(child: Text(AppTranslations.ui('Logger unavailable.'))),
       );
     }
     return Scaffold(
@@ -77,7 +79,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('CubicWeb System Logs',
+            Text(AppTranslations.ui('CubicWeb System Logs'),
                 style: GoogleFonts.plusJakartaSans(
                     fontWeight: FontWeight.w800,
                     fontSize: 18,
@@ -104,7 +106,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
               onChanged: (v) => setState(() => _query = v),
               style: GoogleFonts.plusJakartaSans(fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Search code, message, project, command…',
+                hintText: AppTranslations.ui('Search code, message, project, command…'),
                 hintStyle: GoogleFonts.plusJakartaSans(fontSize: 13, color: Theme.of(context).hintColor.withValues(alpha: 0.7)),
                 prefixIcon: Icon(LucideIcons.search, size: 18, color: Theme.of(context).hintColor),
                 suffixIcon: _query.isEmpty
@@ -135,23 +137,23 @@ class _SystemLogsViewState extends State<SystemLogsView> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Clear logs',
+            tooltip: AppTranslations.ui('Clear logs'),
             icon: const Icon(LucideIcons.trash2, size: 20),
             onPressed: () async {
               final ok = await Get.dialog<bool>(AlertDialog(
-                title: Text('Clear System Logs?', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
+                title: Text(AppTranslations.ui('Clear System Logs?'), style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
                 content: Text(
                     'Removes all stored diagnostics (in-memory + persisted).',
                     style: GoogleFonts.plusJakartaSans()),
                 actions: [
                   TextButton(
                       onPressed: () => Get.back(result: false),
-                      child: Text('Cancel', style: GoogleFonts.plusJakartaSans())),
+                      child: Text(AppTranslations.ui('Cancel'), style: GoogleFonts.plusJakartaSans())),
                   FilledButton(
                     style: FilledButton.styleFrom(
                         backgroundColor: AppColors.error),
                     onPressed: () => Get.back(result: true),
-                    child: Text('Clear', style: GoogleFonts.plusJakartaSans()),
+                    child: Text(AppTranslations.ui('Clear'), style: GoogleFonts.plusJakartaSans()),
                   ),
                 ],
               ));
@@ -397,7 +399,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                                 children: [
                                   const Icon(LucideIcons.alertTriangle, size: 12, color: AppColors.error),
                                   const SizedBox(width: 4),
-                                  Text("Environment Issue — AI can't fix automatically",
+                                  Text(AppTranslations.ui("Environment Issue — AI can't fix automatically"),
                                       style: GoogleFonts.plusJakartaSans(
                                           fontSize: 10,
                                           fontWeight: FontWeight.bold,
@@ -492,7 +494,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                 ),
               ),
               const SizedBox(height: 16),
-              Text('Log Message', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold)),
+              Text(AppTranslations.ui('Log Message'), style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
               SelectableText(e.message,
                   style: GoogleFonts.plusJakartaSans(fontSize: 13, height: 1.5, color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.85))),
@@ -500,7 +502,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                 const SizedBox(height: 16),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
-                  title: Text('Technical details & evidence',
+                  title: Text(AppTranslations.ui('Technical details & evidence'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700)),
@@ -531,7 +533,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                     AppSnackbar.showTop('Copied', 'Error summary copied.', logHistory: false);
                   },
                   icon: const Icon(LucideIcons.copy, size: 16),
-                  label: const Text('Copy Error'),
+                  label: Text(AppTranslations.ui('Copy Error')),
                 ),
                 OutlinedButton.icon(
                   onPressed: () {
@@ -540,7 +542,7 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                     AppSnackbar.showTop('Copied', 'Full details copied.', logHistory: false);
                   },
                   icon: const Icon(LucideIcons.clipboardList, size: 16),
-                  label: const Text('Copy Details'),
+                  label: Text(AppTranslations.ui('Copy Details')),
                 ),
                 if (e.fallbackAvailable == 'USE_CLOUD_RUNTIME' && c != null)
                   FilledButton.icon(
@@ -550,12 +552,12 @@ class _SystemLogsViewState extends State<SystemLogsView> {
                       c.useCloudFallback();
                     },
                     icon: const Icon(LucideIcons.cloud, size: 16),
-                    label: const Text('Use Cloud'),
+                    label: Text(AppTranslations.ui('Use Cloud')),
                   ),
                 OutlinedButton.icon(
                   onPressed: () => Get.back(),
                   icon: const Icon(LucideIcons.cornerUpLeft, size: 16),
-                  label: const Text('Close'),
+                  label: Text(AppTranslations.ui('Close')),
                 ),
               ]),
             ],

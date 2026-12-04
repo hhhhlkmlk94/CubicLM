@@ -222,7 +222,7 @@ extension _BrowserSheetsMenu on _BrowserViewState {
                   ),
                   IconButton(
                     icon: const Icon(LucideIcons.eraser, size: 20),
-                    tooltip: 'Clear Data',
+                    tooltip: AppTranslations.ui('Clear Data'),
                     onPressed: () {
                       Get.back();
                       _clearBrowsingData(tab);
@@ -230,7 +230,7 @@ extension _BrowserSheetsMenu on _BrowserViewState {
                   ),
                   IconButton(
                     icon: const Icon(LucideIcons.search, size: 20),
-                    tooltip: 'Search Engine',
+                    tooltip: AppTranslations.ui('Search Engine'),
                     onPressed: () {
                       Get.back();
                       _showEngineSheet(context, isDark);
@@ -246,7 +246,7 @@ extension _BrowserSheetsMenu on _BrowserViewState {
                   ),
                   IconButton(
                     icon: const Icon(LucideIcons.palette, size: 20),
-                    tooltip: 'AI Theme',
+                    tooltip: AppTranslations.ui('AI Theme'),
                     onPressed: () {
                       Get.back();
                       _showAiThemeGenerator();

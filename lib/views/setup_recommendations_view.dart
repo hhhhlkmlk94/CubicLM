@@ -20,6 +20,8 @@ import '../theme/design_tokens.dart';
 import '../utils/app_snackbar.dart';
 import 'runtime/runtime_setup_view.dart';
 
+
+import '../core/app_translations.dart';
 /// Standalone screen (Settings → Recommended setup).
 class SetupRecommendationsView extends StatelessWidget {
   const SetupRecommendationsView({super.key});
@@ -219,7 +221,7 @@ class _SetupChecklistCardState extends State<SetupChecklistCard>
             isDark,
             pad,
             icon: LucideIcons.bellRing,
-            title: 'Task notifications',
+            title: AppTranslations.ui('Task notifications'),
             desc:
                 'Live progress while models download and a nudge when the agent finishes or needs you.',
             privacy: 'Only progress, completion and error alerts. Nothing else.',
@@ -237,7 +239,7 @@ class _SetupChecklistCardState extends State<SetupChecklistCard>
             isDark,
             pad,
             icon: LucideIcons.batteryCharging,
-            title: 'Background reliability',
+            title: AppTranslations.ui('Background reliability'),
             desc:
                 'Let CubicLM finish downloads and agent runs when you lock the phone or switch apps.',
             privacy:
@@ -251,7 +253,7 @@ class _SetupChecklistCardState extends State<SetupChecklistCard>
           isDark,
           pad,
           icon: LucideIcons.terminal,
-          title: 'Agent runtime (Ubuntu)',
+          title: AppTranslations.ui('Agent runtime (Ubuntu)'),
           desc:
               'Private on-device Linux with Node, Python and toolchains for the agent workspace and terminal.',
           privacy:
@@ -265,7 +267,7 @@ class _SetupChecklistCardState extends State<SetupChecklistCard>
           isDark,
           pad,
           icon: LucideIcons.cloud,
-          title: 'Cloud API key',
+          title: AppTranslations.ui('Cloud API key'),
           desc:
               'Connect OpenAI, Anthropic, OpenRouter or 20+ others for cloud chat and agents.',
           privacy: 'Keys stay encrypted on this device.',
@@ -278,7 +280,7 @@ class _SetupChecklistCardState extends State<SetupChecklistCard>
           isDark,
           pad,
           icon: LucideIcons.cpu,
-          title: 'On-device model',
+          title: AppTranslations.ui('On-device model'),
           desc:
               'Download a model matched to your RAM for private offline chat.',
           privacy: 'Runs fully offline once downloaded.',

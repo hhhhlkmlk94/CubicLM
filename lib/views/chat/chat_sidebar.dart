@@ -21,6 +21,8 @@ import 'memory_management_view.dart';
 import 'chat_dialogs.dart';
 import 'chat_format.dart';
 
+
+import '../../core/app_translations.dart';
 /// Chat history sidebar drawer.
 /// Extracted from views/chat_view.dart.
 
@@ -206,7 +208,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       visualDensity: VisualDensity.compact,
-                      tooltip: 'Smart Organize All',
+                      tooltip: AppTranslations.ui('Smart Organize All'),
                     ),
                     const SizedBox(width: 8),
                     IconButton(
@@ -215,7 +217,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       visualDensity: VisualDensity.compact,
-                      tooltip: 'New Project',
+                      tooltip: AppTranslations.ui('New Project'),
                     ),
                   ],
                 ),
@@ -400,7 +402,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
 
                 // ── Today ──
                 if (q.isEmpty) ..._buildDateGroup('Today', filtered, isDark),
-                
+
                 // ── Yesterday ──
                 if (q.isEmpty) ..._buildDateGroup('Yesterday', filtered, isDark),
 
@@ -430,7 +432,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                 Icon(LucideIcons.brain,
                     size: 18, color: Theme.of(context).primaryColor),
                 const SizedBox(width: 14),
-                Text('AI Memory',
+                Text(AppTranslations.ui('AI Memory'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -457,7 +459,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                 Icon(LucideIcons.library,
                     size: 18, color: Theme.of(context).primaryColor),
                 const SizedBox(width: 14),
-                Text('Prompt Library',
+                Text(AppTranslations.ui('Prompt Library'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -486,7 +488,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                 child: _IdentityName(isDark: isDark),
               ),
               IconButton(
-                tooltip: 'App Settings',
+                tooltip: AppTranslations.ui('App Settings'),
                 onPressed: () {
                   Navigator.pop(context);
                   Get.find<HomeController>().changeTab(3);
@@ -634,7 +636,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                         color: s.pinned ? AppColors.primary : null,
                       ),
                       const SizedBox(width: 10),
-                      Text(s.pinned ? 'Unpin' : 'Pin to top',
+                      Text(s.pinned ? 'Unpin' : AppTranslations.ui('Pin to top'),
                           style: GoogleFonts.plusJakartaSans(fontSize: 14)),
                     ]),
                   ),
@@ -643,7 +645,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                     child: Row(children: [
                       const Icon(LucideIcons.share2, size: 16),
                       const SizedBox(width: 10),
-                      Text('Export',
+                      Text(AppTranslations.ui('Export'),
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 13, fontWeight: FontWeight.w600)),
                     ]),
@@ -707,7 +709,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                               : Icons.lock_outline_rounded,
                           size: 16),
                       const SizedBox(width: 10),
-                      Text(s.locked ? 'Unlock chat' : 'Lock chat',
+                      Text(s.locked ? AppTranslations.ui('Unlock chat') : AppTranslations.ui('Lock chat'),
                           style: GoogleFonts.plusJakartaSans(fontSize: 14)),
                     ]),
                   ),
@@ -836,7 +838,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                       Get.find<HiveService>().saveProject(p.id, updated.toMap());
                     },
                     decoration: InputDecoration(
-                      hintText: 'Add project-wide instructions...',
+                      hintText: AppTranslations.ui('Add project-wide instructions...'),
                       filled: true,
                       fillColor: isDark
                           ? Colors.white.withValues(alpha: 0.05)
@@ -849,7 +851,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                   const SizedBox(height: 20),
                   Row(
                     children: [
-                      Text('Knowledge Base Files',
+                      Text(AppTranslations.ui('Knowledge Base Files'),
                           style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.w700, fontSize: 14)),
                       const Spacer(),
@@ -876,7 +878,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                           }
                         },
                         icon: const Icon(Icons.add, size: 16),
-                        label: const Text('Add Files'),
+                        label: Text(AppTranslations.ui('Add Files')),
                       ),
                     ],
                   ),
@@ -885,7 +887,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
                     Center(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
-                        child: Text('No files added to this project.',
+                        child: Text(AppTranslations.ui('No files added to this project.'),
                             style: TextStyle(color: Theme.of(context).hintColor)),
                       ),
                     )
@@ -927,11 +929,11 @@ class _ChatSidebarState extends State<ChatSidebar> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(context).cardColor,
-        title: const Text('New Project'),
+        title: Text(AppTranslations.ui('New Project')),
         content: TextField(
           controller: ctrl,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Project Name'),
+          decoration: InputDecoration(hintText: AppTranslations.ui('Project Name')),
           onSubmitted: (v) {
             if (v.trim().isNotEmpty) {
               _c.createProject(v.trim());
@@ -942,7 +944,7 @@ class _ChatSidebarState extends State<ChatSidebar> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel')),
+              child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             onPressed: () {
               if (ctrl.text.trim().isNotEmpty) {

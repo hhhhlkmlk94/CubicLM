@@ -7,6 +7,8 @@ import '../../controllers/agent_controller.dart';
 import '../../theme/design_tokens.dart';
 import '../../core/colors.dart';
 
+
+import '../../core/app_translations.dart';
 class KnowledgeGraphView extends StatefulWidget {
   final bool isDark;
   final Function(String) onFileClick;
@@ -31,7 +33,7 @@ class _KnowledgeGraphViewState extends State<KnowledgeGraphView> {
   Future<void> _loadData() async {
     final ac = Get.find<AgentController>();
     final deps = await ac.getProjectDependencies();
-    
+
     // Initial centering
     // ignore: deprecated_member_use
     _transform.value = Matrix4.identity()..translate(100.0, 100.0, 0.0);
@@ -47,10 +49,10 @@ class _KnowledgeGraphViewState extends State<KnowledgeGraphView> {
 
   void _calculatePositions(List<String> files) {
     if (files.isEmpty) return;
-    
+
     const center = Offset(1000, 1000);
     const radius = 400.0;
-    
+
     // Find entry point
     String entry = files.firstWhere((f) => f.contains('index.html') || f.contains('main'), orElse: () => files.first);
     _positions[entry] = center;
@@ -129,7 +131,7 @@ class _KnowledgeGraphViewState extends State<KnowledgeGraphView> {
                 children: [
                   const Icon(LucideIcons.gitBranch, size: 16, color: Colors.blueAccent),
                   const SizedBox(width: 8),
-                  Text('Project Architecture', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w800)),
+                  Text(AppTranslations.ui('Project Architecture'), style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w800)),
                 ],
               ),
             ),
@@ -183,7 +185,7 @@ class _FileNodeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final fileName = path.split('/').last;
     final isEntry = fileName == 'index.html' || fileName == 'main.jsx' || fileName == 'App.jsx';
-    
+
     // Unique label if name is shared
     String label = fileName;
     if (fileName == 'index.html' && path.contains('/')) {
@@ -274,14 +276,14 @@ class ConnectionPainter extends CustomPainter {
       if (from != null && to != null) {
         final path = Path();
         path.moveTo(from.dx, from.dy);
-        
+
         // Control point for a nice curve
         final cp1 = Offset(from.dx, (from.dy + to.dy) / 2);
         final cp2 = Offset(to.dx, (from.dy + to.dy) / 2);
-        
+
         path.cubicTo(cp1.dx, cp1.dy, cp2.dx, cp2.dy, to.dx, to.dy);
         canvas.drawPath(path, arrowPaint);
-        
+
         // Optional: Draw a small dot at the target
         canvas.drawCircle(to, 4, arrowPaint..style = PaintingStyle.fill);
       }

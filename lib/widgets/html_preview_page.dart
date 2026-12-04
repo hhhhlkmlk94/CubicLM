@@ -16,6 +16,8 @@ import '../theme/design_tokens.dart';
 import '../utils/export_file.dart';
 import '../views/cubicweb/browser_view.dart';
 
+
+import '../core/app_translations.dart';
 /// Full-screen live preview for self-contained HTML documents ("build a
 /// game in a single HTML file"). Opened as a new page from chat code
 /// blocks and HTML artifacts. Renders the code in an InAppWebView with
@@ -95,7 +97,7 @@ class _HtmlPreviewPageState extends State<HtmlPreviewPage> {
       final ok = browser.addTab(url: url);
       if (!ok) {
         if (mounted) {
-          Get.snackbar('Tab limit',
+          Get.snackbar(AppTranslations.ui('Tab limit'),
               'Close a browser tab first (max ${BrowserController.maxTabs}).',
               snackPosition: SnackPosition.BOTTOM);
         }
@@ -188,7 +190,7 @@ class _HtmlPreviewPageState extends State<HtmlPreviewPage> {
               onPressed: _reload,
             ),
             IconButton(
-              tooltip: 'Save .html file',
+              tooltip: AppTranslations.ui('Save .html file'),
               icon: const Icon(Icons.save_outlined, size: 22),
               onPressed: _saveHtml,
             ),
@@ -198,7 +200,7 @@ class _HtmlPreviewPageState extends State<HtmlPreviewPage> {
               onPressed: _openExternally,
             ),
             IconButton(
-              tooltip: 'Open in Browser',
+              tooltip: AppTranslations.ui('Open in Browser'),
               icon: const Icon(Icons.language_rounded, size: 22),
               onPressed: _openInBrowser,
             ),

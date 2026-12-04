@@ -39,6 +39,8 @@ import '../utils/app_snackbar.dart';
 import '../utils/export_file.dart';
 import '../services/deploy_service.dart';
 
+
+import '../core/app_translations.dart';
 /// One line in the agent terminal pane.
 class TerminalLine {
   final String text;
@@ -570,7 +572,7 @@ class AgentRunnerController extends GetxController {
     await _persistCurrentChat();
     final chat = AgentChat(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      title: 'New chat',
+      title: AppTranslations.ui('New chat'),
       prompt: '',
       answer: '',
       updatedMs: DateTime.now().millisecondsSinceEpoch,
@@ -674,7 +676,7 @@ class AgentRunnerController extends GetxController {
           {'role': 'assistant', 'content': chat.answer},
         ]);
       }
-      if (chat.title == 'New chat') {
+      if (chat.title == AppTranslations.ui('New chat')) {
         chat.title = AgentChat.autoTitle(text);
       }
       chats[i] = chat;

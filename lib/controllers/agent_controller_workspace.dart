@@ -12,11 +12,11 @@ extension AgentControllerWorkspace on AgentController {
   Future<void> applyPendingChanges() async {
     final p = project.value;
     if (p == null || pendingChanges.isEmpty) return;
-    
+
     reviewingChanges.value = false;
     generating.value = true;
     buildStatus.value = 'Saving changes…';
-    
+
     try {
       for (final entry in pendingChanges.entries) {
         await _ws.writeFile(p.id, entry.key, entry.value['new'] ?? '');
@@ -24,17 +24,17 @@ extension AgentControllerWorkspace on AgentController {
       await _ws.touch(p.id);
       await refreshFiles();
       _touch();
-      
+
       // Save checkpoint after successful apply with stats
-      await _ws.saveCheckpoint(p.id, 
-        label: 'Applied changes', 
-        insertions: lastInsertions.value, 
+      await _ws.saveCheckpoint(p.id,
+        label: AppTranslations.ui('Applied changes'),
+        insertions: lastInsertions.value,
         deletions: lastDeletions.value
       );
 
       pendingChanges.clear();
       AppSnackbar.showTop('Success', 'Changes applied successfully');
-      
+
       // Master Class: Auto-install dependencies
       _checkAutoInstall();
 
@@ -75,7 +75,7 @@ extension AgentControllerWorkspace on AgentController {
     final t = topic.toLowerCase();
     if (t.contains('landing')) template = 'Landing Page';
     if (t.contains('dashboard')) template = 'Dashboard';
-    
+
     if (template != null && projectSkeletons.containsKey(template)) {
       term('🪄 initializing $template skeleton...');
       final skeleton = projectSkeletons[template]!;
@@ -93,7 +93,7 @@ extension AgentControllerWorkspace on AgentController {
     }
     final oldLines = oldContent.split('\n');
     final newLines = newContent.split('\n');
-    
+
     // Simple line-based diff counting
     final oldSet = oldLines.toSet();
     lastInsertions.value += newLines.where((l) => !oldSet.contains(l)).length;
@@ -154,20 +154,20 @@ extension AgentControllerWorkspace on AgentController {
   Future<void> _checkAutoInstall() async {
     final p = project.value;
     if (p == null) return;
-    
+
     try {
       final pkgJson = await _ws.readFile(p.id, 'package.json');
       if (pkgJson == null) return;
-      
+
       final data = jsonDecode(pkgJson);
       final deps = data['dependencies'] as Map<String, dynamic>? ?? {};
       final devDeps = data['devDependencies'] as Map<String, dynamic>? ?? {};
-      
+
       // Basic heuristic: check if node_modules exists, if not, or if deps changed
       // In a real WASM container we'd have a lockfile tracker.
       // For this master class upgrade, we'll trigger a check.
       term('⚙ scanning for new dependencies...');
-      
+
       // If we find something common that's NOT usually there, trigger install.
       // In a real system we'd compare against a cached dep map.
       if (deps.isNotEmpty || devDeps.isNotEmpty) {
@@ -182,11 +182,11 @@ extension AgentControllerWorkspace on AgentController {
     final p = project.value;
     final web = previewWebController;
     if (p == null || web == null) return;
-    
+
     try {
       final bytes = await web.takeScreenshot();
       if (bytes == null) return;
-      
+
       final checkpoints = await _ws.listCheckpoints(p.id);
       if (checkpoints.isNotEmpty) {
         checkpointThumbnails[checkpoints.first.id] = bytes;
@@ -207,7 +207,7 @@ extension AgentControllerWorkspace on AgentController {
       // Use stability provider if configured, otherwise fallback to a placeholder/mock
       // (The system prompt for StabilityProvider expects [IMAGE_BASE64] response)
       final cloud = Get.find<CloudService>();
-      
+
       String response;
       if (cloud.isProviderConfigured('stability')) {
         response = await cloud.sendMessage(
@@ -230,7 +230,7 @@ extension AgentControllerWorkspace on AgentController {
           final bytes = base64Decode(base64);
           await _ws.writeBinaryFile(p.id, path, bytes);
         }
-        
+
         await refreshFiles();
         _touch();
         AppSnackbar.showTop('Asset Generated', '$path saved to project.');
@@ -251,7 +251,7 @@ extension AgentControllerWorkspace on AgentController {
   Future<List<Map<String, String>>> getProjectDependencies() async {
     final p = project.value;
     if (p == null) return [];
-    
+
     final deps = <Map<String, String>>[];
     final importPattern = RegExp("import\\s+.*from\\s+['\"](.+)['\"]|import\\s+['\"](.+)['\"]");
 
@@ -271,7 +271,7 @@ extension AgentControllerWorkspace on AgentController {
   Future<List<Map<String, dynamic>>> scanProjectSymbols() async {
     final p = project.value;
     if (p == null) return [];
-    
+
     final symbols = <Map<String, dynamic>>[];
     // Patterns for React components, Vue components, and general JS functions
     final patterns = [
@@ -289,7 +289,7 @@ extension AgentControllerWorkspace on AgentController {
           if (match != null && match.groupCount >= 1) {
             final name = match.group(1) ?? '';
             if (name.isEmpty) continue;
-            
+
             final isComponent = name[0].toUpperCase() == name[0] && name[0] != name[0].toLowerCase();
 
             symbols.add({
@@ -309,10 +309,10 @@ extension AgentControllerWorkspace on AgentController {
   Future<List<Map<String, dynamic>>> searchProjectContent(String query) async {
     final p = project.value;
     if (p == null || query.trim().isEmpty) return [];
-    
+
     final results = <Map<String, dynamic>>[];
     final queryLower = query.toLowerCase();
-    
+
     for (final path in files) {
       final content = await _ws.readFile(p.id, path) ?? '';
       if (content.toLowerCase().contains(queryLower)) {
@@ -343,17 +343,17 @@ extension AgentControllerWorkspace on AgentController {
   Future<void> promoteComponent(String name, String code) async {
     final p = project.value;
     if (p == null) return;
-    
+
     // Auto-detect extension based on framework
     String ext = '.html';
     if (p.framework.toLowerCase().contains('react')) ext = '.jsx';
     if (p.framework.toLowerCase().contains('vue')) ext = '.vue';
-    
+
     final path = 'src/components/$name$ext';
-    
+
     pendingChanges[path] = {'old': '', 'new': code};
     reviewingChanges.value = true;
-    
+
     AppSnackbar.showTop('Promoting Component', 'Review the new file in the diff view.');
   }
   Future<void> inlineEdit(String path, String selection, String prompt) async {
@@ -362,10 +362,10 @@ extension AgentControllerWorkspace on AgentController {
 
     generating.value = true;
     buildStatus.value = 'AI Editing selection…';
-    
+
     try {
       final currentContent = await _ws.readFile(p.id, path) ?? '';
-      
+
       final raw = await _ask(
         prompt: 'Refactor the following selection in "$path":\n\n'
             'SELECTION:\n$selection\n\n'
@@ -377,14 +377,14 @@ extension AgentControllerWorkspace on AgentController {
       );
 
       if (_cancelled) return;
-      
+
       final newSelection = raw.trim();
       final newContent = currentContent.replaceFirst(selection, newSelection);
-      
+
       pendingChanges.clear();
       pendingChanges[path] = {'old': currentContent, 'new': newContent};
       reviewingChanges.value = true;
-      
+
       AppSnackbar.showTop('AI Edit Ready', 'Review the changes in the diff view.');
     } catch (e) {
       lastError.value = '$e';

@@ -15,6 +15,8 @@ import '../utils/thought_parser.dart';
 import '../services/app_log_service.dart';
 import '../widgets/code_block.dart';
 
+
+import '../core/app_translations.dart';
 /// Battle Arena: race up to 4 cloud models on one prompt with a live
 /// monitor (finish order, speed, information) and an overall verdict.
 class BattleArenaView extends StatefulWidget {
@@ -50,7 +52,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Battle Arena',
+        title: Text(AppTranslations.ui('Battle Arena'),
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800)),
       ),
       body: Obx(() {
@@ -95,7 +97,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
           onPressed:
               c.running.value ? null : () => _showPicker(context, isDark),
           icon: const Icon(LucideIcons.plus, size: 16),
-          label: const Text('Add models'),
+          label: Text(AppTranslations.ui('Add models')),
         ),
       ]),
       if (c.picks.isEmpty)
@@ -159,7 +161,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Row(children: [
                 Expanded(
-                  child: Text('Pick fighters',
+                  child: Text(AppTranslations.ui('Pick fighters'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 17, fontWeight: FontWeight.w800)),
                 ),
@@ -172,8 +174,8 @@ class _BattleArenaViewState extends State<BattleArenaView> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TextField(
-                decoration: const InputDecoration(
-                  hintText: 'Search models…',
+                decoration: InputDecoration(
+                  hintText: AppTranslations.ui('Search models…'),
                   isDense: true,
                   prefixIcon: Icon(LucideIcons.search, size: 18),
                 ),
@@ -320,7 +322,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
                               Padding(
                                 padding: const EdgeInsets.only(
                                     top: 12, bottom: 4),
-                                child: Text('ON-DEVICE (SEQUENTIAL ONLY)',
+                                child: Text(AppTranslations.ui('ON-DEVICE (SEQUENTIAL ONLY)'),
                                     style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
@@ -439,7 +441,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
         onChanged: (v) => c.prompt.value = v,
         style: GoogleFonts.plusJakartaSans(fontSize: 14, height: 1.45),
         decoration: InputDecoration(
-          hintText: 'One prompt for every contender…',
+          hintText: AppTranslations.ui('One prompt for every contender…'),
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12)),
           contentPadding: const EdgeInsets.all(12),
@@ -486,7 +488,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
             ? OutlinedButton.icon(
                 onPressed: c.stop,
                 icon: const Icon(LucideIcons.square, size: 16),
-                label: const Text('Stop battle'),
+                label: Text(AppTranslations.ui('Stop battle')),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.error,
                   side: BorderSide(
@@ -794,14 +796,14 @@ class _BattleArenaViewState extends State<BattleArenaView> {
             mainAxisSize: MainAxisSize.min,
             children: [
               IconButton(
-                tooltip: 'Read aloud',
+                tooltip: AppTranslations.ui('Read aloud'),
                 icon: const Icon(LucideIcons.volume2, size: 16),
                 onPressed: e.text.value.isEmpty
                     ? null
                     : () => _speak(e.text.value),
               ),
               IconButton(
-                tooltip: 'Export .md',
+                tooltip: AppTranslations.ui('Export .md'),
                 icon: const Icon(LucideIcons.download, size: 16),
                 onPressed: e.text.value.isEmpty
                     ? null
@@ -809,7 +811,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
                         shown, baseName: 'battle'),
               ),
               IconButton(
-                tooltip: 'Copy response',
+                tooltip: AppTranslations.ui('Copy response'),
                 icon: const Icon(LucideIcons.copy, size: 16),
                 onPressed: e.text.value.isEmpty
                     ? null
@@ -830,7 +832,7 @@ class _BattleArenaViewState extends State<BattleArenaView> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: shown.isEmpty
-                  ? Text('(no output)',
+                  ? Text(AppTranslations.ui('(no output)'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
                           color: Theme.of(context).hintColor))

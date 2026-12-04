@@ -8,6 +8,8 @@ import 'device_info_thermal_group.dart';
 import 'device_info_thermal_header.dart';
 import 'device_info_thermal_utils.dart';
 
+
+import '../core/app_translations.dart';
 /// Thermal tab: live thermal-zone thermometer. Every
 /// /sys/class/thermal/thermal_zone* the kernel exposes is read —
 /// beyond the screenshots, any extra device sensor is detected too.
@@ -127,7 +129,7 @@ class _ThermalBodyState extends State<_ThermalBody> {
         ThermalCurveCard(hot: _hot),
         const SizedBox(height: 14),
         if (_sensors.isEmpty)
-          Text('No thermal zones reported on this device.',
+          Text(AppTranslations.ui('No thermal zones reported on this device.'),
               style: GoogleFonts.plusJakartaSans(
                   color: Theme.of(context).hintColor))
         else

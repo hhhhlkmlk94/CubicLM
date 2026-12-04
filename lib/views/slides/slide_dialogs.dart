@@ -7,6 +7,8 @@ import '../../core/colors.dart';
 import '../../theme/design_tokens.dart';
 import '../../utils/slide_deck.dart';
 
+
+import '../../core/app_translations.dart';
 /// Slide edit + AI refine dialogs.
 /// Extracted from views/slide_deck_view.dart.
 
@@ -89,23 +91,23 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
               ].contains(layout)
                   ? layout
                   : 'bullets',
-              items: const [
+              items: [
                 DropdownMenuItem(
-                    value: 'title', child: Text('Title & Subtitle')),
+                    value: 'title', child: Text(AppTranslations.ui('Title & Subtitle'))),
                 DropdownMenuItem(
-                    value: 'bullets', child: Text('Bullet Points')),
-                DropdownMenuItem(value: 'image', child: Text('Image + Text')),
+                    value: 'bullets', child: Text(AppTranslations.ui('Bullet Points'))),
+                DropdownMenuItem(value: 'image', child: Text(AppTranslations.ui('Image + Text'))),
                 DropdownMenuItem(
-                    value: 'quote', child: Text('Quote / Key Insight')),
+                    value: 'quote', child: Text(AppTranslations.ui('Quote / Key Insight'))),
                 DropdownMenuItem(
-                    value: 'comparison', child: Text('Comparison (2 Columns)')),
-                DropdownMenuItem(value: 'stats', child: Text('Key Statistics')),
+                    value: 'comparison', child: Text(AppTranslations.ui('Comparison (2 Columns)'))),
+                DropdownMenuItem(value: 'stats', child: Text(AppTranslations.ui('Key Statistics'))),
                 DropdownMenuItem(
-                    value: 'timeline', child: Text('Timeline / Steps')),
+                    value: 'timeline', child: Text(AppTranslations.ui('Timeline / Steps'))),
                 DropdownMenuItem(
-                    value: 'summary', child: Text('Summary / Takeaways')),
+                    value: 'summary', child: Text(AppTranslations.ui('Summary / Takeaways'))),
                 DropdownMenuItem(
-                    value: 'chart', child: Text('Chart (Bar / Donut / Line)')),
+                    value: 'chart', child: Text(AppTranslations.ui('Chart (Bar / Donut / Line)'))),
               ],
               onChanged: (v) {
                 if (v != null) setDlg(() => layout = v);
@@ -119,10 +121,10 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                 initialValue: ['bar', 'donut', 'line'].contains(chartType)
                     ? chartType
                     : 'bar',
-                items: const [
-                  DropdownMenuItem(value: 'bar', child: Text('Bar Chart')),
-                  DropdownMenuItem(value: 'donut', child: Text('Donut Chart')),
-                  DropdownMenuItem(value: 'line', child: Text('Line Chart')),
+                items: [
+                  DropdownMenuItem(value: 'bar', child: Text(AppTranslations.ui('Bar Chart'))),
+                  DropdownMenuItem(value: 'donut', child: Text(AppTranslations.ui('Donut Chart'))),
+                  DropdownMenuItem(value: 'line', child: Text(AppTranslations.ui('Line Chart'))),
                 ],
                 onChanged: (v) {
                   if (v != null) setDlg(() => chartType = v);
@@ -134,9 +136,9 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
               TextField(
                 controller: chartItemsCtrl,
                 maxLines: 4,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                     labelText: 'Data (one per line: Label: Value)',
-                    hintText: 'Revenue: 12\nProfit: 5\nCost: 3',
+                    hintText: AppTranslations.ui('Revenue: 12\nProfit: 5\nCost: 3'),
                     alignLabelWithHint: true,
                     isDense: true),
               ),
@@ -174,7 +176,7 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dlgCtx),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           FilledButton(
             onPressed: () {
@@ -205,7 +207,7 @@ void showEditDialog(BuildContext context, bool isDark, int index, Slide s) {
                   chartData: cd);
               Navigator.pop(dlgCtx);
             },
-            child: const Text('Save'),
+            child: Text(AppTranslations.ui('Save')),
           ),
         ],
       ),
@@ -246,7 +248,7 @@ void showRefineDialog(BuildContext context, bool isDark, int index) {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dlgCtx),
-            child: const Text('Cancel'),
+            child: Text(AppTranslations.ui('Cancel')),
           ),
           FilledButton.icon(
             icon: loading

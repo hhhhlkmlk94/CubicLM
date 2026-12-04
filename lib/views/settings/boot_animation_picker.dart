@@ -13,6 +13,8 @@ import 'chat_anims/chat_cube_animation.dart';
 import 'chat_anims/chat_liquid_animation.dart';
 import 'chat_anims/chat_shimmer_animation.dart';
 
+
+import '../../core/app_translations.dart';
 /// Animation picker — wallpaper-picker style gallery.
 ///
 /// Both animations render live in phone frames and loop forever, so the
@@ -46,7 +48,7 @@ class BootAnimationPickerView extends StatelessWidget {
         : const ['shimmer', 'cube3d', 'liquid_wave'];
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isChat ? 'Chat animation' : 'Boot animation',
+        title: Text(_isChat ? AppTranslations.ui('Chat animation') : AppTranslations.ui('Boot animation'),
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 20)),
       ),
@@ -243,7 +245,7 @@ class _AnimFrame extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () => Get.toNamed(AppRoutes.cubeEditor),
                   icon: const Icon(LucideIcons.sliders, size: 13),
-                  label: const Text('Customize 3D Cube'),
+                  label: Text(AppTranslations.ui('Customize 3D Cube')),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                     minimumSize: Size.zero,

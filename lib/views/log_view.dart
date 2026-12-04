@@ -18,6 +18,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'log_saved_files_tab.dart';
 import 'log_monitoring_tree.dart';
 
+
+import '../core/app_translations.dart';
 part 'log_view_actions.dart';
 
 
@@ -80,7 +82,7 @@ class _LogViewState extends State<LogView> {
           children: [
             const Icon(LucideIcons.info, size: 20, color: AppColors.primary),
             const SizedBox(width: 8),
-            Text('About System Logs',
+            Text(AppTranslations.ui('About System Logs'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 17, fontWeight: FontWeight.w800)),
           ],
@@ -120,11 +122,11 @@ class _LogViewState extends State<LogView> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Features connected to System Logs',
+                Text(AppTranslations.ui('Features connected to System Logs'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 13, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
-                Text('Tap a feature to expand what it reports.',
+                Text(AppTranslations.ui('Tap a feature to expand what it reports.'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 11, color: Theme.of(context).hintColor)),
                 const SizedBox(height: 8),
@@ -144,7 +146,7 @@ class _LogViewState extends State<LogView> {
         actions: [
           FilledButton(
             onPressed: () => Get.back(),
-            child: const Text('Got it'),
+            child: Text(AppTranslations.ui('Got it')),
           ),
         ],
       ),
@@ -173,7 +175,7 @@ class _LogViewState extends State<LogView> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('System Logs',
+            Text(AppTranslations.ui('System Logs'),
                 style: GoogleFonts.plusJakartaSans(
                     fontWeight: FontWeight.w900,
                     fontSize: 22,
@@ -200,7 +202,7 @@ class _LogViewState extends State<LogView> {
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 13, fontWeight: FontWeight.w600),
                   decoration: InputDecoration(
-                    hintText: 'Search across logs, messages, stack traces…',
+                    hintText: AppTranslations.ui('Search across logs, messages, stack traces…'),
                     hintStyle: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         color: Theme.of(context).hintColor.withValues(alpha: 0.7)),
@@ -268,13 +270,13 @@ class _LogViewState extends State<LogView> {
         ),
         actions: [
           IconButton(
-            tooltip: 'About System Logs',
+            tooltip: AppTranslations.ui('About System Logs'),
             icon: const Icon(LucideIcons.info,
                 size: 20, color: AppColors.primary),
             onPressed: () => _showLogsInfo(context),
           ),
           IconButton(
-            tooltip: 'Toggle Health Report',
+            tooltip: AppTranslations.ui('Toggle Health Report'),
             icon: Obx(() => Icon(
                   LucideIcons.heartPulse,
                   size: 20,
@@ -285,13 +287,13 @@ class _LogViewState extends State<LogView> {
             onPressed: () => showHealth.value = !showHealth.value,
           ),
           IconButton(
-            tooltip: 'Export Logs',
+            tooltip: AppTranslations.ui('Export Logs'),
             icon: const Icon(LucideIcons.share2,
                 size: 20, color: AppColors.primary),
             onPressed: () => _showExportSheet(context, logs, isDark),
           ),
           IconButton(
-            tooltip: 'Clear All',
+            tooltip: AppTranslations.ui('Clear All'),
             icon: Icon(LucideIcons.trash2,
                 size: 20,
                 color: AppColors.error.withValues(alpha: 0.7)),
@@ -315,7 +317,7 @@ class _LogViewState extends State<LogView> {
                 labelStyle:
                     GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800, fontSize: 13),
                 tabs: [
-                  const Tab(text: 'Live Logs'),
+                  Tab(text: AppTranslations.ui('Live Logs')),
                   ValueListenableBuilder<int>(
                     valueListenable: savedFilesCount,
                     builder: (_, n, __) => Tab(
@@ -352,13 +354,13 @@ class _LogViewState extends State<LogView> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('System Healthy',
+                                    Text(AppTranslations.ui('System Healthy'),
                                         style: GoogleFonts.plusJakartaSans(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w800,
                                             color: const Color(0xFF10B981))),
                                     const SizedBox(height: 2),
-                                    Text('No patterns detected in current stream.',
+                                    Text(AppTranslations.ui('No patterns detected in current stream.'),
                                         style: GoogleFonts.plusJakartaSans(
                                             fontSize: 11,
                                             color: Theme.of(context).colorScheme.onSurfaceVariant)),
@@ -510,7 +512,7 @@ class _LogViewState extends State<LogView> {
                               _catChip(
                                 context,
                                 isDark,
-                                label: 'All Categories',
+                                label: AppTranslations.ui('All Categories'),
                                 selected: current == null,
                                 color: Dt.accent,
                                 onTap: () => logs.selectedCategory.value = null,
@@ -554,7 +556,7 @@ class _LogViewState extends State<LogView> {
                                       decoration: BoxDecoration(
                                         color: isSelected
                                             ? color.withValues(alpha: 0.15)
-                                            : (Theme.of(context).brightness == Brightness.dark || 
+                                            : (Theme.of(context).brightness == Brightness.dark ||
                                                (Get.isRegistered<SettingsController>() && Get.find<SettingsController>().isBoldTheme.value)
                                                ? Colors.white.withValues(alpha: 0.06)
                                                : Colors.black.withValues(alpha: 0.03)),
@@ -635,7 +637,7 @@ class _LogViewState extends State<LogView> {
                                 ),
                               ),
                               IconButton(
-                                tooltip: 'Mark as fixed & clear',
+                                tooltip: AppTranslations.ui('Mark as fixed & clear'),
                                 icon: const Icon(LucideIcons.checkCircle2, size: 20),
                                 color: color,
                                 onPressed: () => logs.resolveCrashState(),
@@ -664,7 +666,7 @@ class _LogViewState extends State<LogView> {
                                       child: const Icon(LucideIcons.checkCircle, size: 32, color: Color(0xFF10B981)),
                                     ),
                                     const SizedBox(height: 20),
-                                    Text('System Nominal',
+                                    Text(AppTranslations.ui('System Nominal'),
                                         style: GoogleFonts.plusJakartaSans(
                                             fontSize: 20,
                                             fontWeight: FontWeight.w800,
@@ -815,7 +817,7 @@ class _LogViewState extends State<LogView> {
                                                       _rowAction(
                                                         context,
                                                         icon: LucideIcons.clipboardList,
-                                                        label: 'Copy diagnosis',
+                                                        label: AppTranslations.ui('Copy diagnosis'),
                                                         onTap: () async {
                                                           final text = logs
                                                               .diagnosisFor(

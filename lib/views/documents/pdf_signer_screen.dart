@@ -16,6 +16,8 @@ import '../../utils/export_file.dart';
 import 'doc_catalog.dart';
 import 'documents_home_view.dart';
 
+
+import '../../core/app_translations.dart';
 const double _signDpi = 120.0;
 
 class PdfSignerScreen extends StatefulWidget {
@@ -243,7 +245,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
         actions: [
           if (_result != null)
             IconButton(
-              tooltip: 'Save',
+              tooltip: AppTranslations.ui('Save'),
               icon: const Icon(LucideIcons.download, size: 18),
               onPressed: () => ExportFile.saveBytes(
                 bytes: _result!,
@@ -302,9 +304,9 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
             children: [
               Expanded(
                 child: SegmentedButton<bool>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(value: false, label: Text('Draw')),
-                    ButtonSegment(value: true, label: Text('Digital ID')),
+                    ButtonSegment(value: true, label: Text(AppTranslations.ui('Digital ID'))),
                   ],
                   selected: {_digital},
                   onSelectionChanged: (s) => setState(() {
@@ -335,7 +337,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                 OutlinedButton.icon(
                   onPressed: () => _share(_result!, '${_pdf!.stem}-signed.pdf'),
                   icon: const Icon(LucideIcons.share2, size: 14),
-                  label: const Text('Share'),
+                  label: Text(AppTranslations.ui('Share')),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),
@@ -384,7 +386,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                         _result = null;
                       }),
                   icon: const Icon(LucideIcons.eraser, size: 14),
-                  label: const Text('Clear'),
+                  label: Text(AppTranslations.ui('Clear')),
                   style: OutlinedButton.styleFrom(
                       foregroundColor: DocInk.text,
                       side: const BorderSide(color: DocInk.border),
@@ -407,7 +409,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
                     }
                   },
                   icon: const Icon(LucideIcons.check, size: 14),
-                  label: const Text('Use signature'),
+                  label: Text(AppTranslations.ui('Use signature')),
                 ),
               ),
             ],
@@ -446,7 +448,7 @@ class _PdfSignerScreenState extends State<PdfSignerScreen> {
           OutlinedButton.icon(
             onPressed: _pickPfx,
             icon: const Icon(LucideIcons.key, size: 14),
-            label: Text(_pfxName.isEmpty ? 'Choose .pfx / .p12' : _pfxName),
+            label: Text(_pfxName.isEmpty ? AppTranslations.ui('Choose .pfx / .p12') : _pfxName),
             style: OutlinedButton.styleFrom(
                 foregroundColor: DocInk.text,
                 side: const BorderSide(color: DocInk.border),

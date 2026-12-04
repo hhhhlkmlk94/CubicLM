@@ -9,6 +9,8 @@ import 'doc_tool_screen.dart';
 import 'pdf_editor_screen.dart';
 import 'pdf_signer_screen.dart';
 
+
+import '../../core/app_translations.dart';
 /// Tool entry point shown from the Toolkit page.
 class CubicDocumentsView extends StatefulWidget {
   const CubicDocumentsView({super.key});
@@ -85,7 +87,7 @@ class _CubicDocumentsViewState extends State<CubicDocumentsView> {
                 style: GoogleFonts.firaCode(fontSize: 13, color: DocInk.text),
                 cursorColor: DocInk.green,
                 decoration: InputDecoration(
-                  hintText: 'grep tools...',
+                  hintText: AppTranslations.ui('grep tools...'),
                   hintStyle:
                       GoogleFonts.firaCode(fontSize: 13, color: DocInk.muted),
                   prefixIcon: const Icon(LucideIcons.search,

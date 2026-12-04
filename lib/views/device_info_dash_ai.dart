@@ -9,6 +9,8 @@ import '../services/device_info_service.dart';
 import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
+
+import '../core/app_translations.dart';
 /// Card 1: AI Hardware & LLM Readiness Card for the Dashboard.
 class DashAiAdvisorCard extends StatelessWidget {
   const DashAiAdvisorCard({super.key});
@@ -84,7 +86,7 @@ class DashAiAdvisorCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('AI Hardware & LLM Readiness',
+                        Text(AppTranslations.ui('AI Hardware & LLM Readiness'),
                             style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w800)),
@@ -122,20 +124,20 @@ class DashAiAdvisorCard extends StatelessWidget {
                 color: Theme.of(context).dividerColor.withValues(alpha: 0.5),
               ),
               const SizedBox(height: 10),
-              Text('On-Device Model Compatibility:',
+              Text(AppTranslations.ui('On-Device Model Compatibility:'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 11.5, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               _modelRow(
                 context,
-                label: 'Small Models (1B - 3B)',
+                label: AppTranslations.ui('Small Models (1B - 3B)'),
                 status: '🟢 Excellent (~35-60 t/s)',
                 models: 'Llama 3.2 3B, Qwen 2.5 3B, Phi-3.5',
               ),
               const SizedBox(height: 6),
               _modelRow(
                 context,
-                label: 'Medium Models (7B)',
+                label: AppTranslations.ui('Medium Models (7B)'),
                 status: ram >= 6
                     ? '🟢 Supported (4-bit INT4)'
                     : '🟡 Limited RAM Headroom',
@@ -144,7 +146,7 @@ class DashAiAdvisorCard extends StatelessWidget {
               const SizedBox(height: 6),
               _modelRow(
                 context,
-                label: 'Large Models (14B+)',
+                label: AppTranslations.ui('Large Models (14B+)'),
                 status: ram >= 12
                     ? '🟡 Supported with Swap'
                     : '🔴 High RAM Requirement',

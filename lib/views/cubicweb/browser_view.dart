@@ -46,6 +46,8 @@ import 'browser_files_view.dart';
 import 'cubic_ai_helper_view.dart';
 import 'qr_scanner_view.dart';
 
+
+import '../../core/app_translations.dart';
 part 'browser_sheets_menu.dart';
 part 'browser_sheets_library.dart';
 part 'browser_sheets_ai.dart';
@@ -201,7 +203,7 @@ class _BrowserViewState extends State<BrowserView> {
           Get.closeAllSnackbars();
           _go(url);
         },
-        child: const Text('Open'),
+        child: Text(AppTranslations.ui('Open')),
       ),
     );
   }
@@ -399,9 +401,9 @@ class _BrowserViewState extends State<BrowserView> {
       }
       final filename = '${DateTime.now().millisecondsSinceEpoch}.mhtml';
       final savePath = '${offlineDir.path}/$filename';
-      
+
       await tab.webController?.saveWebArchive(filePath: savePath, autoname: false);
-      
+
       await _browser.saveOfflinePage(
         title: tab.title.value,
         url: tab.url.value,
@@ -584,14 +586,14 @@ class _BrowserViewState extends State<BrowserView> {
         for (var i = 0; i < inputs.length; i++) {
           var input = inputs[i];
           var name = (input.name || input.id || input.placeholder || '').toLowerCase();
-          
+
           if (name.includes('name') && data['name']) input.value = data['name'];
           if (name.includes('email') && data['email']) input.value = data['email'];
           if ((name.includes('phone') || name.includes('tel')) && data['phone']) input.value = data['phone'];
           if (name.includes('address') && data['address']) input.value = data['address'];
           if (name.includes('city') && data['city']) input.value = data['city'];
           if (name.includes('zip') && data['zip']) input.value = data['zip'];
-          
+
           // Trigger input events
           input.dispatchEvent(new Event('input', { bubbles: true }));
           input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -682,7 +684,7 @@ class _BrowserViewState extends State<BrowserView> {
             const SizedBox(height: 16),
             ListTile(
               leading: const Icon(LucideIcons.list),
-              title: const Text('Auto-Summarize on Load'),
+              title: Text(AppTranslations.ui('Auto-Summarize on Load')),
               trailing: Obx(() => Switch(
                 value: _settings.browserSiteAiRules[host] == 'summarize',
                 onChanged: (v) => v ? _settings.addSiteAiRule(host, 'summarize') : _settings.removeSiteAiRule(host),
@@ -690,7 +692,7 @@ class _BrowserViewState extends State<BrowserView> {
             ),
             ListTile(
               leading: const Icon(LucideIcons.eye),
-              title: const Text('Auto-Skim on Load'),
+              title: Text(AppTranslations.ui('Auto-Skim on Load')),
               trailing: Obx(() => Switch(
                 value: _settings.browserSiteAiRules[host] == 'skim',
                 onChanged: (v) => v ? _settings.addSiteAiRule(host, 'skim') : _settings.removeSiteAiRule(host),
@@ -764,13 +766,13 @@ class _BrowserViewState extends State<BrowserView> {
     final nameCtrl = TextEditingController(text: finalName);
     final confirmedName = await Get.dialog<String>(
       AlertDialog(
-        title: const Text('Download File'),
+        title: Text(AppTranslations.ui('Download File')),
         content: TextField(
           controller: nameCtrl,
           decoration: const InputDecoration(labelText: 'Filename'),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
           TextButton(
             onPressed: () => Get.back(result: nameCtrl.text),
             child: const Text('Download'),
@@ -877,7 +879,7 @@ class _BrowserViewState extends State<BrowserView> {
   Future<void> _takeLongScreenshot(WebTab tab) async {
     _toast('Long Screenshot', 'Capturing full page...');
     try {
-      // For now, we'll use printCurrentPage() as a way to "Save as PDF" 
+      // For now, we'll use printCurrentPage() as a way to "Save as PDF"
       // which is a better version of "Long Screenshot" for pro users.
       // A true stitched image is extremely memory intensive on Android.
       await tab.webController?.printCurrentPage();
@@ -952,7 +954,7 @@ class _BrowserViewState extends State<BrowserView> {
   void _showQrGenerator(String url) {
     Get.dialog(
       AlertDialog(
-        title: const Text('Share Page QR'),
+        title: Text(AppTranslations.ui('Share Page QR')),
         content: SizedBox(
           width: 250,
           height: 250,
@@ -966,7 +968,7 @@ class _BrowserViewState extends State<BrowserView> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Close')),
+          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Close'))),
         ],
       ),
     );
@@ -1108,8 +1110,8 @@ class _BrowserViewState extends State<BrowserView> {
                   controller: _urlCtrl,
                   focusNode: _suggestFocus,
                   style: GoogleFonts.plusJakartaSans(fontSize: 13),
-                  decoration: const InputDecoration(
-                    hintText: 'Search or enter address',
+                  decoration: InputDecoration(
+                    hintText: AppTranslations.ui('Search or enter address'),
                     border: InputBorder.none,
                     isDense: true,
                     contentPadding: EdgeInsets.zero,
@@ -1146,7 +1148,7 @@ class _BrowserViewState extends State<BrowserView> {
         IconButton(
           icon: const Icon(LucideIcons.sparkles,
               size: 19, color: Dt.accent),
-          tooltip: 'CubicAi Helper',
+          tooltip: AppTranslations.ui('CubicAi Helper'),
           onPressed: () => _openCubicAiHelper(),
         ),
         IconButton(
@@ -1267,8 +1269,8 @@ class _BrowserViewState extends State<BrowserView> {
           child: TextField(
             controller: _findCtrl,
             autofocus: true,
-            decoration: const InputDecoration(
-              hintText: 'Find in page',
+            decoration: InputDecoration(
+              hintText: AppTranslations.ui('Find in page'),
               border: InputBorder.none,
               isDense: true,
               contentPadding: EdgeInsets.zero,
@@ -1470,9 +1472,9 @@ class _BrowserViewState extends State<BrowserView> {
             } catch (_) {}
             if (tab.errorDesc.value.isEmpty) {
               final u = url?.toString() ?? tab.url.value;
-              _browser.recordVisit(tab.title.value, u, 
+              _browser.recordVisit(tab.title.value, u,
                   isIncognito: tab.isIncognito.value);
-              
+
               _injectBlockedSelectors(tab);
               _checkSiteRules(tab);
             }
@@ -1563,7 +1565,7 @@ class _BrowserViewState extends State<BrowserView> {
             Icon(LucideIcons.cloudOff,
                 size: 56, color: Dt.accent.withValues(alpha: 0.4)),
             const SizedBox(height: 16),
-            Text('Could not load page',
+            Text(AppTranslations.ui('Could not load page'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
@@ -1591,7 +1593,7 @@ class _BrowserViewState extends State<BrowserView> {
                 OutlinedButton.icon(
                   onPressed: () => _openExternal(tab.url.value),
                   icon: const Icon(LucideIcons.externalLink, size: 16),
-                  label: const Text('Open externally'),
+                  label: Text(AppTranslations.ui('Open externally')),
                 ),
               ],
             ),
@@ -1721,7 +1723,7 @@ class _BrowserViewState extends State<BrowserView> {
       case 'helper':
         return IconButton(
           icon: Icon(LucideIcons.sparkles, color: finalIconColor),
-          tooltip: 'CubicAi Helper',
+          tooltip: AppTranslations.ui('CubicAi Helper'),
           onPressed: () => _openCubicAiHelper(),
         );
       case 'split':
@@ -1864,12 +1866,12 @@ class _BrowserViewState extends State<BrowserView> {
             Row(children: [
               IconButton(
                 icon: const Icon(LucideIcons.bomb, color: Colors.red, size: 20),
-                tooltip: 'Privacy Bomb',
+                tooltip: AppTranslations.ui('Privacy Bomb'),
                 onPressed: () async {
                   final ok = await Get.dialog<bool>(
                     AlertDialog(
-                      title: const Text('Privacy Bomb'),
-                      content: const Text('Close all tabs and wipe history?'),
+                      title: Text(AppTranslations.ui('Privacy Bomb')),
+                      content: Text(AppTranslations.ui('Close all tabs and wipe history?')),
                       actions: [
                         TextButton(onPressed: () => Get.back(), child: const Text('No')),
                         TextButton(
@@ -1887,10 +1889,10 @@ class _BrowserViewState extends State<BrowserView> {
               IconButton(
                 icon: const Icon(LucideIcons.shieldAlert,
                     color: Colors.purple, size: 20),
-                tooltip: 'New Incognito Tab',
+                tooltip: AppTranslations.ui('New Incognito Tab'),
                 onPressed: () {
                   if (!_browser.addTab(incognito: true)) {
-                    _toast('Tab limit',
+                    _toast(AppTranslations.ui('Tab limit'),
                         'Close a tab first (max ${BrowserController.maxTabs}).');
                     return;
                   }
@@ -1901,7 +1903,7 @@ class _BrowserViewState extends State<BrowserView> {
                   icon: const Icon(LucideIcons.plus),
                   onPressed: () {
                     if (!_browser.addTab()) {
-                      _toast('Tab limit',
+                      _toast(AppTranslations.ui('Tab limit'),
                           'Close a tab first (max ${BrowserController.maxTabs}).');
                       return;
                     }
@@ -1942,14 +1944,14 @@ class _BrowserViewState extends State<BrowserView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Recently closed',
+                    Text(AppTranslations.ui('Recently closed'),
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 13, fontWeight: FontWeight.w700)),
                     TextButton(
                       onPressed: () {
                         _browser.closedTabs.clear();
                       },
-                      child: const Text('Clear'),
+                      child: Text(AppTranslations.ui('Clear')),
                     ),
                   ],
                 ),
@@ -2046,14 +2048,14 @@ class _BrowserViewState extends State<BrowserView> {
   Future<void> _boostRam() async {
     _toast('Cubic Booster', 'Freeing up memory...');
     _haptic();
-    
+
     // Clear recently closed tabs
     _browser.closedTabs.clear();
-    
+
     // Hint VM for GC
     SystemChannels.platform.invokeMethod('SystemNavigator.pop'); // Not really GC but close on some platforms
     // The best we can do in Flutter is to let the system know.
-    
+
     await Future.delayed(const Duration(seconds: 1));
     _toast('Cubic Booster', 'Optimization complete.');
   }
@@ -2062,17 +2064,17 @@ class _BrowserViewState extends State<BrowserView> {
     final html = await tab.webController?.evaluateJavascript(
         source: 'document.body.innerText');
     if (html == null || html.toString().trim().isEmpty) {
-      _toast('AI Summary', 'Could not read page content.');
+      _toast(AppTranslations.ui('AI Summary'), 'Could not read page content.');
       return;
     }
     final content = html.toString().trim();
     final chat = Get.find<ChatController>();
-    
+
     _toast('AI Summary', 'Analyzing page...');
-    
+
     // Switch to Chat tab
     Get.find<HomeController>().changeTab(0);
-    
+
     // Start a new session with the summary prompt
     await chat.askInNewChat(
       'Summarize this web page content in 3-5 key points:\n\n$content',
@@ -2088,21 +2090,21 @@ class _BrowserViewState extends State<BrowserView> {
     }
     final content = html.toString().trim();
     final chat = Get.find<ChatController>();
-    
+
     _toast('AI Skim', 'Finding key points...');
-    
+
     // In a real scenario, we'd use the model to get key sentences.
     // For now, let's simulate by highlighting common "important" sounding sentences
     // or just trigger the AI to give us the sentences and then we inject JS to highlight.
-    
+
     // We'll use a specific prompt to get EXACT sentences from the text.
     final result = await chat.askOnce(
       'Identify the 3 most important EXACT sentences from this text for highlighting. Return ONLY the sentences, one per line, no numbering:\n\n$content',
     );
-    
+
     if (result == null) return;
     final sentences = result.split('\n').where((s) => s.trim().length > 10).toList();
-    
+
     for (final s in sentences) {
       final escaped = s.replaceAll("'", "\\'").replaceAll('"', '\\"');
       await tab.webController?.evaluateJavascript(source: """
@@ -2182,7 +2184,7 @@ class _BrowserViewState extends State<BrowserView> {
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Row(
             children: [
-              Icon(isDefault ? LucideIcons.layers : LucideIcons.folder, 
+              Icon(isDefault ? LucideIcons.layers : LucideIcons.folder,
                   size: 14, color: isDefault ? Colors.grey : Dt.accent),
               const SizedBox(width: 8),
               Text(
@@ -2294,7 +2296,7 @@ class _BrowserViewState extends State<BrowserView> {
               children: [
                 const Icon(LucideIcons.sparkles, color: Dt.accent, size: 16),
                 const SizedBox(width: 8),
-                Text('AI Contextual Tools',
+                Text(AppTranslations.ui('AI Contextual Tools'),
                     style: GoogleFonts.plusJakartaSans(
                         fontWeight: FontWeight.bold)),
               ],
@@ -2339,8 +2341,8 @@ class _BrowserViewState extends State<BrowserView> {
             const Divider(height: 32),
             ListTile(
               leading: const Icon(LucideIcons.sparkles, color: Dt.accent),
-              title: const Text('Ask CubicAi Helper'),
-              subtitle: const Text('Discuss this text with the page in context'),
+              title: Text(AppTranslations.ui('Ask CubicAi Helper')),
+              subtitle: Text(AppTranslations.ui('Discuss this text with the page in context')),
               onTap: () {
                 Get.back();
                 _openCubicAiHelper(
@@ -2351,11 +2353,11 @@ class _BrowserViewState extends State<BrowserView> {
             ),
             ListTile(
               leading: const Icon(LucideIcons.copy),
-              title: const Text('Copy to Clipboard'),
+              title: Text(AppTranslations.ui('Copy to Clipboard')),
               onTap: () {
                 Clipboard.setData(ClipboardData(text: text));
                 Get.back();
-                _toast('Copied', 'Text copied.');
+                _toast('Copied', AppTranslations.ui('Text copied.'));
               },
             ),
           ],
@@ -2396,18 +2398,18 @@ class _BrowserViewState extends State<BrowserView> {
             children: [
               const Icon(LucideIcons.sparkles, color: Dt.accent, size: 14),
               const SizedBox(width: 8),
-              Text('CubicAi Helper',
+              Text(AppTranslations.ui('CubicAi Helper'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 12, fontWeight: FontWeight.bold)),
               const Spacer(),
               IconButton(
                 icon: const Icon(LucideIcons.externalLink, size: 14),
-                tooltip: 'Open full page',
+                tooltip: AppTranslations.ui('Open full page'),
                 onPressed: () => _openCubicAiHelper(),
               ),
               IconButton(
                 icon: const Icon(LucideIcons.maximize2, size: 14),
-                tooltip: 'Close split',
+                tooltip: AppTranslations.ui('Close split'),
                 onPressed: () => _settings.browserSplitEnabled.value = false,
               ),
             ],
@@ -2464,20 +2466,20 @@ class _ReaderPageState extends State<_ReaderPage> {
       backgroundColor:
           widget.isDark ? const Color(0xFF262624) : const Color(0xFFF8F4ED),
       appBar: AppBar(
-        title: const Text('Reader Mode'),
+        title: Text(AppTranslations.ui('Reader Mode')),
         actions: [
           IconButton(
             icon: const Text('A-',
                 style:
                     TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-            tooltip: 'Smaller text',
+            tooltip: AppTranslations.ui('Smaller text'),
             onPressed: () => _bump(-2),
           ),
           IconButton(
             icon: const Text('A+',
                 style:
                     TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            tooltip: 'Larger text',
+            tooltip: AppTranslations.ui('Larger text'),
             onPressed: () => _bump(2),
           ),
         ],

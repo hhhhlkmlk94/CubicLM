@@ -33,10 +33,10 @@ extension CloudModelControllerProviders on CloudModelController {
 
     // Custom provider (special case)
     if (!allProviders.any((p) => p.id == 'custom')) {
-      allProviders.add(const CloudProviderInfo(
+      allProviders.add(CloudProviderInfo(
         id: 'custom',
         name: 'Custom API',
-        description: 'Manual OpenAI-compatible endpoint',
+        description: AppTranslations.ui('Manual OpenAI-compatible endpoint'),
         icon: Icons.tune,
         supportsFetch: false,
       ));

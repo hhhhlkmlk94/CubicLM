@@ -5,6 +5,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import '../theme/design_tokens.dart';
 import 'device_info_thermal_utils.dart';
 
+
+import '../core/app_translations.dart';
 /// Thermal header: hottest zone + status chips. Fully static —
 /// inputs are plain values.
 class ThermalHeaderCard extends StatelessWidget {
@@ -54,7 +56,7 @@ class ThermalHeaderCard extends StatelessWidget {
               crossAxisAlignment:
                   CrossAxisAlignment.start,
               children: [
-                Text('Thermal Status',
+                Text(AppTranslations.ui('Thermal Status'),
                     style: GoogleFonts
                         .plusJakartaSans(
                             fontSize: 13,

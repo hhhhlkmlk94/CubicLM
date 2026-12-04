@@ -11,6 +11,8 @@ import '../../theme/design_tokens.dart';
 import 'local_model_card.dart';
 import 'provider_theme.dart';
 
+
+import '../../core/app_translations.dart';
 /// Provider key dialogs (add custom provider, save API key).
 /// Extracted from views/model_view.dart.
 void showCustomProviderDialog(
@@ -72,9 +74,9 @@ void showCustomProviderDialog(
             TextField(
               controller: nameCtrl,
               style: GoogleFonts.plusJakartaSans(fontSize: 14),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Profile name (optional)',
-                hintText: 'e.g. My Local Server',
+                hintText: AppTranslations.ui('e.g. My Local Server'),
                 prefixIcon: Icon(LucideIcons.tag, size: 22),
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 18, horizontal: 18),
@@ -99,7 +101,7 @@ void showCustomProviderDialog(
                   style: GoogleFonts.firaCode(fontSize: 13),
                   decoration: InputDecoration(
                     labelText: 'API key',
-                    hintText: 'sk-... or leave empty for no auth',
+                    hintText: AppTranslations.ui('sk-... or leave empty for no auth'),
                     prefixIcon: const Icon(Icons.key_outlined, size: 22),
                     suffixIcon: IconButton(
                       tooltip: obscureKey.value ? 'Show' : 'Hide',
@@ -118,9 +120,9 @@ void showCustomProviderDialog(
             TextField(
               controller: modelCtrl,
               style: GoogleFonts.firaCode(fontSize: 13),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Model ID (fallback if fetch fails)',
-                hintText: 'e.g. llama-3.1-8b-instruct',
+                hintText: AppTranslations.ui('e.g. llama-3.1-8b-instruct'),
                 prefixIcon: Icon(Icons.smart_toy_outlined, size: 22),
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 18, horizontal: 18),
@@ -358,7 +360,7 @@ void showCustomProviderDialog(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
         ),
-        child: Text('Save',
+        child: Text(AppTranslations.ui('Save'),
             style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
       ),
     ],
@@ -460,7 +462,7 @@ void showProviderKeyDialog(
                         },
                         borderRadius: BorderRadius.circular(8),
                         child: Tooltip(
-                          message: 'Clear',
+                          message: AppTranslations.ui('Clear'),
                           child: Padding(
                             padding: const EdgeInsets.all(6),
                             child: Icon(
@@ -484,7 +486,7 @@ void showProviderKeyDialog(
                       },
                       borderRadius: BorderRadius.circular(8),
                       child: Tooltip(
-                        message: 'Paste from clipboard',
+                        message: AppTranslations.ui('Paste from clipboard'),
                         child: Padding(
                           padding: const EdgeInsets.all(6),
                           child: Icon(
@@ -608,7 +610,7 @@ void showProviderKeyDialog(
                           children: [
                             const Icon(Icons.verified_outlined, size: 18),
                             const SizedBox(width: 8),
-                            Text('Verify Key',
+                            Text(AppTranslations.ui('Verify Key'),
                                 style: GoogleFonts.plusJakartaSans(
                                     fontWeight: FontWeight.w800, fontSize: 14)),
                           ],
@@ -645,7 +647,7 @@ void showProviderKeyDialog(
                   children: [
                     const Icon(Icons.save_outlined, size: 18),
                     const SizedBox(width: 8),
-                    Text('Save Key',
+                    Text(AppTranslations.ui('Save Key'),
                         style: GoogleFonts.plusJakartaSans(
                             fontWeight: FontWeight.w800, fontSize: 14)),
                   ],
@@ -673,7 +675,7 @@ void showProviderKeyDialog(
             foregroundColor: Colors.red,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           ),
-          child: Text('Remove Key',
+          child: Text(AppTranslations.ui('Remove Key'),
               style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600)),
         ),
       TextButton(

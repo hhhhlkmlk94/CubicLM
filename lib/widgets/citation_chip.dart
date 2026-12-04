@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../core/colors.dart';
 
+
+import '../core/app_translations.dart';
 class CitationChip extends StatelessWidget {
   final int index;
   final String source;
@@ -22,7 +24,7 @@ class CitationChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return InkWell(
       onTap: onTap ?? () {
         if (url != null) {
@@ -91,11 +93,11 @@ class CitationChip extends StatelessWidget {
             TextButton(
               onPressed: () => launchUrl(Uri.parse(url!),
                   mode: LaunchMode.externalApplication),
-              child: const Text('Open Link'),
+              child: Text(AppTranslations.ui('Open Link')),
             ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
+            child: Text(AppTranslations.ui('Close')),
           ),
         ],
       ),

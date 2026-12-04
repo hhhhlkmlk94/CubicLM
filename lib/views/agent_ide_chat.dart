@@ -9,8 +9,8 @@ extension _AgentIdeChat on _AgentIdeViewState {
     return Obx(() {
       final planPending = c.pendingPlan.value != null;
       final hasDiffs = c.lastDiffs.isNotEmpty;
-      final itemCount = c.transcript.length + 
-          (planPending ? 1 : 0) + 
+      final itemCount = c.transcript.length +
+          (planPending ? 1 : 0) +
           (hasDiffs ? 1 : 0);
 
       if (itemCount == 0) {
@@ -67,8 +67,8 @@ extension _AgentIdeChat on _AgentIdeViewState {
                   bottomLeft: Radius.circular(user ? 16 : 4),
                   bottomRight: Radius.circular(user ? 4 : 16),
                 ),
-                border: !user && !isDark 
-                    ? Border.all(color: Dt.hairline) 
+                border: !user && !isDark
+                    ? Border.all(color: Dt.hairline)
                     : null,
                 boxShadow: !user ? [
                   BoxShadow(
@@ -242,7 +242,7 @@ extension _AgentIdeChat on _AgentIdeViewState {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Start from a template',
+          Text(AppTranslations.ui('Start from a template'),
               style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,

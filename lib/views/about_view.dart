@@ -14,6 +14,8 @@ import '../services/update_service.dart';
 import '../shared/constants/platform_links.dart';
 import '../theme/design_tokens.dart';
 
+
+import '../core/app_translations.dart';
 /// Full about page — opens from App Settings › App Info. Surfaces the
 /// project's key facts (features, stack, links, credits) from the README.
 /// Cross-platform aware per docs/multiplatfrom.md §5.4: each platform
@@ -347,8 +349,8 @@ class AboutView extends StatelessWidget {
                 _platformLinkRow(
                   context, isDark,
                   icon: LucideIcons.monitor,
-                  title: 'Windows Desktop',
-                  subtitle: 'Download .exe / .msi',
+                  title: AppTranslations.ui('Windows Desktop'),
+                  subtitle: AppTranslations.ui('Download .exe / .msi'),
                   url: PlatformLinks.desktopDownloadUrl,
                 ),
                 _divider(isDark),
@@ -356,7 +358,7 @@ class AboutView extends StatelessWidget {
                   context, isDark,
                   icon: LucideIcons.smartphone,
                   title: 'Android',
-                  subtitle: 'Download .apk / .aab',
+                  subtitle: AppTranslations.ui('Download .apk / .aab'),
                   url: PlatformLinks.androidDownloadUrl,
                 ),
               ] else if (defaultTargetPlatform == TargetPlatform.windows) ...[
@@ -372,8 +374,8 @@ class AboutView extends StatelessWidget {
                 _platformLinkRow(
                   context, isDark,
                   icon: LucideIcons.smartphone,
-                  title: 'Android App',
-                  subtitle: 'Get the APK',
+                  title: AppTranslations.ui('Android App'),
+                  subtitle: AppTranslations.ui('Get the APK'),
                   url: PlatformLinks.androidDownloadUrl,
                 ),
               ] else if (defaultTargetPlatform == TargetPlatform.android) ...[
@@ -389,8 +391,8 @@ class AboutView extends StatelessWidget {
                 _platformLinkRow(
                   context, isDark,
                   icon: LucideIcons.monitor,
-                  title: 'Windows Desktop',
-                  subtitle: 'Download .exe / .msi',
+                  title: AppTranslations.ui('Windows Desktop'),
+                  subtitle: AppTranslations.ui('Download .exe / .msi'),
                   url: PlatformLinks.desktopDownloadUrl,
                 ),
               ] else ...[
@@ -406,7 +408,7 @@ class AboutView extends StatelessWidget {
                 _platformLinkRow(
                   context, isDark,
                   icon: LucideIcons.monitor,
-                  title: 'Windows Desktop',
+                  title: AppTranslations.ui('Windows Desktop'),
                   subtitle: PlatformLinks.desktopDownloadUrl,
                   url: PlatformLinks.desktopDownloadUrl,
                 ),
@@ -425,7 +427,7 @@ class AboutView extends StatelessWidget {
                 context, isDark,
                 icon: LucideIcons.sparkles,
                 title: 'about_whats_new'.tr,
-                subtitle: 'Changelog — single source of truth',
+                subtitle: AppTranslations.ui('Changelog — single source of truth'),
                 url: PlatformLinks.changelogUrl,
                 highlight: true,
               ),
@@ -485,7 +487,7 @@ class AboutView extends StatelessWidget {
                 isDark,
                 icon: LucideIcons.messageSquare,
                 title: 'about_issues'.tr,
-                subtitle: 'Report bugs or request features on GitHub',
+                subtitle: AppTranslations.ui('Report bugs or request features on GitHub'),
                 onTap: _openRepo,
               ),
               _divider(isDark),
@@ -523,7 +525,7 @@ class AboutView extends StatelessWidget {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Abir Hasan Siam',
+                          Text(AppTranslations.ui('Abir Hasan Siam'),
                               style: GoogleFonts.plusJakartaSans(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,

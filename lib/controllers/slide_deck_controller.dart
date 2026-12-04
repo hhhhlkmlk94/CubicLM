@@ -19,6 +19,8 @@ import '../utils/prompt_export.dart';
 import '../utils/slide_deck.dart';
 import '../utils/slide_pptx.dart';
 
+
+import '../core/app_translations.dart';
 part 'slide_deck_generate.dart';
 part 'slide_deck_edit.dart';
 part 'slide_deck_export.dart';

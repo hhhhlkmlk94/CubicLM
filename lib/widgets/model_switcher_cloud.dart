@@ -16,6 +16,8 @@ import '../theme/design_tokens.dart';
 import '../models/cloud_provider_info.dart';
 import 'model_switcher_widgets.dart';
 
+
+import '../core/app_translations.dart';
 class CloudModelList extends StatefulWidget {
   final ScrollController scrollController;
   final bool isDark;
@@ -60,7 +62,7 @@ class CloudModelListState extends State<CloudModelList> {
       if (providers.isEmpty) {
         return EmptyState(
           icon: Icons.key_off_rounded,
-          title: 'API key needed',
+          title: AppTranslations.ui('API key needed'),
           message:
               'Add a key for any provider to use cloud models.',
           actionLabel: 'Open cloud settings',
@@ -85,7 +87,7 @@ class CloudModelListState extends State<CloudModelList> {
                 color: isDark ? AppColors.textPrimary : Dt.textPrimary,
               ),
               decoration: InputDecoration(
-                hintText: 'Search all cloud models…',
+                hintText: AppTranslations.ui('Search all cloud models…'),
                 hintStyle: GoogleFonts.plusJakartaSans(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -95,7 +97,7 @@ class CloudModelListState extends State<CloudModelList> {
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Clear',
+                        tooltip: AppTranslations.ui('Clear'),
                         onPressed: () => setState(() => _query = ''),
                         icon: const Icon(Icons.close_rounded, size: 17),
                       ),
@@ -328,7 +330,7 @@ class CloudModelListState extends State<CloudModelList> {
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 13, fontWeight: FontWeight.w500),
                       decoration: InputDecoration(
-                        hintText: 'Search models...',
+                        hintText: AppTranslations.ui('Search models...'),
                         prefixIcon:
                             const Icon(Icons.search_rounded, size: 18),
                         suffixIcon: Obx(() => (cloudModels.searchByProvider[
@@ -336,7 +338,7 @@ class CloudModelListState extends State<CloudModelList> {
                                     '')
                                 .isNotEmpty
                             ? IconButton(
-                                tooltip: 'Clear',
+                                tooltip: AppTranslations.ui('Clear'),
                                 onPressed: () => cloudModels
                                     .searchByProvider[provider.id] = '',
                                 icon: const Icon(Icons.close_rounded,
@@ -420,7 +422,7 @@ class CloudModelListState extends State<CloudModelList> {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 24),
-                              child: Text('No matching models',
+                              child: Text(AppTranslations.ui('No matching models'),
                                   style: GoogleFonts.plusJakartaSans(
                                       fontSize: 12,
                                       color:

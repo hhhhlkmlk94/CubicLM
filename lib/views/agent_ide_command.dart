@@ -79,12 +79,12 @@ extension _AgentIdeCommand on _AgentIdeViewState {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(16.0),
                   child: TextField(
                     autofocus: true,
                     decoration: InputDecoration(
-                      hintText: 'Type a command...',
+                      hintText: AppTranslations.ui('Type a command...'),
                       prefixIcon: Icon(LucideIcons.terminal, size: 18),
                       border: InputBorder.none,
                     ),

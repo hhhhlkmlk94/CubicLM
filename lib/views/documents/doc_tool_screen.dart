@@ -14,6 +14,8 @@ import 'doc_catalog.dart';
 import 'doc_tool_runner.dart';
 import 'documents_home_view.dart';
 
+
+import '../../core/app_translations.dart';
 class DocToolScreen extends StatefulWidget {
   final DocToolSpec tool;
   const DocToolScreen({super.key, required this.tool});
@@ -402,14 +404,14 @@ class _DocToolScreenState extends State<DocToolScreen> {
                             Expanded(
                               child: _smallButton(
                                   icon: LucideIcons.download,
-                                  label: 'Save',
+                                  label: AppTranslations.ui('Save'),
                                   onTap: () => _save(out)),
                             ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: _smallButton(
                                 icon: LucideIcons.share2,
-                                label: 'Share',
+                                label: AppTranslations.ui('Share'),
                                 onTap: () => _share(out),
                               ),
                             ),
@@ -456,7 +458,7 @@ class _DocToolScreenState extends State<DocToolScreen> {
     final pages = <Widget>[];
     if (['split_pdf', 'delete_pages', 'rotate_pdf'].contains(id)) {
       pages.add(_field(
-        label: 'Pages  (e.g. 1-3,5,9- ; empty = all)',
+        label: AppTranslations.ui('Pages  (e.g. 1-3,5,9- ; empty = all)'),
         controller: TextEditingController(text: _opt.pageSpec),
         onChanged: (v) => _opt.pageSpec = v,
       ));
@@ -479,7 +481,7 @@ class _DocToolScreenState extends State<DocToolScreen> {
     }
     if (_isPdf && id != 'unlock_pdf') {
       pages.add(_field(
-        label: 'PDF password (if protected)',
+        label: AppTranslations.ui('PDF password (if protected)'),
         controller: TextEditingController(text: _opt.inputPassword),
         onChanged: (v) => _opt.inputPassword = v,
         obscure: true,
@@ -487,13 +489,13 @@ class _DocToolScreenState extends State<DocToolScreen> {
     }
     if (id == 'protect_pdf') {
       pages.add(_field(
-        label: 'New password',
+        label: AppTranslations.ui('New password'),
         controller: TextEditingController(text: _opt.newPassword),
         onChanged: (v) => _opt.newPassword = v,
         obscure: true,
       ));
       pages.add(_field(
-        label: 'Owner password (optional)',
+        label: AppTranslations.ui('Owner password (optional)'),
         controller: TextEditingController(text: _opt.ownerPassword),
         onChanged: (v) => _opt.ownerPassword = v,
         obscure: true,
@@ -502,7 +504,7 @@ class _DocToolScreenState extends State<DocToolScreen> {
     }
     if (id == 'unlock_pdf') {
       pages.add(_field(
-        label: 'Current password',
+        label: AppTranslations.ui('Current password'),
         controller: TextEditingController(text: _opt.inputPassword),
         onChanged: (v) => _opt.inputPassword = v,
         obscure: true,
@@ -533,7 +535,7 @@ class _DocToolScreenState extends State<DocToolScreen> {
           'JPEG (off = PNG)', _opt.jpeg, (v) => setState(() => _opt.jpeg = v)));
       if (_opt.jpeg) {
         pages.add(_field(
-          label: 'Quality  (1-100)',
+          label: AppTranslations.ui('Quality  (1-100)'),
           controller: TextEditingController(text: '${_opt.quality}'),
           onChanged: (v) =>
               _opt.quality = (int.tryParse(v) ?? 90).clamp(1, 100),

@@ -115,12 +115,12 @@ extension _AgentIdeFiles on _AgentIdeViewState {
             TextButton.icon(
               onPressed: () => _showGlobalSearch(context, isDark),
               icon: const Icon(LucideIcons.search, size: 15),
-              label: const Text('Search Content'),
+              label: Text(AppTranslations.ui('Search Content')),
             ),
             TextButton.icon(
               onPressed: () => _showAssetGenDialog(context, isDark),
               icon: const Icon(LucideIcons.sparkles, size: 15),
-              label: const Text('Gen Asset'),
+              label: Text(AppTranslations.ui('Gen Asset')),
             ),
             TextButton.icon(
               onPressed: () => showAddDialog(context, isDark,
@@ -131,7 +131,7 @@ extension _AgentIdeFiles on _AgentIdeViewState {
           ]),
           TextField(
             decoration: InputDecoration(
-              hintText: 'Search in code…',
+              hintText: AppTranslations.ui('Search in code…'),
               isDense: true,
               prefixIcon: const Icon(LucideIcons.search, size: 16),
               border:
@@ -261,17 +261,17 @@ extension _AgentIdeFiles on _AgentIdeViewState {
                       onSelected: (v) async {
                         if (v == 'delete') {
                           final ok = await Get.dialog<bool>(AlertDialog(
-                            title: const Text('Delete file?'),
+                            title: Text(AppTranslations.ui('Delete file?')),
                             content: Text('"${node.path}" will be removed.'),
                             actions: [
                               TextButton(
                                   onPressed: () => Get.back(result: false),
-                                  child: const Text('Cancel')),
+                                  child: Text(AppTranslations.ui('Cancel'))),
                               FilledButton(
                                 style: FilledButton.styleFrom(
                                     backgroundColor: AppColors.error),
                                 onPressed: () => Get.back(result: true),
-                                child: const Text('Delete'),
+                                child: Text(AppTranslations.ui('Delete')),
                               ),
                             ],
                           ));
@@ -292,9 +292,9 @@ extension _AgentIdeFiles on _AgentIdeViewState {
                         const PopupMenuItem(
                             value: 'rename',
                             child: Text('Rename', style: TextStyle(fontSize: 14))),
-                        const PopupMenuItem(
+                        PopupMenuItem(
                             value: 'delete',
-                            child: Text('Delete',
+                            child: Text(AppTranslations.ui('Delete'),
                                 style: TextStyle(
                                     fontSize: 14, color: AppColors.error))),
                       ],
@@ -318,7 +318,7 @@ extension _AgentIdeFiles on _AgentIdeViewState {
     return Obx(() {
       if (c.consoleBuffer.isEmpty) {
         return Center(
-          child: Text('No logs captured yet.', style: TextStyle(color: Theme.of(context).hintColor, fontSize: 11)),
+          child: Text(AppTranslations.ui('No logs captured yet.'), style: TextStyle(color: Theme.of(context).hintColor, fontSize: 11)),
         );
       }
       return ListView.builder(
@@ -351,7 +351,7 @@ extension _AgentIdeFiles on _AgentIdeViewState {
                 ),
                 if (isError)
                   Tooltip(
-                    message: 'Fix this error with AI',
+                    message: AppTranslations.ui('Fix this error with AI'),
                     child: InkWell(
                       onTap: () {
                         c.consoleError.value = log['message'];

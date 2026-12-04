@@ -15,6 +15,8 @@ import '../../services/local_image_service.dart';
 import '../../theme/design_tokens.dart';
 import 'provider_cards.dart';
 
+
+import '../../core/app_translations.dart';
 /// Local model card + download confirm + progress.
 /// Extracted from views/model_view.dart.
 
@@ -180,7 +182,7 @@ Widget _benchmarkRow(
               child: const Text('Benchmark'),
             ),
             IconButton(
-              tooltip: 'How is benchmark measured?',
+              tooltip: AppTranslations.ui('How is benchmark measured?'),
               onPressed: () => _showBenchmarkInfo(context),
               icon: Icon(LucideIcons.info,
                   size: 14, color: hint.withValues(alpha: 0.6)),
@@ -220,7 +222,7 @@ void _showBenchmarkInfo(BuildContext context) {
           const Icon(LucideIcons.info, size: 18, color: Dt.accent),
           const SizedBox(width: 8),
           Expanded(
-            child: Text('How benchmark works',
+            child: Text(AppTranslations.ui('How benchmark works'),
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 15, fontWeight: FontWeight.w800)),
           ),
@@ -245,7 +247,7 @@ void _showBenchmarkInfo(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Got it'),
+          child: Text(AppTranslations.ui('Got it')),
         ),
       ],
     ),
@@ -573,7 +575,7 @@ void confirmDownload(BuildContext context, AiModel model,
                       ),
                     ),
                     IconButton(
-                      tooltip: 'Copy full path',
+                      tooltip: AppTranslations.ui('Copy full path'),
                       icon: const Icon(Icons.copy, size: 16),
                       visualDensity: VisualDensity.compact,
                       onPressed: () async {
@@ -797,7 +799,7 @@ Widget buildModelCard(BuildContext context, AiModel model,
                                       Dt.accent.withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
-                                child: Text('⚡ BEST ON DEVICE',
+                                child: Text(AppTranslations.ui('⚡ BEST ON DEVICE'),
                                     style: GoogleFonts.plusJakartaSans(
                                         fontSize: 9,
                                         fontWeight: FontWeight.w800,
@@ -810,7 +812,7 @@ Widget buildModelCard(BuildContext context, AiModel model,
                               Padding(
                                 padding: const EdgeInsets.only(left: 8),
                                 child: IconButton(
-                                  tooltip: 'Download model',
+                                  tooltip: AppTranslations.ui('Download model'),
                                   onPressed: disableActions
                                       ? null
                                       : () =>
@@ -1000,7 +1002,7 @@ Widget buildModelCard(BuildContext context, AiModel model,
                                 .withValues(alpha: 0.3)),
                       ),
                       child: IconButton(
-                        tooltip: 'Delete model',
+                        tooltip: AppTranslations.ui('Delete model'),
                         onPressed: disableActions
                             ? null
                             : () => confirmDeleteModel(

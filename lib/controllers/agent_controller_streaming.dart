@@ -161,7 +161,7 @@ extension AgentControllerStreaming on AgentController {
             category: CwCategory.runtime,
             component: 'TERMINAL',
             errorCode: CwCodes.executableUnavailable,
-            title: 'npm unavailable for build check',
+            title: AppTranslations.ui('npm unavailable for build check'),
             message:
                 'The project needs Node.js for `npm run build`, but npm is unavailable in this environment.',
             operation: 'npm run build',
@@ -240,7 +240,7 @@ extension AgentControllerStreaming on AgentController {
     }
     final list = await _ws.listFiles(p.id);
     files.assignAll(list);
-    
+
     // Calculate project size
     double totalBytes = 0;
     final dir = await _ws.dirFor(p.id);
@@ -333,13 +333,13 @@ extension AgentControllerStreaming on AgentController {
       if (!nodeOk) {
         final choice = await Get.dialog<String>(
           AlertDialog(
-            title: const Text('No Node.js on this device'),
+            title: Text(AppTranslations.ui('No Node.js on this device')),
             content: Text(
                 '"$buildFramework" needs Node.js (`npm run dev`), which is not available here. Build as static single-file HTML instead so preview works?'),
             actions: [
               TextButton(
                 onPressed: () => Get.back(result: null),
-                child: const Text('Cancel'),
+                child: Text(AppTranslations.ui('Cancel')),
               ),
               TextButton(
                 onPressed: () => Get.back(result: 'node'),
@@ -347,7 +347,7 @@ extension AgentControllerStreaming on AgentController {
               ),
               FilledButton(
                 onPressed: () => Get.back(result: 'static'),
-                child: const Text('Build static HTML'),
+                child: Text(AppTranslations.ui('Build static HTML')),
               ),
             ],
           ),
@@ -376,15 +376,15 @@ extension AgentControllerStreaming on AgentController {
       final name = t.length > 40 ? '${t.substring(0, 40)}…' : t;
       final p = await _ws.createProject(name, buildFramework);
       project.value = p;
-      createdCp = await _ws.saveCheckpoint(p.id, label: 'Project created');
-      
+      createdCp = await _ws.saveCheckpoint(p.id, label: AppTranslations.ui('Project created'));
+
       // Smart Skeleton Initialization
       await initializeSkeleton(p.id, t);
 
       final raw = await _ask(
         prompt: 'Build this website with $buildFramework: $t',
         system: webSystemPrompt(
-          framework: buildFramework, 
+          framework: buildFramework,
           brandIdentity: brandIdentity,
           library: selectedLibrary.value,
           designSystem: selectedDesignSystem.value,

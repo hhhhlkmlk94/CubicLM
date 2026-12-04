@@ -17,6 +17,8 @@ import '../services/inference_service.dart';
 import '../services/local_image_service.dart';
 import 'settings_controller.dart';
 import '../models/cloud_provider_info.dart';
+
+import '../core/app_translations.dart';
 part 'cloud_providers.dart';
 part 'cloud_models.dart';
 part 'cloud_health.dart';

@@ -12,6 +12,8 @@ import 'boot_animation_picker.dart';
 import 'chat_response_style_picker.dart';
 
 
+
+import '../../core/app_translations.dart';
 part 'personalize_signature.dart';
 part 'personalize_minimal.dart';
 part 'personalize_bold.dart';
@@ -30,21 +32,21 @@ class PersonalizationView extends GetView<SettingsController> {
     return [
       _ThemeOption(
           name: 'Custom DeepOrange',
-          label: 'Deep Orange',
+          label: AppTranslations.ui('Deep Orange'),
           palette: shades(Colors.deepOrange)),
       _ThemeOption(
           name: 'Custom LightGreen',
-          label: 'Light Green',
+          label: AppTranslations.ui('Light Green'),
           palette: shades(Colors.lightGreen)),
       _ThemeOption(
           name: 'Custom LightBlue',
-          label: 'Light Blue',
+          label: AppTranslations.ui('Light Blue'),
           palette: shades(Colors.lightBlue)),
       _ThemeOption(
-          name: 'Custom Brown', label: 'Brown', palette: shades(Colors.brown)),
+          name: AppTranslations.ui('Custom Brown'), label: 'Brown', palette: shades(Colors.brown)),
       _ThemeOption(
           name: 'Custom BlueGrey',
-          label: 'Blue Grey',
+          label: AppTranslations.ui('Blue Grey'),
           palette: shades(Colors.blueGrey)),
       _ThemeOption(
           name: 'Custom Indigo',
@@ -151,7 +153,7 @@ class PersonalizationView extends GetView<SettingsController> {
       ),
       _ThemeOption(
         name: 'Android DeepPurple',
-        label: 'Deep Purple',
+        label: AppTranslations.ui('Deep Purple'),
         palette: [const Color(0xFF673AB7), const Color(0xFF9575CD), const Color(0xFFD1C4E9), const Color(0xFFEDE7F6)],
       ),
       _ThemeOption(
@@ -171,7 +173,7 @@ class PersonalizationView extends GetView<SettingsController> {
       ),
       _ThemeOption(
         name: 'Android DeepOrange',
-        label: 'Deep Orange',
+        label: AppTranslations.ui('Deep Orange'),
         palette: [const Color(0xFFE64A19), const Color(0xFFFF7043), const Color(0xFFFFCCBC), const Color(0xFFFBE9E7)],
       ),
       _ThemeOption(
@@ -299,7 +301,7 @@ class PersonalizationView extends GetView<SettingsController> {
                   context,
                   isDark,
                   leading: Icon(LucideIcons.clapperboard, size: 20, color: Theme.of(context).primaryColor),
-                  title: 'Boot animation',
+                  title: AppTranslations.ui('Boot animation'),
                   subtitle: _bootAnimName(controller.bootAnimation.value),
                   showDivider: false,
                   trailing: Icon(LucideIcons.chevronRight,
@@ -315,7 +317,7 @@ class PersonalizationView extends GetView<SettingsController> {
                   context,
                   isDark,
                   leading: Icon(LucideIcons.messageSquare, size: 20, color: Theme.of(context).primaryColor),
-                  title: 'Chat animation',
+                  title: AppTranslations.ui('Chat animation'),
                   subtitle: _chatAnimName(controller.chatAnimation.value),
                   showDivider: false,
                   trailing: Icon(LucideIcons.chevronRight,
@@ -451,9 +453,9 @@ class PersonalizationView extends GetView<SettingsController> {
           controller.selectedThemeName.value == theme.name &&
           !controller.dynamicColorEnabled.value &&
           controller.isBoldTheme.value == isBold;
-      
+
       final primaryColor = theme.palette[0];
-      
+
       return GestureDetector(
         onTap: () => controller.setTheme(
           theme.name,
@@ -513,7 +515,7 @@ class PersonalizationView extends GetView<SettingsController> {
               style: _font(controller.selectedFontFamily.value,
                   fontSize: 11,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected 
+                  color: isSelected
                     ? (isDark ? Colors.white : Colors.black)
                     : (isDark ? AppColors.textSecondary : Dt.textSecondary)),
             ),

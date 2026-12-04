@@ -12,6 +12,8 @@ import '../../theme/design_tokens.dart';
 import '../../utils/app_snackbar.dart';
 import '../../utils/preview_guard.dart';
 
+
+import '../../core/app_translations.dart';
 /// Inline web preview panel for generated HTML/JS/CSS content.
 ///
 /// Renders [htmlContent] inside a sandboxed InAppWebView.  Supports
@@ -78,7 +80,7 @@ class _LivePreviewState extends State<LivePreview> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  widget.title ?? 'Live Preview',
+                  widget.title ?? AppTranslations.ui('Live Preview'),
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -96,7 +98,7 @@ class _LivePreviewState extends State<LivePreview> {
               ),
               if (widget.onOpenExternal != null)
                 IconButton(
-                  tooltip: 'Open in browser',
+                  tooltip: AppTranslations.ui('Open in browser'),
                   icon: const Icon(Icons.open_in_new_rounded, size: 14),
                   padding: EdgeInsets.zero,
                   constraints:

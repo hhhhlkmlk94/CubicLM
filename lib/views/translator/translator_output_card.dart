@@ -7,6 +7,8 @@ import '../../controllers/translator_controller.dart';
 import '../../theme/design_tokens.dart';
 import 'translator_script_font.dart';
 
+
+import '../../core/app_translations.dart';
 /// Streaming translation output + copy.
 class TranslatorOutputCard extends StatelessWidget {
   final TranslatorController c;
@@ -49,7 +51,7 @@ class TranslatorOutputCard extends StatelessWidget {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   ),
                 IconButton(
-                  tooltip: 'Copy translation',
+                  tooltip: AppTranslations.ui('Copy translation'),
                   onPressed: out.trim().isEmpty ? null : c.copyOutput,
                   icon: Icon(LucideIcons.copy,
                       size: 17, color: hint),

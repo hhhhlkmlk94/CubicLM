@@ -33,6 +33,8 @@ import '../widgets/app_ui.dart';
 import '../widgets/model_switcher_sheet.dart';
 import 'agent_ide_markdown.dart';
 
+
+import '../core/app_translations.dart';
 /// CubicWeb Builder — agentic website studio (Toolkit): prompt → project
 /// → live localhost preview → console-error auto-fix loop.
 part 'agent_ide_mentions.dart';
@@ -186,10 +188,10 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('CubicWeb Builder',
+                  Text(AppTranslations.ui('CubicWeb Builder'),
                       style: GoogleFonts.plusJakartaSans(
                           fontWeight: FontWeight.w800)),
-                  Text('Agent IDE',
+                  Text(AppTranslations.ui('Agent IDE'),
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -223,14 +225,14 @@ class _AgentIdeViewState extends State<AgentIdeView> {
               return Row(mainAxisSize: MainAxisSize.min, children: [
                 // 1. Project Management Group
                 IconButton(
-                  tooltip: 'New project',
+                  tooltip: AppTranslations.ui('New project'),
                   icon: const Icon(LucideIcons.plusCircle, size: 20, color: Dt.accent),
                   onPressed: _newProjectReset,
                 ),
-                
+
                 // 2. AI Magic Tools Menu
                 PopupMenuButton<String>(
-                  tooltip: 'AI Tools',
+                  tooltip: AppTranslations.ui('AI Tools'),
                   icon: Icon(LucideIcons.sparkles, color: hasP ? Dt.accent : dim),
                   onSelected: (v) {
                     if (v == 'polish') c.autoPolish();
@@ -242,10 +244,10 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     PopupMenuItem(
                       value: 'polish',
                       enabled: hasP,
-                      child: const Row(children: [
+                      child: Row(children: [
                         Icon(LucideIcons.wand2, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text('Magic Polish UI', style: TextStyle(fontSize: 14)),
+                        Text(AppTranslations.ui('Magic Polish UI'), style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
@@ -260,19 +262,19 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     PopupMenuItem(
                       value: 'pick',
                       enabled: hasP,
-                      child: const Row(children: [
+                      child: Row(children: [
                         Icon(LucideIcons.crosshair, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text('Inspect Element', style: TextStyle(fontSize: 14)),
+                        Text(AppTranslations.ui('Inspect Element'), style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                     PopupMenuItem(
                       value: 'test',
                       enabled: hasP,
-                      child: const Row(children: [
+                      child: Row(children: [
                         Icon(LucideIcons.shieldCheck, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text('Run Auto-Test', style: TextStyle(fontSize: 14)),
+                        Text(AppTranslations.ui('Run Auto-Test'), style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                   ],
@@ -289,43 +291,43 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     if (v == 'history') showHistorySheet(context);
                   },
                   itemBuilder: (_) => [
-                    const PopupMenuItem(
+                    PopupMenuItem(
                       value: 'instructions',
                       child: Row(children: [
                         Icon(LucideIcons.binary, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text('System Instructions', style: TextStyle(fontSize: 14)),
+                        Text(AppTranslations.ui('System Instructions'), style: TextStyle(fontSize: 14)),
                       ]),
                     ),
-                    const PopupMenuItem(
+                    PopupMenuItem(
                       value: 'brand',
                       child: Row(children: [
                         Icon(LucideIcons.palette, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text('Brand Identity', style: TextStyle(fontSize: 14)),
+                        Text(AppTranslations.ui('Brand Identity'), style: TextStyle(fontSize: 14)),
                       ]),
                     ),
-                    const PopupMenuItem(
+                    PopupMenuItem(
                       value: 'history',
                       child: Row(children: [
                         Icon(LucideIcons.history, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text('Snapshot History', style: TextStyle(fontSize: 14)),
+                        Text(AppTranslations.ui('Snapshot History'), style: TextStyle(fontSize: 14)),
                       ]),
                     ),
-                    const PopupMenuItem(
+                    PopupMenuItem(
                       value: 'settings',
                       child: Row(children: [
                         Icon(LucideIcons.sliders, size: 16, color: Dt.accent),
                         SizedBox(width: 12),
-                        Text('Builder Settings', style: TextStyle(fontSize: 14)),
+                        Text(AppTranslations.ui('Builder Settings'), style: TextStyle(fontSize: 14)),
                       ]),
                     ),
                   ],
                 ),
               ]);
             }),
-            
+
             // 4. System Status & Logs
             Obx(() {
               final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -337,7 +339,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                 clipBehavior: Clip.none,
                 children: [
                   IconButton(
-                    tooltip: 'CubicWeb System Logs',
+                    tooltip: AppTranslations.ui('CubicWeb System Logs'),
                     icon: Icon(LucideIcons.activity,
                         size: 20,
                         color: n > 0
@@ -403,43 +405,43 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                   PopupMenuItem(
                     value: 'export',
                     enabled: hasP,
-                    child: const Text('Export ZIP',
+                    child: Text(AppTranslations.ui('Export ZIP'),
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'rename',
                     enabled: hasP,
-                    child: const Text('Rename project',
+                    child: Text(AppTranslations.ui('Rename project'),
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'fork',
                     enabled: hasP,
-                    child: const Text('Fork project',
+                    child: Text(AppTranslations.ui('Fork project'),
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'deploy',
                     enabled: hasP,
-                    child: const Text('Deploy to web',
+                    child: Text(AppTranslations.ui('Deploy to web'),
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'share',
                     enabled: hasP,
-                    child: const Text('Share project link',
+                    child: Text(AppTranslations.ui('Share project link'),
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'github',
                     enabled: hasP,
-                    child: const Text('Export to GitHub',
+                    child: Text(AppTranslations.ui('Export to GitHub'),
                         style: TextStyle(fontSize: 14)),
                   ),
                   PopupMenuItem(
                     value: 'delete',
                     enabled: hasP,
-                    child: Text('Delete project',
+                    child: Text(AppTranslations.ui('Delete project'),
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 14, color: AppColors.error)),
                   ),
@@ -506,7 +508,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                   if (c.lastError.value != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                      child: Text(_friendlyError(c.lastError.value ?? 'Unknown error'),
+                      child: Text(_friendlyError(c.lastError.value ?? AppTranslations.ui('Unknown error')),
                           style: GoogleFonts.plusJakartaSans(
                               fontSize: 12.5, color: AppColors.error, height: 1.4)),
                     ),
@@ -537,7 +539,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
             if (c.lastError.value != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                child: Text(_friendlyError(c.lastError.value ?? 'Unknown error'),
+                child: Text(_friendlyError(c.lastError.value ?? AppTranslations.ui('Unknown error')),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 12.5, color: AppColors.error, height: 1.4)),
               ),
@@ -605,7 +607,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                   ),
-                  child: const Text('Apply Changes', style: TextStyle(fontSize: 11)),
+                  child: Text(AppTranslations.ui('Apply Changes'), style: TextStyle(fontSize: 11)),
                 ),
               ],
             );
@@ -682,7 +684,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
   Widget _smartSuggestions(BuildContext context, bool isDark) {
     return Obx(() {
       if (c.suggestions.isEmpty) return const SizedBox.shrink();
-      
+
       return Container(
         height: 36,
         margin: const EdgeInsets.only(bottom: 4),
@@ -741,7 +743,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: c.fixing.value ? null : () => c.repairFromError(),
-                  child: Text(c.fixing.value ? 'Fixing…' : 'Fix'),
+                  child: Text(c.fixing.value ? AppTranslations.ui('Fixing…') : 'Fix'),
                 ),
               ]),
             ),
@@ -814,7 +816,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                             const Icon(LucideIcons.image,
                                 size: 13, color: Dt.accent),
                             const SizedBox(width: 6),
-                            Text('Screenshot attached',
+                            Text(AppTranslations.ui('Screenshot attached'),
                                 style: GoogleFonts.plusJakartaSans(
                                     fontSize: 11, color: Dt.accent)),
                             const SizedBox(width: 6),
@@ -868,7 +870,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                     const SizedBox(width: 8),
                     AppCircleButton(
                       icon: LucideIcons.plus,
-                      tooltip: 'Builder tools',
+                      tooltip: AppTranslations.ui('Builder tools'),
                       onTap: () => showBuilderToolsSheet(
                           context, isDark, hasProject,
                           askCtrl: _askCtrl,
@@ -942,7 +944,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                           if (!hasProject) const SizedBox(width: 6),
                           AppCircleButton(
                             icon: LucideIcons.brain,
-                            tooltip: 'Extended thinking',
+                            tooltip: AppTranslations.ui('Extended thinking'),
                             iconColor: c.extendedThinking.value
                                 ? const Color(0xFF8B5CF6)
                                 : null,
@@ -952,7 +954,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                           const SizedBox(width: 6),
                           AppCircleButton(
                             icon: LucideIcons.globe,
-                            tooltip: 'Web search',
+                            tooltip: AppTranslations.ui('Web search'),
                             iconColor: c.webSearch.value
                                 ? const Color(0xFF10B981)
                                 : null,
@@ -1136,7 +1138,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
                   for (final a in decision.actions)
                     _diagnosisAction(context, a),
                   ActionChip(
-                    label: Text('System Logs',
+                    label: Text(AppTranslations.ui('System Logs'),
                         style: GoogleFonts.plusJakartaSans(
                             fontSize: 11.5, fontWeight: FontWeight.w700)),
                     avatar: const Icon(LucideIcons.activity, size: 14),
@@ -1181,7 +1183,7 @@ class _AgentIdeViewState extends State<AgentIdeView> {
         icon = LucideIcons.cloud;
         onTap = () => c.useCloudFallback();
       case 'export-zip':
-        label = 'Export ZIP';
+        label = AppTranslations.ui('Export ZIP');
         icon = LucideIcons.packageOpen;
         onTap = () => c.exportZip();
       case 'fix-issues':

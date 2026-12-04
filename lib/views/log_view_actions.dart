@@ -67,7 +67,7 @@ extension _LogViewActions on _LogViewState {
       AlertDialog(
         backgroundColor: bg,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text('Export logs',
+        title: Text(AppTranslations.ui('Export logs'),
             style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w800, fontSize: 18, color: textColor)),
         content: Column(
@@ -75,7 +75,7 @@ extension _LogViewActions on _LogViewState {
           children: [
             ListTile(
               leading: Icon(LucideIcons.copy, size: 20, color: textColor),
-              title: Text('Copy to clipboard',
+              title: Text(AppTranslations.ui('Copy to clipboard'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 14, fontWeight: FontWeight.w600, color: textColor)),
               contentPadding: EdgeInsets.zero,
@@ -83,7 +83,7 @@ extension _LogViewActions on _LogViewState {
             ),
             ListTile(
               leading: Icon(LucideIcons.fileText, size: 20, color: textColor),
-              title: Text('Save as .txt file',
+              title: Text(AppTranslations.ui('Save as .txt file'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 14, fontWeight: FontWeight.w600, color: textColor)),
               contentPadding: EdgeInsets.zero,
@@ -91,7 +91,7 @@ extension _LogViewActions on _LogViewState {
             ),
             ListTile(
               leading: Icon(LucideIcons.share2, size: 20, color: textColor),
-              title: Text('Share .txt file',
+              title: Text(AppTranslations.ui('Share .txt file'),
                   style: GoogleFonts.plusJakartaSans(
                       fontSize: 14, fontWeight: FontWeight.w600, color: textColor)),
               contentPadding: EdgeInsets.zero,
@@ -102,7 +102,7 @@ extension _LogViewActions on _LogViewState {
         actions: [
           TextButton(
             onPressed: () => Get.back(result: null),
-            child: Text('Cancel', style: GoogleFonts.plusJakartaSans()),
+            child: Text(AppTranslations.ui('Cancel'), style: GoogleFonts.plusJakartaSans()),
           ),
         ],
       ),

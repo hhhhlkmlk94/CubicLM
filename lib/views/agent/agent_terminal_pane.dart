@@ -29,6 +29,8 @@ import '../../services/terminal/terminal_service.dart';
 import '../../services/terminal/terminal_theme.dart';
 import '../terminal/terminal_console.dart';
 
+
+import '../../core/app_translations.dart';
 /// Terminal palette accents (Termux ANSI) used by the chrome.
 const _kTermBg = Color(0xFF000000);
 const _kTermChrome = Color(0xFF101014);
@@ -510,7 +512,7 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Run this command?'),
+        title: Text(AppTranslations.ui('Run this command?')),
         content: Text(
           '$cmd\n\nIt is classified as high risk. It will run inside '
           '${widget.cwd.isEmpty ? 'the sandbox' : widget.cwd}.',
@@ -519,10 +521,10 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
         actions: [
           TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel')),
+              child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('Run')),
+              child: Text(AppTranslations.ui('Run'))),
         ],
       ),
     );
@@ -649,13 +651,13 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
             onPressed: _paste,
           ),
           IconButton(
-            tooltip: 'Clear',
+            tooltip: AppTranslations.ui('Clear'),
             visualDensity: VisualDensity.compact,
             icon: const Icon(LucideIcons.eraser, size: 14, color: _kTermDim),
             onPressed: () => _term?.clear(),
           ),
           IconButton(
-            tooltip: 'Restart shell',
+            tooltip: AppTranslations.ui('Restart shell'),
             visualDensity: VisualDensity.compact,
             icon: const Icon(LucideIcons.refreshCw, size: 14, color: _kTermDim),
             onPressed: _restart,
@@ -798,10 +800,10 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
                     _pipe.clear();
                     _sendLine(v);
                   },
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
-                    hintText: 'command…',
+                    hintText: AppTranslations.ui('command…'),
                     hintStyle:
                         TextStyle(fontFamily: 'monospace', color: _kTermDim),
                   ),
@@ -845,10 +847,10 @@ class _AgentTerminalPaneState extends State<AgentTerminalPane> {
                 _pipe.clear();
                 _sendLine(v);
               },
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 isDense: true,
                 border: InputBorder.none,
-                hintText: 'command…',
+                hintText: AppTranslations.ui('command…'),
                 hintStyle:
                     TextStyle(fontFamily: 'monospace', color: _kTermDim),
               ),

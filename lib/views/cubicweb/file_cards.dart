@@ -12,6 +12,8 @@ import '../../theme/design_tokens.dart';
 import '../../utils/app_snackbar.dart';
 import '../../utils/syntax_highlight.dart';
 
+
+import '../../core/app_translations.dart';
 /// File cards + template/component models for the Files pane.
 class WebComponent {
   final String name;
@@ -112,7 +114,7 @@ class StreamingFileCardState extends State<StreamingFileCard> {
                   child: CircularProgressIndicator(strokeWidth: 1.5),
                 ),
                 const SizedBox(width: 8),
-                Text('AI is writing… edits unlock when done',
+                Text(AppTranslations.ui('AI is writing… edits unlock when done'),
                     style: GoogleFonts.plusJakartaSans(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -154,7 +156,7 @@ class FileEditorCardState extends State<FileEditorCard> {
     setState(() {
       _dirty = _ctrl.text != widget.initial;
     });
-    
+
     // Ghost Autocomplete Logic
     _ghostTimer?.cancel();
     if (_ctrl.text.isNotEmpty && _ctrl.selection.isCollapsed && _ctrl.selection.baseOffset == _ctrl.text.length) {
@@ -169,16 +171,16 @@ class FileEditorCardState extends State<FileEditorCard> {
   Future<void> _fetchGhostSuggestion() async {
     if (_requestingGhost || !mounted) return;
     _requestingGhost = true;
-    
+
     try {
       final prompt = 'Complete the following code in "${widget.path}". Return ONLY the next 1-3 lines of code. No prose.\n\nCODE:\n${_ctrl.text}';
-      
+
       final cloud = Get.find<CloudService>();
       final suggestion = await cloud.sendMessage(
         messages: [{'role': 'user', 'content': prompt}],
         maxTokens: 50,
       );
-      
+
       if (mounted && suggestion.trim().isNotEmpty && !suggestion.startsWith('```')) {
         setState(() => _ctrl.ghostText = suggestion);
       }
@@ -200,17 +202,17 @@ class FileEditorCardState extends State<FileEditorCard> {
   void _showAiEditDialog() {
     final selection = _ctrl.selection.textInside(_ctrl.text);
     if (selection.trim().isEmpty) {
-      AppSnackbar.showTop('Select Text', 'Highlight some code first to use AI Edit.');
+      AppSnackbar.showTop(AppTranslations.ui('Select Text'), AppTranslations.ui('Highlight some code first to use AI Edit.'));
       return;
     }
 
     Get.dialog(
       AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
             Icon(LucideIcons.sparkles, size: 20, color: Dt.accent),
             SizedBox(width: 10),
-            Text('AI Inline Edit'),
+            Text(AppTranslations.ui('AI Inline Edit')),
           ],
         ),
         content: Column(
@@ -231,8 +233,8 @@ class FileEditorCardState extends State<FileEditorCard> {
             TextField(
               controller: _aiEditCtrl,
               autofocus: true,
-              decoration: const InputDecoration(
-                hintText: 'e.g., refactor to arrow function, add comments...',
+              decoration: InputDecoration(
+                hintText: AppTranslations.ui('e.g., refactor to arrow function, add comments...'),
                 border: OutlineInputBorder(),
               ),
               onSubmitted: (_) => _performAiEdit(selection),
@@ -240,11 +242,11 @@ class FileEditorCardState extends State<FileEditorCard> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Get.back(), child: Text(AppTranslations.ui('Cancel'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Dt.accent),
             onPressed: () => _performAiEdit(selection),
-            child: const Text('Edit with AI'),
+            child: Text(AppTranslations.ui('Edit with AI')),
           ),
         ],
       ),
@@ -442,7 +444,7 @@ class LineNumberWrapper extends StatelessWidget {
     final lineCount = lines.length;
     final lineDigits = lineCount.toString().length;
     final gutterWidth = (lineDigits * 8.0) + 32.0; // More room for numbers
-    
+
     return SingleChildScrollView(
       controller: scrollController,
       scrollDirection: Axis.vertical,
