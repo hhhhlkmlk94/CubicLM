@@ -406,8 +406,8 @@ extension SettingsControllerLoading on SettingsController {
             defaultValue: AppConstants.defaultFontScale) ??
         AppConstants.defaultFontScale;
     final savedLang = _hive.getSetting<String>(AppConstants.keyLanguage,
-            defaultValue: 'en') ??
-        'en';
+            defaultValue: 'zh') ??
+        'zh';
     locale.value = AppLanguage.fromCode(savedLang);
 
     // Personalization

@@ -10,6 +10,23 @@ plugins {
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
+if (!keystorePropertiesFile.exists()) {
+    val required = listOf("ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD", "ANDROID_STORE_PASSWORD")
+    val missing = required.filter { System.getenv(it).isNullOrBlank() }
+    val encodedKeystore = System.getenv("ANDROID_KEYSTORE_BASE64")
+    if (missing.isEmpty() && !encodedKeystore.isNullOrBlank()) {
+        val decoded = java.util.Base64.getDecoder().decode(encodedKeystore)
+        val output = rootProject.file("release-signing.jks")
+        output.writeBytes(decoded)
+        keystoreProperties.setProperty("storeFile", output.absolutePath)
+        keystoreProperties.setProperty("storePassword", System.getenv("ANDROID_STORE_PASSWORD"))
+        keystoreProperties.setProperty("keyAlias", System.getenv("ANDROID_KEY_ALIAS"))
+        keystoreProperties.setProperty("keyPassword", System.getenv("ANDROID_KEY_PASSWORD"))
+        output.deleteOnExit()
+        keystorePropertiesFile.parentFile.mkdirs()
+        keystorePropertiesFile.writeText(keystoreProperties.entries.joinToString("\n") { "${it.key}=${it.value}" })
+    }
+}
 val hasReleaseKeystore = keystorePropertiesFile.exists()
 if (hasReleaseKeystore) {
     FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }

@@ -719,8 +719,8 @@ class CubicLMApp extends StatelessWidget {
         initialRoute: AppRoutes.splash,
         getPages: AppPages.pages,
         translations: AppTranslations(),
-        locale: AppLanguage.localeFromCode('en'),
-        fallbackLocale: AppLanguage.localeFromCode('en'),
+        locale: AppLanguage.localeFromCode('zh'),
+        fallbackLocale: AppLanguage.localeFromCode('zh'),
         navigatorObservers: [LogRouteObserver()],
       );
     }
@@ -760,7 +760,7 @@ class CubicLMApp extends StatelessWidget {
           getPages: AppPages.pages,
           translations: AppTranslations(),
           locale: currentLocale,
-          fallbackLocale: AppLanguage.localeFromCode('en'),
+          fallbackLocale: AppLanguage.localeFromCode('zh'),
           // Route trail for System Logs: every push/pop (pages, dialogs,
           // bottom sheets) is recorded so error rows name what was open.
           navigatorObservers: [LogRouteObserver()],

@@ -256,7 +256,7 @@ class SettingsController extends GetxController {
   final imageGenSeed = AppConstants.defaultImageGenSeed.obs;
   final imageGenCfg = AppConstants.defaultImageGenCfg.obs;
   final fontScale = AppConstants.defaultFontScale.obs;
-  final locale = AppLanguage.fromCode('en').obs;
+  final locale = AppLanguage.fromCode('zh').obs;
   final appVersion = ''.obs;
 
   // Personalization

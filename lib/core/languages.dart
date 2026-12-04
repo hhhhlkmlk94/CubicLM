@@ -17,6 +17,15 @@ class AppLanguage {
 
   static const List<AppLanguage> supported = [
     AppLanguage(
+      code: 'zh',
+      name: 'Chinese (Simplified)',
+      nativeName: '简体中文',
+      flag: '🇨🇳',
+      locale: Locale('zh'),
+    ),
+
+
+    AppLanguage(
       code: 'en',
       name: 'English',
       nativeName: 'English',
@@ -43,13 +52,6 @@ class AppLanguage {
       nativeName: 'العربية',
       flag: '🇸🇦',
       locale: Locale('ar'),
-    ),
-    AppLanguage(
-      code: 'zh',
-      name: 'Chinese',
-      nativeName: '中文',
-      flag: '🇨🇳',
-      locale: Locale('zh'),
     ),
     AppLanguage(
       code: 'es',
@@ -126,7 +128,7 @@ class AppLanguage {
   static AppLanguage fromCode(String code) {
     return supported.firstWhere(
       (l) => l.code == code,
-      orElse: () => supported.first,
+      orElse: () => supported.firstWhere((l) => l.code == 'zh'),
     );
   }
 
