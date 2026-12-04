@@ -723,7 +723,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
               ),
               items: [
                 const DropdownMenuItem<String?>(
-                    value: null, child: const UiText('No project (Q&A only)')),
+                    value: null, child: UiText('No project (Q&A only)')),
                 for (final p in projects)
                   DropdownMenuItem<String?>(
                       value: p.id,

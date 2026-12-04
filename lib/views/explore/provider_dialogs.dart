@@ -81,7 +81,7 @@ void showCustomProviderDialog(
                 hintText: AppTranslations.ui('e.g. My Local Server'),
                 prefixIcon: const Icon(LucideIcons.tag, size: 22),
                 contentPadding:
-                    const EdgeInsets.symmetric(vertical: 18, horizontal: 18),
+                    EdgeInsets.symmetric(vertical: 18, horizontal: 18),
               ),
             ),
             const SizedBox(height: 12),
@@ -127,7 +127,7 @@ void showCustomProviderDialog(
                 hintText: AppTranslations.ui('e.g. llama-3.1-8b-instruct'),
                 prefixIcon: const Icon(Icons.smart_toy_outlined, size: 22),
                 contentPadding:
-                    EdgeInsets.symmetric(vertical: 18, horizontal: 18),
+                    const EdgeInsets.symmetric(vertical: 18, horizontal: 18),
               ),
             ),
             const SizedBox(height: 14),
