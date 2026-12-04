@@ -323,7 +323,7 @@ class _ArtifactRendererState extends State<ArtifactRenderer> {
           child: Column(
             children: [
               if (ctrl.activeProjectFile.value == null)
-                Expanded(child: Center(child: const UiText('Select a file to edit')))
+                Expanded(child: const Center(child: UiText('Select a file to edit')))
               else ...[
                 _tabBar(isDark, ctrl.activeProjectFile.value?.split('.').last),
                 Expanded(

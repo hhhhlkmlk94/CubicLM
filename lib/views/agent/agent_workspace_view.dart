@@ -722,7 +722,7 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                     borderRadius: BorderRadius.circular(10)),
               ),
               items: [
-                DropdownMenuItem<String?>(
+                const DropdownMenuItem<String?>(
                     value: null, child: const UiText('No project (Q&A only)')),
                 for (final p in projects)
                   DropdownMenuItem<String?>(
@@ -809,13 +809,13 @@ class _AgentWorkspaceViewState extends State<AgentWorkspaceView>
                         value: 'Static HTML',
                         child: UiText('Static HTML / CSS / JS')),
                     DropdownMenuItem(
-                        value: 'React ESM', child: const Text('React ESM + Tailwind')),
+                        value: 'React ESM', child: Text('React ESM + Tailwind')),
                     DropdownMenuItem(
-                        value: 'Flutter Web', child: const Text('Flutter starter')),
+                        value: 'Flutter Web', child: Text('Flutter starter')),
                     DropdownMenuItem(
                         value: 'Python', child: UiText('Python script sandbox')),
                     DropdownMenuItem(
-                        value: 'Node', child: const Text('Node.js script sandbox')),
+                        value: 'Node', child: Text('Node.js script sandbox')),
                   ],
                   onChanged: (v) {
                     if (v != null) setDialogState(() => template = v);

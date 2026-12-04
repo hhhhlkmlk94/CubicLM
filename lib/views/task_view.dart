@@ -260,7 +260,7 @@ class TaskView extends GetView<TaskController> {
         style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w500),
         decoration: InputDecoration(
           hintText: AppTranslations.ui('Describe the complex goal for the autonomous agent to solve…'),
-          contentPadding: EdgeInsets.all(16)
+          contentPadding: const EdgeInsets.all(16)
         ),
       ),
       actions: [

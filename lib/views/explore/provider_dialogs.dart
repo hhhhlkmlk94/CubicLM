@@ -81,7 +81,7 @@ void showCustomProviderDialog(
                 hintText: AppTranslations.ui('e.g. My Local Server'),
                 prefixIcon: const Icon(LucideIcons.tag, size: 22),
                 contentPadding:
-                    EdgeInsets.symmetric(vertical: 18, horizontal: 18),
+                    const EdgeInsets.symmetric(vertical: 18, horizontal: 18),
               ),
             ),
             const SizedBox(height: 12),
@@ -93,7 +93,7 @@ void showCustomProviderDialog(
                 hintText: 'http://192.168.1.100:8080',
                 prefixIcon: Icon(LucideIcons.link, size: 22),
                 contentPadding:
-                    EdgeInsets.symmetric(vertical: 18, horizontal: 18),
+                    const EdgeInsets.symmetric(vertical: 18, horizontal: 18),
               ),
             ),
             const SizedBox(height: 12),

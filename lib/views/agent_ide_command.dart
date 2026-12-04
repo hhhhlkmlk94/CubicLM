@@ -80,7 +80,7 @@ extension _AgentIdeCommand on _AgentIdeViewState {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
-                  padding: EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.all(16.0),
                   child: TextField(
                     autofocus: true,
                     decoration: InputDecoration(
