@@ -9,8 +9,6 @@ import 'device_info_category_widgets.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Benchmark promo card. Fully static.
 class CategoryBenchCard extends StatelessWidget {

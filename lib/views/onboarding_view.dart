@@ -16,8 +16,6 @@ import '../theme/design_tokens.dart';
 import 'setup_recommendations_view.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 class OnboardingView extends StatefulWidget {
   const OnboardingView({super.key});

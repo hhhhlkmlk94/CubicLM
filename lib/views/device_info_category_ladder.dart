@@ -7,8 +7,6 @@ import 'device_info_category_widgets.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// SoC tier ladder card (S → D) with your band ticked.
 /// Fully static — [tier] is a plain value.

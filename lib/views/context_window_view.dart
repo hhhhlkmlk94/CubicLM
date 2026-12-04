@@ -13,8 +13,6 @@ import '../theme/design_tokens.dart';
 import '../views/hub/hub_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Full Context Window page (opens from the chat context bar/ring and
 /// from the Dashboard). OpenCode-desktop style details — session,

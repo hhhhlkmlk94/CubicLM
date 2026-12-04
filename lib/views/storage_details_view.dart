@@ -12,8 +12,6 @@ import '../services/storage_info_service.dart';
 import '../theme/design_tokens.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Storage details (opens from the StorageStatusBar tap).
 /// MIUI-style breakdown, but every number is measured on-device:

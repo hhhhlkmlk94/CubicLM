@@ -49,7 +49,7 @@ extension _BrowserSheetsAi on _BrowserViewState {
                   Get.back();
                   _settings.applyAiTheme({});
                 },
-                child: const Text(AppTranslations.ui('Reset Theme'), style: TextStyle(color: Colors.red)),
+                child: Text(AppTranslations.ui('Reset Theme'), style: TextStyle(color: Colors.red)),
               ),
           ],
         ),

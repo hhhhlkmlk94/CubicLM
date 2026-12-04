@@ -9,8 +9,6 @@ import 'device_info_widgets.dart';
 import 'storage_details_view.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Storage card extracted from DashboardTab._storageCard (pure move).
 class DashStorageCard extends StatelessWidget {

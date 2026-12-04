@@ -9,8 +9,6 @@ import '../../utils/syntax_highlight.dart';
 import 'file_cards.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 class DiffView extends StatefulWidget {
   final bool isDark;

@@ -8,8 +8,6 @@ import '../../theme/design_tokens.dart';
 import '../../core/colors.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 class KnowledgeGraphView extends StatefulWidget {
   final bool isDark;

@@ -6,8 +6,6 @@ import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Memory tab: Swap/Zram card.
 /// Snapshot passed in as a plain map — fully static, never rebuilds on

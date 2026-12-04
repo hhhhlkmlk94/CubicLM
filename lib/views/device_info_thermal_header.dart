@@ -6,8 +6,6 @@ import '../theme/design_tokens.dart';
 import 'device_info_thermal_utils.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Thermal header: hottest zone + status chips. Fully static —
 /// inputs are plain values.

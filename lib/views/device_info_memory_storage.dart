@@ -8,8 +8,6 @@ import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Memory tab: Internal Storage card with legend rows.
 /// Storage split from StatFs (system+vendor partitions measured).

@@ -6,8 +6,6 @@ import 'device_info_sensors_row.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Sensors tab: detail dialog (Vendor, Type, Wake-up, Version, Max
 /// range, Resolution, Power, delays, FIFOs, Reporting mode).

@@ -6,8 +6,6 @@ import '../../controllers/agent_controller.dart';
 import '../../theme/design_tokens.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 class ComponentPromotionCard extends StatelessWidget {
   final String name;

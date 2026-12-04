@@ -14,8 +14,6 @@ import 'data_usage_view.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Wi-Fi header card for the Network tab: status icon + IP/generation
 /// texts (live) alongside static Usage / Public IP buttons.

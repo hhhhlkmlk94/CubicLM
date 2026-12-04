@@ -6,8 +6,6 @@ import '../theme/design_tokens.dart';
 import 'device_info_category.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Shared bits for the Category tab sections (moved verbatim out of
 /// the tab file so each section lives in its own file).

@@ -7,8 +7,6 @@ import '../controllers/device_info_controller.dart';
 import '../theme/design_tokens.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Device tab: Grant Permission button block.
 /// Visibility depends on [DeviceInfoController.extras], so the gate

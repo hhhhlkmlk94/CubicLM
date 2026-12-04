@@ -3,8 +3,6 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:get/get.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 class QrScannerView extends StatelessWidget {
   const QrScannerView({super.key});

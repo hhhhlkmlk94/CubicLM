@@ -150,7 +150,7 @@ extension _AgentIdeSheets on _AgentIdeViewState {
           children: [
             Text(AppTranslations.ui('Brand Identity'), style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
-            const Text(AppTranslations.ui('Define your brand styles to keep the AI consistent.'), style: TextStyle(color: Colors.grey)),
+            Text(AppTranslations.ui('Define your brand styles to keep the AI consistent.'), style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             TextField(
               controller: primaryCtrl,

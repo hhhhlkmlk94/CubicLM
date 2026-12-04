@@ -7,8 +7,6 @@ import '../../utils/app_snackbar.dart';
 import '../../utils/preview_guard.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 class ResponsiveGridView extends StatelessWidget {
   final String url;

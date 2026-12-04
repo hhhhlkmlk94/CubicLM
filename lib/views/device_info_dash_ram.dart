@@ -10,8 +10,6 @@ import 'device_info_widgets.dart';
 import 'hub/hub_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// RAM card with ZRAM/Swap memory indicator.
 class DashRamCard extends StatelessWidget {

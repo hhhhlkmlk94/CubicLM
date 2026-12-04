@@ -4,8 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/colors.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 class CitationChip extends StatelessWidget {
   final int index;

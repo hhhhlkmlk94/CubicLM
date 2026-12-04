@@ -7,8 +7,6 @@ import '../theme/design_tokens.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Connectivity tab: Bluetooth section (header + card).
 /// Three states: not present / off (settings button) / on (details).

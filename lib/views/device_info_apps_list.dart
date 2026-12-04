@@ -4,8 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'device_info_apps_row.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Memoized app list: filtering/sorting over the full snapshot runs
 /// ONLY when the source identity, search query, sort mode, or filter

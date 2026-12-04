@@ -11,8 +11,6 @@ import 'device_info_category_widgets.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// AI sweet-spot card: quant/size lines are static inputs; only the
 /// "Room right now" line subscribes to free RAM (tiny Obx).

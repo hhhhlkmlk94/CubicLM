@@ -16,8 +16,6 @@ import '../utils/app_snackbar.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 class HomeController extends GetxController {
   final currentTab = 0.obs;

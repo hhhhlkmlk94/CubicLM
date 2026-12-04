@@ -17,8 +17,6 @@ import 'package:markdown/markdown.dart' as md;
 import 'cubicweb/component_card.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 class ArchitectureSyntax extends md.BlockSyntax {
   @override

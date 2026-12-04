@@ -9,8 +9,6 @@ import 'device_info_category_widgets.dart';
 import 'device_info_soc_table.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Full 11-tier chart with the device row highlighted. Fully static —
 /// [cat] is a plain value.

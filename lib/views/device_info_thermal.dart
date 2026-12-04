@@ -9,8 +9,6 @@ import 'device_info_thermal_header.dart';
 import 'device_info_thermal_utils.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Thermal tab: live thermal-zone thermometer. Every
 /// /sys/class/thermal/thermal_zone* the kernel exposes is read —

@@ -11,8 +11,6 @@ import '../services/notification_history_service.dart';
 import '../theme/design_tokens.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 class NotificationHistoryView extends StatelessWidget {
   const NotificationHistoryView({super.key});

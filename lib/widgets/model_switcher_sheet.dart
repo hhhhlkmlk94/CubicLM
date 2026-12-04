@@ -13,8 +13,6 @@ import 'model_switcher_local.dart';
 import 'model_switcher_cloud.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Opens the in-chat model switcher.
 ///

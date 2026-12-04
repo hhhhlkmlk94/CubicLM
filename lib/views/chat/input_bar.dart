@@ -23,8 +23,6 @@ import 'chat_bars.dart';
 import 'template_sheets.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 /// Chat composer input bar + model label.
 /// Extracted from views/chat_view.dart.

@@ -7,8 +7,6 @@ import 'device_info_category_widgets.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Hero card: your tier, score, equivalent-class line, era note and
 /// the "Why this score" bars. Fully static — inputs are plain values.

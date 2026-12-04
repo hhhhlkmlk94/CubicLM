@@ -25,8 +25,6 @@ import '../../utils/app_snackbar.dart';
 import 'apple_widgets.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 RuntimeInstaller? _installer() =>
     Get.isRegistered<RuntimeInstaller>()

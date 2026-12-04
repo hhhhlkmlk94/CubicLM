@@ -4,8 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'device_info_widgets.dart';
 
 
-import '../core/app_translations.dart';
-
 import '../widgets/ui_text.dart';
 /// Connectivity tab: Ultra Wide Band section (plain title + card,
 /// matching the original layout which has no icon header here).

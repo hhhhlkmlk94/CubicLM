@@ -21,7 +21,7 @@ extension _AgentIdeDialogs on _AgentIdeViewState {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(AppTranslations.ui('Generate a high-quality image asset directly into your project.'), style: TextStyle(fontSize: 12, color: Colors.grey)),
+            Text(AppTranslations.ui('Generate a high-quality image asset directly into your project.'), style: TextStyle(fontSize: 12, color: Colors.grey)),
             const SizedBox(height: 16),
             TextField(
               controller: promptCtrl,

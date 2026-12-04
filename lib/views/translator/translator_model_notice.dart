@@ -7,8 +7,6 @@ import '../../core/colors.dart';
 import '../../theme/design_tokens.dart';
 
 
-import '../../core/app_translations.dart';
-
 import '../../widgets/ui_text.dart';
 /// Notice: offline translation needs an all-language model —
 /// not every local model can translate every language. Guides the
