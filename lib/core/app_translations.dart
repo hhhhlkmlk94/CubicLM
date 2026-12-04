@@ -1490,7 +1490,7 @@ class AppTranslations extends Translations {
   };
 
   // ── Chinese (中文) ──
-    static const _chinese = {
+      static const _chinese = {
     'nav_chat': '聊天',
     'nav_explore': '探索',
     'nav_nodes': '节点',
@@ -1767,6 +1767,7 @@ class AppTranslations extends Translations {
     'about_feat_local': '本地 AI 推理',
     'about_feat_local_desc': '使用 llama.cpp 运行 GGUF 模型，并支持 Vulkan/OpenCL GPU 加速',
     'about_feat_litert': 'LiteRT-LM 引擎',
+    'about_feat_litert_desc': 'Google 为 .litertlm 模型提供的设备端运行时',
     'about_feat_cloud': '20 多家云端服务商',
     'about_feat_cloud_desc': '支持 OpenRouter、OpenAI、Anthropic、Gemini、Groq、DeepSeek 等',
     'about_feat_web': '网页访问',
@@ -1780,6 +1781,7 @@ class AppTranslations extends Translations {
     'about_feat_diagnostics': '系统诊断',
     'about_feat_diagnostics_desc': '查看健康状态、崩溃情况和可搜索日志',
     'about_footer': '由 Flutter 构建 · AI 完全在你的设备上运行',
+    'about_whats_new': '更新内容',
     'about_github_repo': 'GitHub 仓库',
     'about_issues': '问题反馈',
     'about_changelog': '更新日志',
@@ -5223,4 +5225,3 @@ class AppTranslations extends Translations {
     'mem_recall_loose': 'Loose',
   };
 }
-
