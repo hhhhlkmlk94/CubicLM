@@ -1,5 +1,6 @@
 import java.util.Properties
 import java.io.FileInputStream
+import java.util.Base64
 
 plugins {
     id("com.android.application")
@@ -15,7 +16,7 @@ if (!keystorePropertiesFile.exists()) {
     val missing = required.filter { System.getenv(it).isNullOrBlank() }
     val encodedKeystore = System.getenv("ANDROID_KEYSTORE_BASE64")
     if (missing.isEmpty() && !encodedKeystore.isNullOrBlank()) {
-        val decoded = java.util.Base64.getDecoder().decode(encodedKeystore)
+        val decoded = Base64.getDecoder().decode(encodedKeystore)
         val output = rootProject.file("release-signing.jks")
         output.writeBytes(decoded)
         keystoreProperties.setProperty("storeFile", output.absolutePath)
